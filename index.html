@@ -59,6 +59,25 @@ const BOSS_REGISTRY=Object.freeze(Object.fromEntries([
 ['abyssal_sovereign','The Abyssal Sovereign',560,38,68,26,[.65,.25]]
 ].map(([id,name,hp,damage,speed,radius,thresholds],i)=>[id,Object.freeze({id,name,floor:i+1,hp,damage,speed,radius,thresholds:Object.freeze(thresholds)})])));
 function bossForFloor(n){return Object.values(BOSS_REGISTRY).find(b=>b.floor===n)||null}
+
+const BOSS_ATTACKS=Object.freeze(Object.fromEntries([
+['royal_cleave',1,0,65,.65,.8,1,1],['kings_charge',1,35,120,.8,1.2,1.15,3],['crown_breaker',1,0,72,1,1.4,1.35,5],['royal_fury_combo',2,0,65,.55,1.2,.75,4],
+['bone_volley',1,0,155,.7,.9,.65,2],['grave_eruption',1,0,155,.95,1.1,1.1,4],['raise_dead',1,0,155,1.2,1.3,0,12],['bone_prison',2,0,155,1,1,0,7],['ossuary_barrage',2,0,155,1.1,1.5,.55,5],
+['executioner_swing',1,0,78,.85,1.2,1.15,1],['chain_hook',1,30,145,.9,1.1,.6,5],['prison_breaker',1,0,88,1.2,2,1.5,6],['iron_rush',2,35,120,.75,1.4,1.1,4],['last_sentence',2,0,88,1.1,2,1.35,6],
+['drowned_bolt',1,0,155,.65,.85,.85,1],['tidal_wave',1,0,155,.95,1.2,1.15,4],['abyssal_pools',1,0,155,1,1.2,.25,5],['spectral_shift',2,0,155,.45,.6,0,7],['flood_souls',2,0,155,1.2,1.5,.65,5],
+['abyssal_cleave',1,0,75,.7,1,1.1,1],['sovereign_lunge',1,35,130,.8,1.3,1.2,3],['void_eruption',1,0,155,1,1.2,1.25,4],['shadow_barrage',2,0,155,.9,1.2,.6,4],['hollow_dominion',2,0,110,1.3,1.7,1.35,6],['sovereign_judgment',3,0,100,1.5,2.2,1.5,7]
+].map(([id,phase,min,max,windup,recovery,damage,cooldown])=>[id,Object.freeze({id,phase,min,max,windup,recovery,damage,cooldown,weight:1})])));
+const BOSS_MOVESETS=Object.freeze(Object.fromEntries(Object.keys(BOSS_REGISTRY).map((id,i)=>[id,Object.freeze(Object.keys(BOSS_ATTACKS).slice([0,4,9,14,19][i],[4,9,14,19,25][i]))])));
+const BOSS_CAPS=Object.freeze({projectiles:24,hazards:6,summons:2,totalSummons:6,obstacles:8,major:1});
+function makeBossEncounter(def,arena){return {def,arena,state:'dormant',phase:1,pending:1,timer:0,attack:null,last:null,cooldowns:Object.create(null),effects:[],totalSummons:0}}
+function bossPhase(b,hp,max){return Math.max(b.phase,1+b.def.thresholds.filter(t=>hp/max<=t).length)}
+function bossSelect(b,range,rnd=Math.random,allowed=()=>true){let pool=BOSS_MOVESETS[b.def.id].map(id=>BOSS_ATTACKS[id]).filter(a=>a.phase<=b.phase&&range>=a.min&&range<=a.max&&!(b.cooldowns[a.id]>0)&&allowed(a));if(pool.length>1)pool=pool.filter(a=>a.id!==b.last);return pool[Math.min(pool.length-1,Math.floor(Math.max(0,rnd())*pool.length))]||null}
+function bossTrackEffect(b,kind,dispose){if(!Object.hasOwn(BOSS_CAPS,kind)||kind==='totalSummons'||typeof dispose!=='function'||b.state==='defeated'||b.state==='cancelled'||b.effects.filter(e=>e.kind===kind).length>=BOSS_CAPS[kind]||kind==='summons'&&b.totalSummons>=BOSS_CAPS.totalSummons)return null;let e={kind,dispose};b.effects.push(e);if(kind==='summons')b.totalSummons++;return e}
+function bossReleaseEffect(b,e){let i=b.effects.indexOf(e);if(i<0)return false;b.effects.splice(i,1);e.dispose();return true}
+function bossCancel(b,state='cancelled'){b.state=state;b.attack=null;b.timer=0;let errors=[];for(let e of b.effects.splice(0)){try{e.dispose()}catch(err){errors.push(err)}}return errors}
+function bossCooldownScale(b){return b.def.id==='hollow_king'&&b.phase>=2||b.def.id==='drowned_hierophant'&&b.phase>=2?.9:b.def.id==='abyssal_sovereign'&&b.phase>=3?.85:1}
+function bossAdvance(b,e,dt,locked,range,execute,allowed=()=>true,rnd=Math.random){if(e.hp<=0){bossCancel(b,'defeated');return}if(b.state==='defeated'||b.state==='cancelled'||!locked||!Number.isFinite(dt)||dt<0)return;for(let id of Object.keys(b.cooldowns))b.cooldowns[id]=Math.max(0,b.cooldowns[id]-dt);b.pending=bossPhase(b,e.hp,e.max);if(b.state==='dormant')b.state='engaged';if(b.state==='engaged'&&b.pending>b.phase){b.phase=b.pending;b.state='transition';b.timer=.9;return}if(b.state==='engaged'){let a=bossSelect(b,range,rnd,allowed);if(!a)return;b.attack=a;b.state='telegraph';b.timer=a.windup;return}b.timer=Math.max(0,b.timer-dt);if(b.timer>1e-9)return;if(b.state==='telegraph'){let a=b.attack;b.state='execute';b.last=a.id;b.cooldowns[a.id]=a.cooldown*bossCooldownScale(b);try{execute(a,b)}catch(err){bossCancel(b);throw err}if(e.hp<=0){bossCancel(b,'defeated');return}if(b.state!=='execute')return;b.state='recovery';b.timer=a.recovery;b.attack=null}else if(b.state==='recovery'||b.state==='transition')b.state='engaged'}
+
 const BESTIARY_BOSSES=Object.freeze({hollow_king:{id:'hollow_king',species:'King',name:'The Hollow King',description:'The sovereign guardian of the Crypt.',tactics:'Avoid the telegraphed charge.'}});
 const BESTIARY_MOD_IDS=['Swift','Frenzied','Fortified','Vampiric','Regenerating','Burning','Frozen','Electrified','Explosive','Berserking','Shielded','Summoner'];
 function bestiaryCatalog(){return Object.fromEntries(BESTIARY_ROWS.map(([id,name,description,tactics])=>{let s=SPECIES[name];return [id,{id,species:name,family:['Goblinoids','Undead','Beasts','Spectral'][s.family],tier:s.tier,description,tactics,habitat:TIER_WEIGHTS.flatMap((w,i)=>w[s.tier-1]>0?[i+1]:[]),stats:s}]}))}
