@@ -1,0 +1,39 @@
+name: Combat development verification
+on:
+  push:
+    branches: ['dev/v0.6.4', 'release/v0.6.4.1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run all regression scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t tests < <(find tests -type f -name '*.cjs' | sort)
+          test "${#tests[@]}" -gt 0
+          failed=0
+          for test in "${tests[@]}"; do
+            echo "Running $test"
+            node "$test" || failed=1
+          done
+          exit "$failed"
+      - name: Verify production configuration
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const html = fs.readFileSync('index.html', 'utf8');
+          assert.ok(['0.6.3.1','0.6.4','0.6.4.1'].includes(JSON.parse(fs.readFileSync('version.json')).version));
+          assert.equal((html.match(/hollowCryptStandalone/g)||[]).length, 2);
+          assert.doesNotMatch(html, /hollowCryptPreview063|qaPerf|qaFrameLast|qaDrawSum|QA PREVIEW/i);
+          new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+          console.log('Production configuration and JavaScript syntax passed');
+          JS
