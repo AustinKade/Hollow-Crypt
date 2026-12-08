@@ -29,3 +29,10 @@ Recover full test inventory and executable checkout; locate issue tracker; prepa
 - Recovered missing `tests/stage5c-save.cjs` and prior release record from main. Reconstructed issue tracker records HC-063-001–006 accepted.
 - Main observed at `8f01dba3398e5375790758db8239ed69a3a6a6f2`; actual deployed version/hosting configuration not independently confirmed. Before publication verify current hosting target and rollback baseline; preserve production saves. Actual production-origin upgrade, service worker/offline reload and iPhone smoke test remain unperformed.
 - No merge or production deployment authorized. GitHub Actions workflow is test-only, scoped to release branch pushes.
+
+## Production acceptance — 2026-12-08
+- Published production source: `e76f7120ed241b742c2425b8b9fde6fb5d8181bb` (main), merged from reconciled candidate `30ff2bdc5d1cf3bfef709c228a5e10e0a69b0119` after run 48158848428 passed 20/20 suites (20,884 reported checks).
+- Owner confirmed live v0.6.3.1 and passed all 35/35 production iPhone smoke checks, zero failures: deployment 5/5, save compatibility 7/7, dungeon performance 5/5, arena performance 7/7, graphics/mechanics 6/6, PWA/stability 5/5.
+- Owner observation: Everything is still running as intended and all the wrinkles ironed out.
+- HC-063-006 production accepted. QA and rollback branches retained. No additional gameplay changes required for this milestone. Actual deployment confirmation is based on owner device QA; no independent Pages deployment record was obtained.
+- Next milestone not yet selected. Keep main stable until separately authorized. This acceptance update is documentation on the release branch only.
