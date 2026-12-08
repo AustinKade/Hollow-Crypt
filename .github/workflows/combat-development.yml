@@ -31,13 +31,13 @@ jobs:
           const fs = require('node:fs');
           const assert = require('node:assert/strict');
           const html = fs.readFileSync('index.html', 'utf8');
-          assert.equal(JSON.parse(fs.readFileSync('version.json')).version,'0.6.4');
+          assert.equal(JSON.parse(fs.readFileSync('version.json')).version,'0.6.4.1');
           assert.equal((html.match(/hollowCryptPreview063/g)||[]).length, 2);
           assert.doesNotMatch(html, /hollowCryptStandalone/);
-          assert.match(html,/v0\.6\.4 QA PREVIEW/);
+          assert.match(html,/v0\.6\.4\.1 QA PREVIEW/);
           assert.match(html,/id="qaPerf"/);
-          assert.match(html,/updateReady=v\.version!=='0\.6\.4'/);
-          assert.match(fs.readFileSync('sw.js','utf8'),/hollow-crypt-qa-v064/);
+          assert.match(html,/updateReady=v\.version!=='0\.6\.4\.1'/);
+          assert.match(fs.readFileSync('sw.js','utf8'),/hollow-crypt-qa-v0641/);
           new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
           console.log('QA configuration and JavaScript syntax passed');
           JS
