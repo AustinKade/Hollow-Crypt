@@ -22,3 +22,10 @@ Static arena graphics caching, optimized water/fog/minimap rendering, reduced ar
 
 ## Next steps
 Recover full test inventory and executable checkout; locate issue tracker; prepare isolated production candidate; rerun all tests and verify save compatibility. Do not modify main or deploy production without explicit authorization.
+
+## Release candidate verification update — 2026-12-08
+- Branch `release/v0.6.3.1`: production diagnostics removed, production save key restored.
+- GitHub Actions run 48157436315 passed all 20 scripts (20,884 reported checks, including 41 save checks), production configuration and syntax checks. Tests use mocked DOM/canvas and synthetic saves.
+- Recovered missing `tests/stage5c-save.cjs` and prior release record from main. Reconstructed issue tracker records HC-063-001–006 accepted.
+- Main observed at `8f01dba3398e5375790758db8239ed69a3a6a6f2`; actual deployed version/hosting configuration not independently confirmed. Before publication verify current hosting target and rollback baseline; preserve production saves. Actual production-origin upgrade, service worker/offline reload and iPhone smoke test remain unperformed.
+- No merge or production deployment authorized. GitHub Actions workflow is test-only, scoped to release branch pushes.
