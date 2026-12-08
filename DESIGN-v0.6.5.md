@@ -1,5 +1,5 @@
 # v0.6.5 — Equipment and progression expansion (proposed implementation plan)
-Baseline: production merge b4a62980d12750d0e6f46f22b15dab2c496b59a9, v0.6.4.1. Accepted QA: 41/41; automated 28/28. Public endpoint verification still pending.
+Baseline: production merge b4a62980d12750d0e6f46f22b15dab2c496b59a9, v0.6.4.1. Accepted QA: 41/41; automated 28/28. Live production v0.6.4.1 confirmed by project owner on 2026-12-08. Release accepted; HC-064-001 closed.
 
 ## Existing architecture audit
 Eight equipment slots; six rarities; item level 1–18; inventory capacity 40; eight attribute types; class-specific equipment; random item generation; boss guaranteed drop with minimum rarity 2. Existing saves strictly validate item fields, attributes, IDs and class compatibility. Full packs auto-convert ordinary drops to gold.
