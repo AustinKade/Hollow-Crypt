@@ -1,7 +1,7 @@
 name: Combat development verification
 on:
   push:
-    branches: ['dev/v0.6.4', 'release/v0.6.4.1', 'dev/v0.6.5']
+    branches: ['dev/v0.6.4', 'release/v0.6.4.1', 'dev/v0.6.5', 'release/v0.6.5']
   workflow_dispatch:
 permissions:
   contents: read
