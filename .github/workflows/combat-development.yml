@@ -1,7 +1,7 @@
-name: Combat development verification
+name: QA v0.6.5 verification
 on:
   push:
-    branches: ['dev/v0.6.4', 'release/v0.6.4.1', 'dev/v0.6.5']
+    branches: ['preview/v0.6.5', 'preview/v0.6.3']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,9 +31,13 @@ jobs:
           const fs = require('node:fs');
           const assert = require('node:assert/strict');
           const html = fs.readFileSync('index.html', 'utf8');
-          assert.ok(['0.6.3.1','0.6.4','0.6.4.1','0.6.5'].includes(JSON.parse(fs.readFileSync('version.json')).version));
-          assert.equal((html.match(/hollowCryptStandalone/g)||[]).length, 2);
-          assert.doesNotMatch(html, /hollowCryptPreview063|qaPerf|qaFrameLast|qaDrawSum|QA PREVIEW/i);
+          assert.equal(JSON.parse(fs.readFileSync('version.json')).version,'0.6.5');
+          assert.equal((html.match(/hollowCryptPreview063/g)||[]).length, 2);
+          assert.doesNotMatch(html, /hollowCryptStandalone/);
+          assert.match(html,/v0\.6\.5 QA PREVIEW/);
+          assert.match(html,/id="qaPerf"/);
+          assert.match(html,/updateReady=v\.version!=='0\.6\.5'/);
+          assert.match(fs.readFileSync('sw.js','utf8'),/hollow-crypt-qa-v065/);
           new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
           console.log('Production configuration and JavaScript syntax passed');
           JS
