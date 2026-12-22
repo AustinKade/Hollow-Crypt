@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#171b22"><link rel="manifest" href="manifest.webmanifest"><title>The Hollow Crypt — v0.6.5</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#171b22"><link rel="manifest" href="manifest.webmanifest"><title>The Hollow Crypt — v0.6.6-dev.1</title><style>
 *{box-sizing:border-box}body{margin:0;background:#171b22;color:#eee3ce;font:16px system-ui;overscroll-behavior:none}button,select{font:inherit;color:inherit;background:#303641;border:1px solid #777064;border-radius:10px;padding:12px;touch-action:manipulation}button:disabled{opacity:.4}button.primary{background:#76562d}h1,h2,p{margin:8px 0}small{color:#b7b0a4}#camp,#result{max-width:650px;margin:auto;padding:24px 16px 40px}#battle{position:fixed;inset:0;display:none;overflow:hidden;touch-action:none}canvas{width:100%;height:100%;display:block}#hud{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:#171b22dd;pointer-events:none}#hud button{pointer-events:auto;padding:8px} .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.gold{color:#edc46d}.bar{height:9px;background:#46383b;border-radius:8px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:#b74e55}.skill{padding:13px 0;border-bottom:1px solid #41434b}.wide{width:100%;margin:10px 0}.classes{display:flex;gap:8px}.classes button{flex:1}#joy{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:20px;width:126px;height:126px;border:2px solid #9da4ad88;border-radius:50%;background:#12161dbb;touch-action:none}#knob{position:absolute;left:39px;top:39px;width:44px;height:44px;border-radius:50%;background:#929ba9aa;pointer-events:none}#special{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom));right:20px;width:105px;height:105px;border-radius:50%;background:#66502cdd;border:3px solid #d1af69;font-weight:bold;touch-action:none}#overlay{position:absolute;inset:0;background:#11151cdd;display:none;place-content:center;text-align:center;padding:24px}#overlay button{margin:6px}#result{display:none}#notice{position:absolute;top:25%;width:100%;text-align:center;color:#f1ce87;font-weight:bold;pointer-events:none}input{max-width:100%}
 .arm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:6px;align-items:center}.arm-layout>div{display:grid;gap:6px}.arm-model{text-align:center}.arm-slot{min-width:0;width:100%;min-height:76px;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow-wrap:anywhere}.arm-slot span{font-size:23px}.arm-slot small{font-size:10px}.arm-slot[aria-pressed=true],.arm-item[aria-pressed=true]{outline:2px solid #e6c477;outline-offset:-2px}.arm-hands{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px auto;max-width:260px}.arm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.arm-stats div{background:#252a33;padding:7px;border-radius:5px;display:flex;flex-direction:column}.arm-stats small{font-size:11px}.arm-controls{display:flex;gap:8px;margin-bottom:8px}.arm-controls label{flex:1;min-width:0;font-size:12px}.arm-controls select{width:100%;padding:8px;font-size:16px}.arm-pack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.arm-item,.arm-empty{min-height:44px;aspect-ratio:1;border-radius:6px;background:#252a33;border:1px solid #41454b}.arm-item{padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px}.arm-item small{font-size:10px}.arm-item:disabled{opacity:.2}.arm-actions{display:flex;flex-wrap:wrap;gap:6px}.arm-actions button{min-height:44px;flex:1}.arm-slot:focus-visible,.arm-item:focus-visible{outline:2px solid #e6c477}.be-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.be-card{min-width:0;min-height:44px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;overflow-wrap:anywhere;background:#252a33;border:1px solid #56524a;border-radius:10px}.be-card canvas{width:100%;max-width:112px;height:auto;aspect-ratio:112/88}.be-card small{font-size:12px}.be-unknown{justify-content:center;color:#aaa;min-height:140px}.be-unknown span{font-size:38px;color:#777}.be-bar{width:100%;height:6px;background:#41434b;border-radius:6px;overflow:hidden}.be-bar i{display:block;height:100%;background:#b89b67}.be-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.be-controls label{min-width:0;font-size:13px}.be-controls select,#beSearch{width:100%;min-width:0;font-size:16px;min-height:44px;padding:8px;color:inherit;background:#303641;border:1px solid #777064;border-radius:8px}.be-detail{overflow-wrap:anywhere}.be-large{width:160px;height:auto;margin:auto}.be-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.be-stats div{background:#252a33;padding:8px}.be-stats dt{font-size:12px;color:#b7b0a4}.be-stats dd{margin:0}.be-milestone{display:flex;justify-content:space-between;gap:8px;align-items:center}.be-card:focus-visible,#beBack:focus-visible{outline:2px solid #e6c477}#beControls[hidden]{display:none}.be-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}.be-tabs button{min-height:44px;min-width:0;padding:8px;overflow-wrap:anywhere}.be-tabs button[aria-pressed=true]{background:#76562d}.be-entry{border:1px solid #56524a;border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}.be-entry h4{margin:0 0 6px}#bossHud{margin-top:6px;padding:5px 8px;background:#27232dee;border:1px solid #786779;border-radius:6px;font-size:12px;line-height:1.2;pointer-events:none}#bossHud[hidden]{display:none}#bossName{font-size:12px;overflow-wrap:anywhere}#bossPhase{white-space:nowrap;color:#e5c28b}#bossTrack{position:relative;height:8px;background:#49343e;border-radius:4px;margin:4px 0;overflow:hidden}#bossFill{display:block;height:100%;background:#a84f69}#bossMarkers{position:absolute;inset:0}#bossMarkers i{position:absolute;top:0;bottom:0;width:2px;background:#f4d9a4}#bossStatus{color:#f4d9a4;min-height:14px}#bossHealth{font-variant-numeric:tabular-nums;color:#d9c9c9}@media(max-height:420px){#bossHud{margin-top:3px;padding:3px 6px}#bossTrack{margin:2px 0}}.hub{min-height:calc(100dvh - 64px);display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px;background:radial-gradient(ellipse at 50% 42%,#183858,#0b1421 55%,#10151e 90%);border-radius:14px;padding:10px}.hub header{text-align:center}.hub h1{font:700 clamp(22px,6vw,36px) Georgia,serif;letter-spacing:2px;color:#d9c6a0}.magic-stage{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto;isolation:isolate}.magic-ring{position:absolute;inset:9%;border-radius:50%;animation:cryptSpin 32s linear infinite;filter:drop-shadow(0 0 7px #49a8ff);pointer-events:none}.magic-ring svg{width:100%;height:100%}.magic-inner{position:absolute;inset:20%;border-radius:50%;background:conic-gradient(from 0deg,transparent,#54aaff33,transparent,#54aaff33,transparent);animation:cryptSpin 16s linear infinite reverse;pointer-events:none}.hub-model{position:absolute;inset:23% 31% 22%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#bce0ff;text-shadow:0 0 9px #4d9fff}.hub-model svg{max-height:100%;min-height:0}.class-orbit{position:absolute;width:72px;min-height:65px;padding:5px;border-radius:50%;background:#182839;border-color:#557698;display:flex;flex-direction:column;align-items:center;justify-content:center}.class-orbit span{font-size:24px;color:#add8ff}.class-orbit[aria-pressed=true]{border-color:#a8d9ff;box-shadow:0 0 14px #5eaaff}.orbit-0{top:0;left:50%;transform:translateX(-50%)}.orbit-1{bottom:1%;left:10%}.orbit-2{bottom:1%;right:10%}.hub-tome,.hub-bag{position:absolute;top:36%;width:65px;min-height:62px;padding:3px;background:#1d2938;border-color:#8e7958;font-size:11px}.hub-tome{left:0}.hub-bag{right:0}.hub-tome span,.hub-bag span{display:block;font-size:27px}.hub-stats{text-align:center;color:#b9cbe1;font-size:13px}.hub-links{display:flex;gap:8px}.hub-links button{flex:1}.delve{width:100%;min-height:54px;background:#233e59;border-color:#8bbbe8;font:700 18px Georgia,serif;letter-spacing:1px}.hub-settings{background:transparent;border:0;font-size:13px}.camp-back{margin-bottom:12px;min-height:44px}.hub button:focus-visible,.camp-back:focus-visible{outline:2px solid #a8d9ff}@keyframes cryptSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.magic-ring,.magic-inner{animation:none}}@media(max-height:600px){.hub{min-height:0}.magic-stage{width:min(100%,280px)}}
-</style></head><body><main id="camp"></main><section id="battle"><canvas id="cv"></canvas><div id="hud"><div class="row"><b id="wave"></b><b class="gold" id="gold"></b><button id="pause">Ⅱ</button></div><div class="bar"><i id="hp"></i></div><small id="hptext"></small><small id="combatResource" style="display:block;color:#e5c28b"></small><div id="bossHud" hidden><div class="row"><b id="bossName"></b><span id="bossPhase"></span></div><div id="bossTrack" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><i id="bossFill"></i><span id="bossMarkers"></span></div><div class="row"><span id="bossHealth"></span><span id="bossStatus"></span></div></div></div><div id="notice"></div><div id="joy"><div id="knob"></div></div><button id="special"></button><button id="combatAction" style="position:absolute;right:20px;bottom:calc(152px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;z-index:4;touch-action:none" hidden>Guard</button><div id="overlay"><p id="pauseSeed" hidden></p><p id="enemyInspect" hidden style="font-size:12px;max-width:290px;white-space:pre-line"></p><h2>Paused</h2><button id="resume">Resume</button><button id="retreat">Return to camp</button></div></section><main id="result"></main><script>
+</style></head><body><main id="camp"></main><section id="battle"><canvas id="cv"></canvas><div id="hud"><div class="row"><b id="wave"></b><b class="gold" id="gold"></b><button id="pause">Ⅱ</button></div><div class="bar"><i id="hp"></i></div><small id="hptext"></small><small id="combatResource" style="display:block;color:#e5c28b"></small><small id="saveBattleStatus" style="display:block;color:#f0c572" hidden></small><div id="bossHud" hidden><div class="row"><b id="bossName"></b><span id="bossPhase"></span></div><div id="bossTrack" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><i id="bossFill"></i><span id="bossMarkers"></span></div><div class="row"><span id="bossHealth"></span><span id="bossStatus"></span></div></div></div><div id="notice"></div><div id="joy"><div id="knob"></div></div><button id="special"></button><button id="combatAction" style="position:absolute;right:20px;bottom:calc(152px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;z-index:4;touch-action:none" hidden>Guard</button><div id="overlay"><p id="pauseSeed" hidden></p><p id="enemyInspect" hidden style="font-size:12px;max-width:290px;white-space:pre-line"></p><h2>Paused</h2><button id="resume">Resume</button><button id="retreat">Return to camp</button></div></section><main id="result"></main><script>
 'use strict';
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const C={Warrior:{hp:150,dmg:20,armor:3,range:43,rate:.65,speed:110,color:'#91a9c3',weapon:'Longsword',abilities:[['Whirlwind',5],['Shield Bash',4],['Earthshatter',8],['Bulwark',10]],skills:[['Iron Edge',25,5],['Fortitude',30,25],['Plate Armor',40,2],['Battle Mastery',55,12],['Swiftness',45,8]]},Rogue:{hp:100,dmg:12,armor:1,range:36,rate:.40,speed:135,color:'#79aa80',weapon:'Twin daggers',abilities:[['Blade Flurry',6],['Shadow Strike',7],['Fan of Knives',9],['Phantom Step',8]],skills:[['Sharpened Blades',25,4],['Vitality',30,20],['Evasion',40,5],['Assassination',55,14],['Agility',45,10]]},Mage:{hp:85,dmg:25,armor:0,range:120,rate:.9,speed:105,color:'#b28ce5',weapon:'Arcane staff',abilities:[['Fireball',5],['Frost Nova',7],['Lightning',6],['Arcane Barrier',10]],skills:[['Arcane Focus',25,7],['Mana Shield',30,20],['Frost Ward',40,2],['Spell Mastery',55,18],['Haste',45,8]]}};
 const trees={Warrior:[['Berserker',['Bloodlust','Frenzy','Rampage'],['Attack damage +6%','Attack speed +5%','Critical chance +4%']],['Guardian',['Iron Skin','Fortress','Last Stand'],['Armor +1','Maximum HP +8%','Damage reduction +4%']],['Warlord',['Cleave','Shockwave','War Cry'],['Melee splash +8%','Special damage +8%','Special cooldown -5%']]],Rogue:[['Assassin',['Precision','Execution','Death Mark'],['Critical chance +4%','Critical damage +15%','Attack damage +6%']],['Duelist',['Quick Hands','Footwork','Riposte'],['Attack speed +5%','Evasion +3%','Damage reduction +4%']],['Shadowblade',['Venom','Shadow Step','Nightfall'],['Poison damage +5%','Movement speed +4%','Special cooldown -5%']]],Mage:[['Pyromancer',['Ember','Combustion','Inferno'],['Burn damage +5%','Attack damage +6%','Special damage +8%']],['Cryomancer',['Chill','Ice Armor','Deep Freeze'],['Enemy slow +6%','Armor +1','Special stun +0.3s']],['Stormcaller',['Static','Chain Lightning','Tempest'],['Attack speed +5%','Chain damage +8%','Special cooldown -5%']]]};
-function initProgress(v){if(!v.progress)v.progress={};for(const k of Object.keys(C)){let q=v.progress[k];if(!q){v.progress[k]={xp:0,ranks:Array(9).fill(0)};continue}if(!Number.isSafeInteger(q.xp)||q.xp<0||!Array.isArray(q.ranks)||q.ranks.length!==9||q.ranks.some(n=>!Number.isInteger(n)||n<0||n>5))throw Error('Invalid specialization data');if(q.ranks.filter(n=>n>0).length>level(q)-1)throw Error('Invalid skill points');for(let i=0;i<9;i++)if(i%3&&q.ranks[i]>0&&q.ranks[i-1]<2)throw Error('Invalid prerequisite')}return v}
+function initProgress(v){if(v.progress===undefined)v.progress={};if(!v.progress||typeof v.progress!=='object'||Array.isArray(v.progress))throw Error('Invalid progression container');for(const k of Object.keys(C)){let q=v.progress[k];if(!q){v.progress[k]={xp:0,ranks:Array(9).fill(0)};continue}if(!Number.isSafeInteger(q.xp)||q.xp<0||!Array.isArray(q.ranks)||q.ranks.length!==9||q.ranks.some(n=>!Number.isInteger(n)||n<0||n>5))throw Error('Invalid specialization data');if(q.ranks.filter(n=>n>0).length>level(q)-1)throw Error('Invalid skill points');for(let i=0;i<9;i++)if(i%3&&q.ranks[i]>0&&q.ranks[i-1]<2)throw Error('Invalid prerequisite')}return v}
 function level(q){return 1+Math.floor((Math.sqrt(1+8*q.xp/50)-1)/2)}
 function points(q){return level(q)-1-q.ranks.filter(n=>n>0).length}
 function rank(i){return d.progress[d.cls].ranks[i]}
@@ -16,7 +16,7 @@ const SLOTS=['Weapon','Off-hand','Helmet','Chestplate','Gloves','Boots','Ring','
 const NAMED_GEAR=Object.freeze(Object.fromEntries([["kingsfall","Kingsfall Blade",1,"Warrior","Weapon",0,"stagger",0.1],["fallen-crown","Crown of the Fallen",1,"Warrior","Helmet",0,"health",0.08],["royal-signet","Royal Signet",1,"All","Ring",0,"gold",0.1],["marrowfang","Marrowfang",2,"Rogue","Weapon",0,"bleed",0.2],["ossuary-staff","Ossuary Staff",2,"Mage","Weapon",0,"special",0.1],["architect-pendant","Architect's Pendant",2,"All","Amulet",0,"xp",0.1],["warden-judgment","Warden's Judgment",3,"Warrior","Weapon",2,"elite",0.1],["unbroken-bulwark","Unbroken Bulwark",3,"Warrior","Off-hand",0,"guard",0.05],["ironbound-greaves","Ironbound Greaves",3,"Warrior","Boots",0,"armor",0.08],["tidecaller","Tidecaller's Wand",4,"Mage","Weapon",1,"chill",0.15],["drowned-mantle","Drowned Mantle",4,"Mage","Chestplate",0,"barrier",0.1],["ring-deep","Ring of the Deep",4,"All","Ring",0,"water",0.25],["sovereign-ruin","Sovereign's Ruin",5,"Warrior","Weapon",1,"cleave",0.15],["voidstep","Voidstep",5,"Rogue","Weapon",1,"position",0.1],["heart-abyss","Heart of the Abyss",5,"All","Amulet",0,"regen",0.2]].map(([id,name,floor,cls,slot,base,effect,value])=>[id,Object.freeze({id,name,floor,cls,slot,base,effect,value,rarity:floor===5?5:4})]))),SET_NAMES=Object.freeze({Warrior:'Ironbound',Rogue:'Shadowweave',Mage:'Arcane Covenant'}),SET_SLOTS=['Helmet','Chestplate','Gloves','Boots'],BOSS_LOOT_IDS=['hollow_king','bone_architect','iron_warden','drowned_hierophant','abyssal_sovereign'];
 function initEquipmentExpansion(v){if(v.materials===undefined)v.materials={shards:0,essence:0};if(v.claimStash===undefined)v.claimStash=[];if(v.namedPity===undefined)v.namedPity={};if(!v.materials||typeof v.materials!=='object'||Array.isArray(v.materials)||Object.keys(v.materials).length!==2||['shards','essence'].some(k=>!Number.isInteger(v.materials[k])||v.materials[k]<0||v.materials[k]>9999))throw Error('Invalid materials');if(!Array.isArray(v.claimStash)||v.claimStash.length>20)throw Error('Invalid claim stash');if(!v.namedPity||typeof v.namedPity!=='object'||Array.isArray(v.namedPity)||Object.entries(v.namedPity).some(([k,n])=>!BOSS_LOOT_IDS.includes(k)||!Number.isInteger(n)||n<0||n>9))throw Error('Invalid named pity');return v}
 function validateExpandedItem(it){if(it.enhancement!==undefined&&(!Number.isInteger(it.enhancement)||it.enhancement<0||it.enhancement>5))throw Error('Invalid enhancement');if(it.named!==undefined){let def=Object.hasOwn(NAMED_GEAR,it.named)?NAMED_GEAR[it.named]:null;if(!def||it.cls!==def.cls||it.slot!==def.slot||it.base!==def.base||it.rarity!==def.rarity||it.set!==undefined)throw Error('Invalid named item')}if(it.set!==undefined&&(!Object.hasOwn(SET_NAMES,it.cls)||it.set!==SET_NAMES[it.cls]||!SET_SLOTS.includes(it.slot)||it.rarity<2))throw Error('Invalid set item')}
-function initGear(v){initEquipmentExpansion(v);if(v.inventory===undefined)v.inventory=[];if(v.equipment===undefined)v.equipment=Object.fromEntries(Object.keys(C).map(k=>[k,{}]));if(!Array.isArray(v.inventory)||v.inventory.length>40||!v.equipment||typeof v.equipment!=='object')throw Error('Invalid inventory');let ids=new Set();function check(it,cls,slot){if(!it||typeof it.id!=='string'||!/^[a-z0-9-]{1,80}$/.test(it.id)||ids.has(it.id)||!SLOTS.includes(it.slot)||!Number.isInteger(it.rarity)||it.rarity<0||it.rarity>5||!Number.isInteger(it.level)||it.level<1||it.level>18||!['Warrior','Rogue','Mage','All'].includes(it.cls)||((SLOTS.indexOf(it.slot)>=6)!==(it.cls==='All'))||!it.attrs||typeof it.attrs!=='object'||Array.isArray(it.attrs)||!Object.keys(it.attrs).length||Object.entries(it.attrs).some(([k,n])=>!Object.hasOwn(ATTR,k)||!Number.isInteger(n)||n<1||n>100)||!Number.isInteger(it.base)||it.base<0||it.base>2||(cls&&(it.cls!=='All'&&it.cls!==cls||it.slot!==slot)))throw Error('Invalid item');if(it.locked!==undefined&&typeof it.locked!=='boolean')throw Error('Invalid lock');validateExpandedItem(it);ids.add(it.id)}for(let it of v.inventory)check(it);for(let it of v.claimStash){check(it);if(!it.named&&!it.set)throw Error('Invalid stash item')}for(let k of Object.keys(C)){let eq=v.equipment[k];if(!eq||typeof eq!=='object'||Array.isArray(eq))throw Error('Invalid equipment');for(let [slot,it] of Object.entries(eq))check(it,k,slot)}return v}
+function initGear(v){initEquipmentExpansion(v);if(v.inventory===undefined)v.inventory=[];if(v.equipment===undefined)v.equipment=Object.fromEntries(Object.keys(C).map(k=>[k,{}]));if(!Array.isArray(v.inventory)||v.inventory.length>40||!v.equipment||typeof v.equipment!=='object'||Array.isArray(v.equipment))throw Error('Invalid inventory');let ids=new Set();function check(it,cls,slot){if(!it||typeof it.id!=='string'||!/^[a-z0-9-]{1,80}$/.test(it.id)||ids.has(it.id)||!SLOTS.includes(it.slot)||!Number.isInteger(it.rarity)||it.rarity<0||it.rarity>5||!Number.isInteger(it.level)||it.level<1||it.level>18||!['Warrior','Rogue','Mage','All'].includes(it.cls)||((SLOTS.indexOf(it.slot)>=6)!==(it.cls==='All'))||!it.attrs||typeof it.attrs!=='object'||Array.isArray(it.attrs)||!Object.keys(it.attrs).length||Object.entries(it.attrs).some(([k,n])=>!Object.hasOwn(ATTR,k)||!Number.isInteger(n)||n<1||n>100)||!Number.isInteger(it.base)||it.base<0||it.base>2||(cls&&(it.cls!=='All'&&it.cls!==cls||it.slot!==slot)))throw Error('Invalid item');if(it.locked!==undefined&&typeof it.locked!=='boolean')throw Error('Invalid lock');validateExpandedItem(it);ids.add(it.id)}for(let it of v.inventory)check(it);for(let it of v.claimStash){check(it);if(!it.named&&!it.set)throw Error('Invalid stash item')}for(let k of Object.keys(C)){let eq=v.equipment[k];if(!eq||typeof eq!=='object'||Array.isArray(eq))throw Error('Invalid equipment');for(let [slot,it] of Object.entries(eq))check(it,k,slot)}return v}
 function itemName(it){let suffix=it.enhancement?' +'+it.enhancement:'';if(it.named)return NAMED_GEAR[it.named].name+suffix;let i=SLOTS.indexOf(it.slot),names=i>=6?[it.slot]:GEAR[it.cls][i];return (it.set||['Iron','Tempered','Crypt','Hollow','Ancient','Soulforged'][it.rarity])+' '+names[it.base%names.length]+suffix}
 function rollItem(lv,bonus=0,allowSet=true){let n=Math.random()*100,r=n<50?0:n<78?1:n<92?2:n<98?3:n<99.8?4:5;r=Math.min(5,Math.max(r,bonus));let i=Math.floor(Math.random()*8),slot=SLOTS[i],cls=i>=6?'All':Math.random()<.75?d.cls:Object.keys(C)[Math.floor(Math.random()*3)],level=clamp(Math.round(lv),1,18),attrs={},primary=['dmg','armor','hp','hp','rate','speed','crit','power'][i],keys=Object.keys(ATTR).filter(k=>k!==primary);function amount(k){let scale=1+level*.22+r*.3;return Math.max(1,Math.round(({hp:7,dmg:2,armor:1,speed:2,crit:1,rate:1,power:3,cooldown:1}[k])*scale*(.8+Math.random()*.4)))}attrs[primary]=amount(primary);for(let j=0;j<r;j++){let k=keys.splice(Math.floor(Math.random()*keys.length),1)[0];attrs[k]=amount(k)}let it={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2),slot,cls,rarity:r,level,base:Math.floor(Math.random()*3),attrs};if(allowSet&&dungeon&&depth>=2&&depth<=5&&r>=2&&SET_SLOTS.includes(slot)&&Math.random()<.1)it.set=SET_NAMES[cls];return it}
 function rollNamedItem(def,lv){let it=rollItem(lv,def.rarity,false),primary=['dmg','armor','hp','hp','rate','speed','crit','power'][SLOTS.indexOf(def.slot)];it.cls=def.cls;it.slot=def.slot;it.base=def.base;it.rarity=def.rarity;it.named=def.id;if(!it.attrs[primary])it.attrs[primary]=Math.max(1,Math.round(({hp:7,dmg:2,armor:1,speed:2,crit:1,rate:1,power:3,cooldown:1}[primary])*(1+it.level*.22+it.rarity*.3)));return it}
@@ -119,10 +119,557 @@ function recordEncounter(e,defeated=false){if(bossBlocked(e)||!bestiaryEligible(
 function recordBestiaryKill(e){if(!bestiaryEligible(e)||e.hp>0||bestiaryKilled.has(e))return false;recordEncounter(e,true);let {boss,q}=bestiaryEntry(e),before=getResearchLevel(q,boss);bestiaryKilled.add(e);q.kills=bestiaryInc(q.kills);if(!boss){let rank=bestiaryRarity(e);q.rarityKilled[rank]=bestiaryInc(q.rarityKilled[rank]);for(let n of bestiaryMods(e)){let m=d.bestiary.modifiers[n];if(m)m.kills=bestiaryInc(m.kills)}}let after=getResearchLevel(q,boss);if(after>before)bestiaryNotify((after===5?'Mastered · ':'Research unlocked · ')+(boss?BOSS_REGISTRY[getSpeciesId(e)].name:e.n));bestiaryDirty=true;return true}
 function flushBestiary(){if(bestiaryDirty)save()}
 function tickBestiary(dt){bestiaryNoticeTime=Math.max(0,bestiaryNoticeTime-dt);bestiaryScan-=dt;if(bestiaryScan<=0){bestiaryScan=.2;for(let e of en)if(!bestiarySeen.has(e))recordEncounter(e)}bestiaryFlush-=dt;if(bestiaryFlush<=0){bestiaryFlush=2;flushBestiary()}}
-function valid(v){if(!v||!C[v.cls]||!Number.isSafeInteger(v.gold)||v.gold<0)throw Error('Invalid save');for(const k of Object.keys(C)){if(!Array.isArray(v.up?.[k])||v.up[k].length!==5||v.up[k].some(n=>!Number.isInteger(n)||n<0||n>20)||!Number.isInteger(v.ability?.[k])||v.ability[k]<0||v.ability[k]>=C[k].abilities.length)throw Error('Invalid upgrades')}for(const k of ['best','runs','wins'])if(!Number.isSafeInteger(v[k])||v[k]<0)throw Error('Invalid statistics');for(const k of Object.keys(C))if(v.combatAbility?.[k]===3&&v.ability[k]===0)v.ability[k]=3;delete v.combatAbility;return initBestiary(initDepth(initGear(initProgress(v))))}
-let d=initBestiary(initDepth(initGear(initProgress(fresh())))),storage=true;try{let s=localStorage.getItem('hollowCryptStandalone');if(s)d=valid(JSON.parse(s))}catch(e){storage=false}
-function serializeCombatSave(v){let copy={...v,ability:{...v.ability}},extra={};delete copy.combatAbility;for(const k of Object.keys(C))if(copy.ability[k]===3){extra[k]=3;copy.ability[k]=0}if(Object.keys(extra).length)copy.combatAbility=extra;return JSON.stringify(copy)}
-function save(){try{localStorage.setItem('hollowCryptStandalone',serializeCombatSave(d));storage=true;bestiaryDirty=false}catch(e){storage=false}}
+// v0.6.6 narrative foundation. This block has no storage, UI, or live-game dependencies.
+const NARRATIVE_VERSION = 1;
+const NARRATIVE_ENTRIES = Object.freeze(Object.fromEntries([
+  {
+    id: 'crypt.outer.seed_order',
+    title: 'The Seed Wagons',
+    kind: 'environment',
+    floor: 1,
+    sourceLabel: 'Outer Crypt',
+    text: 'The last wagon is to carry seed, not tribute. Whatever audience awaits us below, the fields must still be planted when we return. Let no officer purchase passage with grain taken from the villages. We have come to bring something home to them.'
+  },
+  {
+    id: 'crypt.outer.empty_places',
+    title: 'Places at the Table',
+    kind: 'environment',
+    floor: 1,
+    sourceLabel: 'Outer Crypt',
+    text: 'The servants laid the table again. His Majesty asked whether the outer villages had arrived, and I told him the roads were difficult. I have used that answer for so long that I no longer remember the last time it was true. Tonight he ordered more places set.'
+  },
+  {
+    id: 'crypt.ossuary.replacement_notes',
+    title: 'Replacement Notes',
+    kind: 'environment',
+    floor: 2,
+    sourceLabel: 'Ossuary',
+    text: 'Joint replaced. Motion restored. Rib replaced. Frame stable. Every damaged portion can be exchanged. The small forms brought from above cannot be repaired in the same manner. Their arrangements remain intact, yet something necessary is absent. No part matching the absence has been found.'
+  },
+  {
+    id: 'crypt.ossuary.unfinished_heart',
+    title: 'The Unfinished Heart',
+    kind: 'environment',
+    floor: 2,
+    sourceLabel: 'Ossuary',
+    text: 'A delicate cage of bone surrounds an unfinished chamber. Several smaller versions lie nearby, each built differently. One has channels for fluid. Another has no opening at all. The newest rests beneath a note: The movement is correct. Begin again.'
+  },
+  {
+    id: 'crypt.iron.retreat_order',
+    title: 'Hold Until They Pass',
+    kind: 'environment',
+    floor: 3,
+    sourceLabel: 'Iron Depths',
+    text: 'Withdraw by the western passage. Carry those who cannot walk. Leave the stores and leave the wounded enemy. No one returns for either. I will hold here until the last company has crossed. Send the signal when you have reached open ground.'
+  },
+  {
+    id: 'crypt.iron.broken_signal',
+    title: 'The Broken Signal',
+    kind: 'environment',
+    floor: 3,
+    sourceLabel: 'Iron Depths',
+    text: 'The signal housing has been crushed from within the wall. Its cord disappears into stone that has grown around it. Someone has marked a waiting position beside the gate, then marked it again after the floor shifted. There is no recorded answer.'
+  },
+  {
+    id: 'crypt.drowned.patient_ledger',
+    title: 'The Patient Ledger',
+    kind: 'environment',
+    floor: 4,
+    sourceLabel: 'Drowned Sanctum',
+    text: 'Fever diminished after the third washing. Breathing clear. Patient asks after her daughter, whose name she remembers. After the fifth washing she no longer knows the name. She says this troubles her less than it did. Record as improvement pending further observation.'
+  },
+  {
+    id: 'crypt.drowned.shared_prayer',
+    title: 'A Shared Prayer',
+    kind: 'environment',
+    floor: 4,
+    sourceLabel: 'Drowned Sanctum',
+    text: 'At first they prayed for different things: a child to wake, a pain to end, a boat to return. Later pages repeat the same request in different hands. On the last page, even the handwriting is difficult to tell apart. Let none of us be alone again.'
+  },
+  {
+    id: 'crypt.abyss.unmatched_fragment',
+    title: 'An Unmatched Fragment',
+    kind: 'environment',
+    floor: 5,
+    sourceLabel: 'Abyssal Threshold',
+    text: 'The polished surface reflects an arm where no arm is raised. Turn the fragment, and the reflection changes before your hand does. Along its broken edge are several abandoned attempts to draw the same face. None quite agree.'
+  },
+  {
+    id: 'crypt.abyss.interrupted_inscription',
+    title: 'An Interrupted Inscription',
+    kind: 'environment',
+    floor: 5,
+    sourceLabel: 'Abyssal Threshold',
+    text: 'I remember a place I cannot find. I remember speaking words that do not fit this mouth. If the memory is mine, why does it surprise me? If it belongs to another, why does losing it feel like losing something of myself?'
+  },
+  {
+    id: 'boss.hollow_king.observation',
+    title: 'The Hollow King',
+    kind: 'boss',
+    bossId: 'hollow_king',
+    floor: 1,
+    sourceLabel: 'Observed encounter',
+    text: 'A crowned figure guards the crypt. Its heavy weapon and imposing armor give it the bearing of a ruler, though no living court attends it.'
+  },
+  {
+    id: 'boss.bone_architect.observation',
+    title: 'The Bone Architect',
+    kind: 'boss',
+    bossId: 'bone_architect',
+    floor: 2,
+    sourceLabel: 'Observed encounter',
+    text: 'The skeletal figure raises structures from bone and commands the dead. Walls and eruptions reshape the space around it, as though the chamber were still being built.'
+  },
+  {
+    id: 'boss.iron_warden.observation',
+    title: 'The Iron Warden',
+    kind: 'boss',
+    bossId: 'iron_warden',
+    floor: 3,
+    sourceLabel: 'Observed encounter',
+    text: 'An armored defender holds the passage with a hammer and chains. Its attacks leave little room to pass.'
+  },
+  {
+    id: 'boss.drowned_hierophant.observation',
+    title: 'The Drowned Hierophant',
+    kind: 'boss',
+    bossId: 'drowned_hierophant',
+    floor: 4,
+    sourceLabel: 'Observed encounter',
+    text: 'A robed figure commands water and spirits. Pools gather around it, turning the chamber into a shifting trap.'
+  },
+  {
+    id: 'boss.abyssal_sovereign.observation',
+    title: 'The Abyssal Sovereign',
+    kind: 'boss',
+    bossId: 'abyssal_sovereign',
+    floor: 5,
+    sourceLabel: 'Observed encounter',
+    text: 'A crowned figure surrounds itself with void energy. Eruptions and dividing patterns break the ground around it.'
+  }
+].map(entry => [entry.id, Object.freeze(entry)])));
+
+function narrativeObject(value) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  // Also accepts plain objects from another realm and null-prototype records.
+  return prototype === null || Object.getPrototypeOf(prototype) === null;
+}
+
+function narrativeOwn(value, key) {
+  return narrativeObject(value) && Object.hasOwn(value, key);
+}
+
+function narrativeEntry(id) {
+  return typeof id === 'string' && Object.hasOwn(NARRATIVE_ENTRIES, id)
+    ? NARRATIVE_ENTRIES[id]
+    : null;
+}
+
+function narrativeSourceAllowed(entry, source) {
+  if (entry.kind === 'environment') return source === 'environment';
+  return entry.kind === 'boss' && (source === 'boss_encounter' || source === 'legacy_bestiary');
+}
+
+function narrativeDiscoveryValid(record, entry) {
+  return narrativeObject(record)
+    && narrativeOwn(record, 'read') && typeof record.read === 'boolean'
+    && narrativeOwn(record, 'source') && narrativeSourceAllowed(entry, record.source);
+}
+
+function narrativeObservationValid(record) {
+  return narrativeObject(record)
+    && narrativeOwn(record, 'encountered') && record.encountered === true
+    && narrativeOwn(record, 'source')
+    && (record.source === 'boss_encounter' || record.source === 'legacy_bestiary');
+}
+
+function freshNarrative() {
+  return {
+    schemaVersion: NARRATIVE_VERSION,
+    discoveries: {},
+    bossObservations: {},
+    storyAnchors: {},
+    sundering: {state: 'unavailable'}
+  };
+}
+
+function narrativeStatus(v) {
+  if (!narrativeObject(v)) return 'invalid';
+  if (!Object.hasOwn(v, 'narrative')) return 'missing';
+  const narrative = v.narrative;
+  if (!narrativeObject(narrative) || !narrativeOwn(narrative, 'schemaVersion')) return 'invalid';
+  if (Number.isSafeInteger(narrative.schemaVersion) && narrative.schemaVersion > NARRATIVE_VERSION) {
+    return 'future';
+  }
+  if (narrative.schemaVersion !== NARRATIVE_VERSION) return 'invalid';
+  for (const key of ['discoveries', 'bossObservations', 'storyAnchors', 'sundering']) {
+    if (!narrativeOwn(narrative, key) || !narrativeObject(narrative[key])) return 'invalid';
+  }
+  if (!narrativeOwn(narrative.sundering, 'state') || narrative.sundering.state !== 'unavailable') {
+    return 'invalid';
+  }
+  // Unknown IDs and fields remain opaque. Validate only fields this version understands.
+  for (const entry of Object.values(NARRATIVE_ENTRIES)) {
+    if (Object.hasOwn(narrative.discoveries, entry.id)
+      && !narrativeDiscoveryValid(narrative.discoveries[entry.id], entry)) return 'invalid';
+    if (entry.kind === 'boss' && Object.hasOwn(narrative.bossObservations, entry.bossId)
+      && !narrativeObservationValid(narrative.bossObservations[entry.bossId])) return 'invalid';
+  }
+  return 'supported';
+}
+
+function initNarrative(v) {
+  // A present invalid/future payload is preserved verbatim for recovery or a newer reader.
+  if (narrativeStatus(v) === 'missing' && Object.isExtensible(v)) v.narrative = freshNarrative();
+  return v;
+}
+
+function unlockNarrative(v, id, source) {
+  const entry = narrativeEntry(id);
+  if (!entry || !narrativeSourceAllowed(entry, source) || narrativeStatus(v) !== 'supported') {
+    return false;
+  }
+  const narrative = v.narrative;
+  if (Object.hasOwn(narrative.discoveries, id) || !Object.isExtensible(narrative.discoveries)) return false;
+  const needsObservation = entry.kind === 'boss'
+    && !Object.hasOwn(narrative.bossObservations, entry.bossId);
+  // Preflight both maps so an immutable observation table cannot cause a partial unlock.
+  if (needsObservation && !Object.isExtensible(narrative.bossObservations)) return false;
+  narrative.discoveries[id] = {read: false, source};
+  if (needsObservation) narrative.bossObservations[entry.bossId] = {encountered: true, source};
+  return true;
+}
+
+function narrativeBestiaryRecordValid(record) {
+  return narrativeObject(record)
+    && narrativeOwn(record, 'discovered') && record.discovered === true
+    && narrativeOwn(record, 'encounters') && Number.isSafeInteger(record.encounters) && record.encounters >= 0
+    && narrativeOwn(record, 'kills') && Number.isSafeInteger(record.kills)
+    && record.kills >= 0 && record.kills <= record.encounters;
+}
+
+function backfillNarrative(v) {
+  if (narrativeStatus(v) !== 'supported' || !narrativeOwn(v, 'bestiary')) return false;
+  const bestiary = v.bestiary;
+  if (!narrativeObject(bestiary) || !narrativeOwn(bestiary, 'schemaVersion')
+    || bestiary.schemaVersion !== 2 || !narrativeOwn(bestiary, 'bosses')
+    || !narrativeObject(bestiary.bosses)) return false;
+  let changed = false;
+  for (const entry of Object.values(NARRATIVE_ENTRIES)) {
+    if (entry.kind !== 'boss' || !Object.hasOwn(bestiary.bosses, entry.bossId)
+      || !narrativeBestiaryRecordValid(bestiary.bosses[entry.bossId])) continue;
+    if (unlockNarrative(v, entry.id, 'legacy_bestiary')) changed = true;
+    // A supported save may already have a discovery but no matching observation.
+    // Repair that one known fact only when this validated bestiary record supports it.
+    if (!Object.hasOwn(v.narrative.bossObservations, entry.bossId)
+      && Object.isExtensible(v.narrative.bossObservations)) {
+      v.narrative.bossObservations[entry.bossId] = {encountered: true, source: 'legacy_bestiary'};
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+function markNarrativeRead(v, id) {
+  if (!narrativeEntry(id) || narrativeStatus(v) !== 'supported'
+    || !Object.hasOwn(v.narrative.discoveries, id)) return false;
+  const record = v.narrative.discoveries[id];
+  const descriptor = Object.getOwnPropertyDescriptor(record, 'read');
+  if (record.read || !descriptor || descriptor.writable !== true) return false;
+  record.read = true;
+  return true;
+}
+
+function discoveredNarrative(v) {
+  if (narrativeStatus(v) !== 'supported') return [];
+  const discoveries = v.narrative.discoveries;
+  return Object.values(NARRATIVE_ENTRIES)
+    .filter(entry => Object.hasOwn(discoveries, entry.id))
+    .map(entry => ({...entry, read: discoveries[entry.id].read, source: discoveries[entry.id].source}));
+}
+
+function valid(v){if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.cls!=='string'||!Object.hasOwn(C,v.cls)||!Number.isSafeInteger(v.gold)||v.gold<0)throw Error('Invalid save');for(const k of Object.keys(C)){if(!Array.isArray(v.up?.[k])||v.up[k].length!==5||v.up[k].some(n=>!Number.isInteger(n)||n<0||n>20)||!Number.isInteger(v.ability?.[k])||v.ability[k]<0||v.ability[k]>=C[k].abilities.length)throw Error('Invalid upgrades')}for(const k of ['best','runs','wins'])if(!Number.isSafeInteger(v[k])||v[k]<0)throw Error('Invalid statistics');for(const k of Object.keys(C))if(v.combatAbility?.[k]===3&&v.ability[k]===0)v.ability[k]=3;delete v.combatAbility;initNarrative(initBestiary(initDepth(initGear(initProgress(v)))));backfillNarrative(v);return v}
+// Save operations preserve the original bytes until a candidate is durably written.
+const SAVE_KEY = 'hollowCryptStandalone';
+const SAVE_BACKUP_KEY = SAVE_KEY + 'Backup066';
+const SAVE_RECOVERY_KEY = SAVE_KEY + 'Recovery066';
+let d = initNarrative(initBestiary(initDepth(initGear(initProgress(fresh())))));
+let storage = true, saveBlocked = false, saveError = '', saveReadUnknown = false;
+let lastStoredRaw = null, originalSaveRaw = null, backupPending = false;
+let saveRevision = 0, importSequence = 0, saveStateReady = true;
+
+function loadProtectedSave() {
+  let raw;
+  try {
+    raw = localStorage.getItem(SAVE_KEY);
+  } catch (error) {
+    saveReadUnknown = true;
+    saveStateReady = false;
+    saveBlocked = true;
+    storage = false;
+    saveError = 'Your saved game could not be read. Retry loading in Settings; the stored data has not been replaced.';
+    return false;
+  }
+  saveReadUnknown = false;
+  lastStoredRaw = raw;
+  originalSaveRaw = raw;
+  try {
+    const candidate = raw === null
+      ? initNarrative(initBestiary(initDepth(initGear(initProgress(fresh())))))
+      : valid(JSON.parse(raw));
+    d = candidate;
+    backupPending = raw !== null;
+    saveStateReady = true;
+    saveBlocked = false;
+    storage = true;
+    saveError = '';
+    return true;
+  } catch (error) {
+    saveStateReady = false;
+    saveBlocked = true;
+    storage = false;
+    saveError = 'Your saved game needs recovery. It has been protected from replacement. Export the original or restore a backup in Settings.';
+    return false;
+  }
+}
+loadProtectedSave();
+
+function serializeCombatSave(v) {
+  let copy = {...v, ability: {...v.ability}}, extra = {};
+  delete copy.combatAbility;
+  for (const k of Object.keys(C)) {
+    if (copy.ability[k] === 3) {
+      extra[k] = 3;
+      copy.ability[k] = 0;
+    }
+  }
+  if (Object.keys(extra).length) copy.combatAbility = extra;
+  return JSON.stringify(copy);
+}
+
+function saveStatusMessage() {
+  if (saveError) return saveError;
+  if (!storage) return 'Progress has not been saved. Retry saving or export your session in Settings.';
+  const status = narrativeStatus(d);
+  if (status === 'future') return 'This save contains newer story data. It is preserved, and story updates are paused in this version.';
+  if (status === 'invalid') return 'Some story data could not be read. Your character is available and that story data has been preserved.';
+  return '';
+}
+
+function refreshSaveStatus() {
+  const message = saveStatusMessage();
+  const notice = $('saveStatus');
+  if (notice) {
+    notice.textContent = message;
+    notice.hidden = !message;
+  }
+  const battleNotice = $('saveBattleStatus');
+  if (battleNotice) {
+    battleNotice.textContent = storage ? '' : 'Progress is not saved. Open Settings at camp for recovery.';
+    battleNotice.hidden = storage;
+  }
+}
+
+function failSave(message, blocked = false) {
+  storage = false;
+  saveError = message;
+  if (blocked) saveBlocked = true;
+  refreshSaveStatus();
+  return false;
+}
+
+function preserveSaveSource(raw, replacing) {
+  if (raw === null) return;
+  // Keep the first original forever. Explicit imports/restores retain the most
+  // recently displaced primary separately, even if the original already exists.
+  const original = localStorage.getItem(SAVE_BACKUP_KEY);
+  if (original === null) {
+    localStorage.setItem(SAVE_BACKUP_KEY, raw);
+    if (localStorage.getItem(SAVE_BACKUP_KEY) !== raw) throw Error('Backup write not retained');
+  } else if (replacing && original !== raw) {
+    localStorage.setItem(SAVE_RECOVERY_KEY, raw);
+    if (localStorage.getItem(SAVE_RECOVERY_KEY) !== raw) throw Error('Recovery write not retained');
+  }
+}
+
+function persistSaveCandidate(candidate, {adopt = false, replacing = false} = {}) {
+  if (saveBlocked && !replacing) {
+    storage = false;
+    refreshSaveStatus();
+    return false;
+  }
+  let serialized, previous;
+  try {
+    serialized = serializeCombatSave(candidate);
+    previous = localStorage.getItem(SAVE_KEY);
+    // An explicit import may replace initially unreadable storage only after
+    // it can actually be read and preserved. A stale tab never overwrites it.
+    if (!(replacing && saveReadUnknown) && previous !== lastStoredRaw) {
+      return failSave('Another window changed this save. Export this session if needed, then reload to use the latest saved game.', true);
+    }
+    if (backupPending || replacing) preserveSaveSource(previous, replacing);
+    // This detects intervening changes; localStorage has no atomic multi-tab CAS.
+    if (localStorage.getItem(SAVE_KEY) !== previous) {
+      return failSave('Another window changed this save. Export this session if needed, then reload to use the latest saved game.', true);
+    }
+    localStorage.setItem(SAVE_KEY, serialized);
+  } catch (error) {
+    return failSave('Progress could not be saved. Your stored game is unchanged. Retry saving or export your session in Settings.');
+  }
+  if (adopt) d = candidate;
+  if (replacing) originalSaveRaw = previous;
+  lastStoredRaw = serialized;
+  backupPending = false;
+  saveReadUnknown = false;
+  saveStateReady = true;
+  saveBlocked = false;
+  storage = true;
+  saveError = '';
+  saveRevision++;
+  bestiaryDirty = false;
+  refreshSaveStatus();
+  return true;
+}
+
+function save() {
+  return persistSaveCandidate(d);
+}
+
+function retrySave() {
+  if (saveReadUnknown) {
+    if (!loadProtectedSave()) {
+      refreshSaveStatus();
+      return false;
+    }
+  }
+  return save();
+}
+
+function recoverySaveText() {
+  return originalSaveRaw;
+}
+
+function importSaveText(raw) {
+  importSequence++;
+  if (mode !== 'camp') {
+    saveError = 'Return to camp before importing a save.';
+    refreshSaveStatus();
+    return false;
+  }
+  let candidate;
+  try {
+    if (typeof raw !== 'string') throw Error('Invalid import');
+    candidate = valid(JSON.parse(raw));
+  } catch (error) {
+    saveError = 'That file could not be imported. Your current and stored games have not been replaced.';
+    refreshSaveStatus();
+    return false;
+  }
+  return persistSaveCandidate(candidate, {adopt: true, replacing: true});
+}
+
+function restoreSaveBackup() {
+  if (mode !== 'camp') return false;
+  let raw;
+  try {
+    raw = localStorage.getItem(SAVE_BACKUP_KEY);
+  } catch (error) {
+    return failSave('The original backup could not be read. Your current game has not been replaced.');
+  }
+  if (raw === null) {
+    saveError = 'No original backup is available on this device.';
+    refreshSaveStatus();
+    return false;
+  }
+  return importSaveText(raw);
+}
+
+function mutateNarrative(operation) {
+  if (saveBlocked || narrativeStatus(d) !== 'supported') return false;
+  const candidate = {...d, narrative: JSON.parse(JSON.stringify(d.narrative))};
+  if (!operation(candidate)) return false;
+  return persistSaveCandidate(candidate, {adopt: true});
+}
+
+function discoverLore(id, source) {
+  return mutateNarrative(candidate => unlockNarrative(candidate, id, source));
+}
+
+function readLore(id) {
+  return mutateNarrative(candidate => markNarrativeRead(candidate, id));
+}
+
+function downloadSaveText(raw, name) {
+  if (typeof raw !== 'string') return false;
+  const url = URL.createObjectURL(new Blob([raw], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
+
+function exportSavedBackup(key, name) {
+  try {
+    if (!downloadSaveText(localStorage.getItem(key), name)) {
+      $('msg').textContent = 'That backup is not available on this device.';
+    }
+  } catch (error) {
+    $('msg').textContent = 'That backup could not be read. No saved data was changed.';
+  }
+}
+
+function wireSaveControls() {
+  $('export').disabled = !saveStateReady;
+  $('export').onclick = () => {
+    if (saveStateReady) downloadSaveText(serializeCombatSave(d), 'hollow-crypt-save.json');
+  };
+  $('import').onclick = () => $('file').click();
+  $('file').onchange = async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    event.target.value = ''; // Allow selecting the same file again after a failed import.
+    const token = ++importSequence, revision = saveRevision, snapshot = serializeCombatSave(d);
+    const isCurrent = () => token === importSequence && revision === saveRevision
+      && mode === 'camp' && campView === 'settings' && serializeCombatSave(d) === snapshot;
+    try {
+      const raw = await file.text();
+      if (!isCurrent()) {
+        if (mode === 'camp' && campView === 'settings') $('msg').textContent = 'The game changed while the file was opening. Select the file again to import it.';
+        return;
+      }
+      if (!confirm('Replace this session with the selected save? The current stored data will be kept for recovery.')) return;
+      if (!isCurrent()) return;
+      if (importSaveText(raw)) {
+        camp();
+        $('msg').textContent = 'Save imported.';
+      } else {
+        $('msg').textContent = saveError;
+      }
+    } catch (error) {
+      if (token === importSequence && mode === 'camp' && campView === 'settings') {
+        $('msg').textContent = 'The file could not be opened. Your saved game has not been replaced.';
+      }
+    } finally {
+      if (token === importSequence && event.target) event.target.value = '';
+    }
+  };
+  $('retrySave').textContent = saveReadUnknown ? 'Retry loading' : 'Retry saving';
+  $('retrySave').onclick = () => { retrySave(); camp(); };
+  $('recoveryExport').disabled = recoverySaveText() === null;
+  $('recoveryExport').onclick = () => downloadSaveText(recoverySaveText(), 'hollow-crypt-original.json');
+  $('backupExport').onclick = () => exportSavedBackup(SAVE_BACKUP_KEY, 'hollow-crypt-original-backup.json');
+  $('replacedExport').onclick = () => exportSavedBackup(SAVE_RECOVERY_KEY, 'hollow-crypt-replaced-save.json');
+  $('restoreBackup').onclick = () => {
+    if (!confirm('Restore the original backup? Later progress in this session will be replaced; the current stored data will be kept for recovery.')) return;
+    if (restoreSaveBackup()) camp();
+    else $('msg').textContent = saveError;
+  };
+}
+
+
 function baseStats(){let c=C[d.cls],u=d.up[d.cls],w=d.cls==='Warrior',r=d.cls==='Rogue',m=d.cls==='Mage',a=rank;return{hp:Math.round((c.hp+u[1]*c.skills[1][2])*(1+(w?a(4)*.08:0))),dmg:Math.round((c.dmg+u[0]*c.skills[0][2])*(1+.06*(w?a(0):r?a(2):a(1)))),armor:c.armor+(r?0:u[2]*2)+(w?a(3):m?a(4):0),dodge:r?Math.min(.85,Math.min(.7,.1+u[2]*.05)+a(4)*.03):0,speed:(c.speed+u[4]*c.skills[4][2])*(1+(r?a(7)*.04:0)),power:u[3]*c.skills[3][2],rate:c.rate*(1-.05*(w?a(1):r?a(3):a(6))),crit:(r?.20:0)+.04*(w?a(2):r?a(0):0),critMult:2+(r?a(1)*.15:0),reduce:.04*(w?a(5):r?a(5):0),specialMult:1+.08*(w?a(7):m?a(2):0),cooldown:1-.05*(w||r?a(8):a(8)),splash:w?a(6)*.08:m?a(7)*.08:0,dot:r?a(6)*.05:m?a(0)*.05:0,slow:m?a(3)*.06:0,stun:m?a(5)*.3:0}}
 const WEAPON_PROFILES=Object.freeze({Sword:{damage:1,speed:1,range:1},Axe:{damage:1.25,speed:.8,range:1.05,cleave:.25},Mace:{damage:1.1,speed:.9,range:.9,stagger:.25},Dagger:{damage:1,speed:1,range:1,bleed:.12},'Short sword':{damage:1.2,speed:.85,range:1.2},Staff:{damage:1,speed:1,range:1,projectile:330},Wand:{damage:.75,speed:1.3,range:.9,projectile:400}});
 function weaponProfile(){let it=d.equipment[d.cls].Weapon;return it?WEAPON_PROFILES[GEAR[d.cls][0][it.base%GEAR[d.cls][0].length]]:null}
@@ -374,8 +921,8 @@ const CAMP_VIEWS=['hub','inventory','bestiary','character','forge','dungeon','se
 function navigateCamp(view){if(mode!=='camp'||!CAMP_VIEWS.includes(view))return false;campView=view;camp();window.scrollTo(0,0);return true}
 function forgeUI(){let owned=[...d.inventory,...Object.values(d.equipment[d.cls])];return '<h2>Forge</h2><p class="gold">◆ '+d.gold+' G · '+d.materials.shards+' Iron Shards · '+d.materials.essence+' Crypt Essence</p><p><small>Enhance to +5. Salvage unlocked backpack items for shards.</small></p>'+owned.map(it=>{let cost=enhancementCost(it),can=cost&&d.gold>=cost[0]&&d.materials.shards>=cost[1]&&d.materials.essence>=cost[2],inPack=d.inventory.includes(it);return '<div class="skill"><b style="color:'+RC[it.rarity]+'">'+itemName(it)+'</b><p><small>'+attrText(it)+'</small></p><div class="arm-actions"><button data-enhance="'+it.id+'" '+(can?'':'disabled')+'>'+(cost?'Enhance · '+cost[0]+' G / '+cost[1]+' shards / '+cost[2]+' essence':'MAX +5')+'</button>'+(inPack?'<button data-salvage="'+it.id+'" '+(it.locked?'disabled':'')+'>Salvage · '+(it.rarity+1)+' shards</button>':'')+'</div></div>'}).join('')+'<p><small>Advanced recipes unlock in a future update.</small></p>'}
 function claimUI(){return '<h2>Unclaimed rewards '+d.claimStash.length+'/20</h2>'+ (d.claimStash.length?d.claimStash.map(it=>'<div class="skill row"><b style="color:'+RC[it.rarity]+'">'+itemName(it)+'</b><button data-claim="'+it.id+'" '+(d.inventory.length>=40?'disabled':'')+'>Claim</button></div>').join(''):'<p>No unclaimed rewards.</p>')}
-function camp(){if(mode==='battle'){campView='hub';collect(true);flushBestiary();disposeEncounter()}cancelAnimationFrame(raf);resetInput();if(mode==='result')campView='hub';screen('camp');let c=C[d.cls],s=stats();let back='<button class="camp-back" data-view="hub">‹ Character hub</button>',body='';gearOpen=campView==='inventory'&&inventoryTab==='equipment';bestiaryOpen=campView==='bestiary';if(campView==='hub')body=`<div class="hub"><header><small>ZONE I · v0.6.5</small><h1>THE HOLLOW CRYPT</h1><div class="row"><b class="gold">◆ ${d.gold} G</b><small>Floor ${d.deepest}/5 unlocked</small></div></header><div class="magic-stage"><div class="magic-ring" aria-hidden="true"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="132" fill="none" stroke="#65b5ff" stroke-width="2" stroke-dasharray="20 7 3 7"/><circle cx="140" cy="140" r="120" fill="none" stroke="#367fbf"/><circle cx="140" cy="140" r="104" fill="none" stroke="#70bcff" stroke-dasharray="2 9"/><path d="M140 36L230 192H50ZM140 244L50 88H230Z" fill="none" stroke="#69adff" opacity=".6"/>${Array.from({length:24},(_,i)=>'<path transform="rotate('+i*15+' 140 140)" d="M136 20v9l8-5v9" fill="none" stroke="#9edaff"/>').join('')}</svg></div><div class="magic-inner" aria-hidden="true"></div><div class="hub-model">${modelUI(d.equipment[d.cls])}</div>${Object.keys(C).map((k,i)=>'<button class="class-orbit orbit-'+i+'" data-class="'+k+'" aria-pressed="'+(d.cls===k)+'"><span>'+['⚔','◈','✦'][i]+'</span><small>'+k+'</small></button>').join('')}<button class="hub-tome" data-view="bestiary"><span>📖</span>Bestiary</button><button class="hub-bag" data-view="inventory"><span>🎒</span>Inventory</button></div><p class="hub-stats">${Math.round(s.hp)} HP · ${Math.round(s.dmg)} ATK · ${s.armor.toFixed(1)} DEF</p><div class="hub-links"><button data-view="character">Character</button><button data-view="forge">Forge</button></div><button class="delve" data-view="dungeon">DELVE DEEPER</button><button class="hub-settings" data-view="settings">Settings · Saves · Updates${updateReady?' • New update':''}</button></div>`;else if(campView==='character')body=`<label>Equip special attack<select id="ability" class="wide">${c.abilities.map((a,i)=>`<option value="${i}" ${i===d.ability[d.cls]?'selected':''}>${a[0]} · ${a[1]}s cooldown</option>`).join('')}</select></label><h2>Permanent upgrades</h2><small>20 tiers per skill · Gold survives death</small>${c.skills.map((a,i)=>`<div class="skill row"><div><b>${a[0]}</b><br><small>${['Attack damage','Maximum health',d.cls==='Rogue'?'Evasion %':'Armor','Special damage','Movement speed'][i]} +${a[2]} · Tier ${d.up[d.cls][i]}/20</small></div><button data-buy="${i}" ${d.gold<cost(i)||d.up[d.cls][i]>=20?'disabled':''}>${d.up[d.cls][i]>=20?'MAX':cost(i)+' G'}</button></div>`).join('')}${treeUI()}`;else if(campView==='dungeon')body=`<h2>Descend into the crypt</h2><label>Dungeon floor<select id="depthSelect" class="wide">${DEPTH_NAMES.map((n,i)=>`<option value="${i+1}" ${i+1>d.deepest?'disabled':''} ${i+1===selectedDepth?'selected':''}>Floor ${i+1} · ${n}${i+1>d.deepest?' (locked)':''}</option>`).join('')}</select></label><small>Deepest unlocked floor: ${d.deepest}/5</small><button id="enter" class="primary wide">Explore selected floor</button><button id="survival" class="wide">Survival Mode — 10 waves</button>`;else if(campView==='settings')body=`<h2>Settings</h2><p><small>${storage?'Local saves enabled.':'Storage unavailable; export your save.'} Desktop: WASD/arrows, Space for special, Q for class action.</small></p><p id="updateStatus" aria-live="polite"></p><button id="checkUpdate">Check for updates</button> <button id="applyUpdate" hidden>Update &amp; Restart</button><p></p><button id="export">Export save</button> <button id="import">Import save</button><input id="file" type="file" accept=".json,application/json" hidden><p id="msg"></p>`;else if(campView==='bestiary')body=bestiaryUI();else if(campView==='forge')body=forgeUI();else if(campView==='inventory')body='<nav class="be-tabs">'+['equipment','materials','claims'].map(k=>'<button data-inventory-tab="'+k+'" aria-pressed="'+(inventoryTab===k)+'">'+k+'</button>').join('')+'</nav>'+(inventoryTab==='equipment'?gearUI():inventoryTab==='materials'?'<h2>Materials</h2><p>Iron Shards: '+d.materials.shards+'</p><p>Crypt Essence: '+d.materials.essence+'</p><button data-view="forge">Open forge</button>':claimUI());$('camp').innerHTML=(campView==='hub'?'':back)+body;
-if(campView==='settings')wireUpdate();if(campView==='inventory'&&inventoryTab==='equipment')wireGear();if(campView==='bestiary')wireBestiary();document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>navigateCamp(b.dataset.view));document.querySelectorAll('[data-inventory-tab]').forEach(b=>b.onclick=()=>{inventoryTab=b.dataset.inventoryTab;camp();window.scrollTo(0,0)});document.querySelectorAll('[data-enhance]').forEach(b=>b.onclick=()=>{enhanceItem(b.dataset.enhance);camp()});document.querySelectorAll('[data-salvage]').forEach(b=>b.onclick=()=>{let it=d.inventory.find(q=>q.id===b.dataset.salvage);if(it&&!it.locked&&confirm('Salvage '+itemName(it)+'?')){salvageItem(it.id);camp()}});document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{claimEquipment(b.dataset.claim);camp()});document.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{let i=+b.dataset.node,q=d.progress[d.cls],r=rank(i);if(r>=5||(i%3&&rank(i-1)<2))return;if(!r){if(points(q)<1)return}else{let c=skillCost(i);if(d.gold<c)return;d.gold-=c}q.ranks[i]++;save();camp()});document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{d.cls=b.dataset.class;save();camp()});document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let i=+b.dataset.buy;if(d.gold>=cost(i)&&d.up[d.cls][i]<20){d.gold-=cost(i);d.up[d.cls][i]++;save();camp()}});if(campView==='character')$('ability').onchange=e=>{d.ability[d.cls]=+e.target.value;save()};if(campView==='dungeon'){$('depthSelect').onchange=e=>{selectedDepth=+e.target.value};$('enter').onclick=()=>start(true);$('survival').onclick=()=>start(false)}if(campView==='settings'){$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([serializeCombatSave(d)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='hollow-crypt-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{d=valid(JSON.parse(await e.target.files[0].text()));save();camp()}catch(err){$('msg').textContent='Could not import save.'}}}}
+function camp(){if(mode==='battle'){campView='hub';collect(true);flushBestiary();disposeEncounter()}cancelAnimationFrame(raf);resetInput();if(mode==='result')campView='hub';screen('camp');if(saveBlocked)campView='settings';let c=C[d.cls],s=stats();let back='<button class="camp-back" data-view="hub">‹ Character hub</button>',body='';gearOpen=campView==='inventory'&&inventoryTab==='equipment';bestiaryOpen=campView==='bestiary';if(campView==='hub')body=`<div class="hub"><header><small>ZONE I · v0.6.6-dev.1</small><h1>THE HOLLOW CRYPT</h1><div class="row"><b class="gold">◆ ${d.gold} G</b><small>Floor ${d.deepest}/5 unlocked</small></div></header><div class="magic-stage"><div class="magic-ring" aria-hidden="true"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="132" fill="none" stroke="#65b5ff" stroke-width="2" stroke-dasharray="20 7 3 7"/><circle cx="140" cy="140" r="120" fill="none" stroke="#367fbf"/><circle cx="140" cy="140" r="104" fill="none" stroke="#70bcff" stroke-dasharray="2 9"/><path d="M140 36L230 192H50ZM140 244L50 88H230Z" fill="none" stroke="#69adff" opacity=".6"/>${Array.from({length:24},(_,i)=>'<path transform="rotate('+i*15+' 140 140)" d="M136 20v9l8-5v9" fill="none" stroke="#9edaff"/>').join('')}</svg></div><div class="magic-inner" aria-hidden="true"></div><div class="hub-model">${modelUI(d.equipment[d.cls])}</div>${Object.keys(C).map((k,i)=>'<button class="class-orbit orbit-'+i+'" data-class="'+k+'" aria-pressed="'+(d.cls===k)+'"><span>'+['⚔','◈','✦'][i]+'</span><small>'+k+'</small></button>').join('')}<button class="hub-tome" data-view="bestiary"><span>📖</span>Bestiary</button><button class="hub-bag" data-view="inventory"><span>🎒</span>Inventory</button></div><p class="hub-stats">${Math.round(s.hp)} HP · ${Math.round(s.dmg)} ATK · ${s.armor.toFixed(1)} DEF</p><div class="hub-links"><button data-view="character">Character</button><button data-view="forge">Forge</button></div><button class="delve" data-view="dungeon">DELVE DEEPER</button><button class="hub-settings" data-view="settings">Settings · Saves · Updates${updateReady?' • New update':''}</button></div>`;else if(campView==='character')body=`<label>Equip special attack<select id="ability" class="wide">${c.abilities.map((a,i)=>`<option value="${i}" ${i===d.ability[d.cls]?'selected':''}>${a[0]} · ${a[1]}s cooldown</option>`).join('')}</select></label><h2>Permanent upgrades</h2><small>20 tiers per skill · Gold survives death</small>${c.skills.map((a,i)=>`<div class="skill row"><div><b>${a[0]}</b><br><small>${['Attack damage','Maximum health',d.cls==='Rogue'?'Evasion %':'Armor','Special damage','Movement speed'][i]} +${a[2]} · Tier ${d.up[d.cls][i]}/20</small></div><button data-buy="${i}" ${d.gold<cost(i)||d.up[d.cls][i]>=20?'disabled':''}>${d.up[d.cls][i]>=20?'MAX':cost(i)+' G'}</button></div>`).join('')}${treeUI()}`;else if(campView==='dungeon')body=`<h2>Descend into the crypt</h2><label>Dungeon floor<select id="depthSelect" class="wide">${DEPTH_NAMES.map((n,i)=>`<option value="${i+1}" ${i+1>d.deepest?'disabled':''} ${i+1===selectedDepth?'selected':''}>Floor ${i+1} · ${n}${i+1>d.deepest?' (locked)':''}</option>`).join('')}</select></label><small>Deepest unlocked floor: ${d.deepest}/5</small><button id="enter" class="primary wide">Explore selected floor</button><button id="survival" class="wide">Survival Mode — 10 waves</button>`;else if(campView==='settings')body=`<h2>Settings</h2><p><small>${storage?'Local saves enabled.':'Saving needs attention. Use the recovery controls below.'} Desktop: WASD/arrows, Space for special, Q for class action.</small></p><p id="updateStatus" aria-live="polite"></p><button id="checkUpdate">Check for updates</button> <button id="applyUpdate" hidden>Update &amp; Restart</button><p></p><button id="export">Export save</button> <button id="import">Import save</button><input id="file" type="file" accept=".json,application/json" hidden><button id="retrySave" class="wide">Retry saving</button><details><summary>Save recovery</summary><p><small>The original backup is kept when this update first saves your character. A separate recovery copy holds the most recently replaced save after an import or restore.</small></p><button id="recoveryExport">Export original save</button> <button id="backupExport">Export original backup</button> <button id="replacedExport">Export replaced save</button><button id="restoreBackup" class="wide">Restore original backup</button></details><p id="msg" role="status"></p>`;else if(campView==='bestiary')body=bestiaryUI();else if(campView==='forge')body=forgeUI();else if(campView==='inventory')body='<nav class="be-tabs">'+['equipment','materials','claims'].map(k=>'<button data-inventory-tab="'+k+'" aria-pressed="'+(inventoryTab===k)+'">'+k+'</button>').join('')+'</nav>'+(inventoryTab==='equipment'?gearUI():inventoryTab==='materials'?'<h2>Materials</h2><p>Iron Shards: '+d.materials.shards+'</p><p>Crypt Essence: '+d.materials.essence+'</p><button data-view="forge">Open forge</button>':claimUI());$('camp').innerHTML='<p id="saveStatus" role="status" aria-live="polite" style="color:#f0c572" hidden></p>'+(campView==='hub'?'':back)+body;refreshSaveStatus();
+if(campView==='settings')wireUpdate();if(campView==='inventory'&&inventoryTab==='equipment')wireGear();if(campView==='bestiary')wireBestiary();document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>navigateCamp(b.dataset.view));document.querySelectorAll('[data-inventory-tab]').forEach(b=>b.onclick=()=>{inventoryTab=b.dataset.inventoryTab;camp();window.scrollTo(0,0)});document.querySelectorAll('[data-enhance]').forEach(b=>b.onclick=()=>{enhanceItem(b.dataset.enhance);camp()});document.querySelectorAll('[data-salvage]').forEach(b=>b.onclick=()=>{let it=d.inventory.find(q=>q.id===b.dataset.salvage);if(it&&!it.locked&&confirm('Salvage '+itemName(it)+'?')){salvageItem(it.id);camp()}});document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{claimEquipment(b.dataset.claim);camp()});document.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{let i=+b.dataset.node,q=d.progress[d.cls],r=rank(i);if(r>=5||(i%3&&rank(i-1)<2))return;if(!r){if(points(q)<1)return}else{let c=skillCost(i);if(d.gold<c)return;d.gold-=c}q.ranks[i]++;save();camp()});document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{d.cls=b.dataset.class;save();camp()});document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let i=+b.dataset.buy;if(d.gold>=cost(i)&&d.up[d.cls][i]<20){d.gold-=cost(i);d.up[d.cls][i]++;save();camp()}});if(campView==='character')$('ability').onchange=e=>{d.ability[d.cls]=+e.target.value;save()};if(campView==='dungeon'){$('depthSelect').onchange=e=>{selectedDepth=+e.target.value};$('enter').onclick=()=>start(true);$('survival').onclick=()=>start(false)}if(campView==='settings')wireSaveControls()}
 const cv=$('cv'),ctx=cv.getContext('2d');
 function resize(){let b=cv.getBoundingClientRect();if(!b.width||!b.height)return;let dpi=Math.min(2,devicePixelRatio||1);cv.width=Math.round(b.width*dpi);cv.height=Math.round(b.height*dpi);scale=Math.min(b.width/W,b.height/H);ox=(b.width-W*scale)/2;oy=(b.height-H*scale)/2;ctx.setTransform(dpi*scale,0,0,dpi*scale,dpi*ox,dpi*oy)}
 function bound(a,r){if(dungeon)return;a.x=clamp(a.x,12+r,W-12-r);a.y=clamp(a.y,75+r,H-105-r)}
@@ -383,7 +930,7 @@ function attackShape(e,reach){let angle=Math.atan2(p.y-e.y,p.x-e.x),dx=Math.cos(
 function attackContains(a,q){let dx=q.x-a.x,dy=q.y-a.y,u=dx*a.dx+dy*a.dy,v=-dx*a.dy+dy*a.dx;if(a.cone)return Math.hypot(dx,dy)<=a.len&&Math.abs(Math.atan2(v,u))<=a.half;return u>=0&&u<=a.len&&Math.abs(v)<=a.width}
 function attackPaint(x,a,progress,strike=false){x.save();x.translate(a.x,a.y);x.rotate(a.angle);x.fillStyle='rgba(217,75,62,'+(.12+progress*.30)+')';x.strokeStyle=strike?'#ffd4a0':'#e97965';x.lineWidth=strike?3:1.5;x.beginPath();if(a.cone){x.moveTo(0,0);x.arc(0,0,a.len,-a.half,a.half);x.closePath()}else{x.rect(0,-a.width,a.len,a.width*2)}x.fill();x.stroke();if(strike&&a.cone){let ang=-a.half+2*a.half*progress;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(ang)*a.len,Math.sin(ang)*a.len);x.lineWidth=5;x.stroke()}else if(!a.cone){for(let i=16;i<a.len-4;i+=22){x.beginPath();x.moveTo(i-5,-5);x.lineTo(i,0);x.lineTo(i-5,5);x.stroke()}}x.restore()}
 function spawn(){en=waves[wave-1].map((n,i,a)=>{let t=types[n],ang=i/a.length*6.283+Math.random()*.5,e={n,x:W/2+Math.cos(ang)*135,y:245+Math.sin(ang)*135,hp:t[0],max:t[0],dmg:t[1],speed:t[2],color:t[3],r:t[4],hit:.45+i*.22,stun:0,windup:0,kind:n==='Skeleton'&&wave>=5&&i%2===0?'ranged':n==='Wraith'||n==='King'||n==='Goblin'?'lunge':'melee',aimX:0,aimY:0};bound(e,e.r);return e});delay=0}
-function start(explore=false){resetCombat();hudLast=-Infinity;disposeEncounter();$('bossHud').hidden=true;bossHudOwner=null;bossHudPhase=0;bossHudUntil=0;bestiaryScan=0;bestiaryFlush=0;bestiaryNoticeTime=0;resetMods();dungeon=explore;floorGate=null;depth=explore?clamp(selectedDepth,1,d.deepest):1;floorKills=0;stairsReady=false;lootCount=0;casts=[];facing=-Math.PI/2;cancelAnimationFrame(raf);d.runs++;save();wave=1;earned=0;cd=at=delay=0;fx=[];coins=[];shots=[];particles=[];inv=0;kills=dealt=taken=elapsed=0;p={x:dungeon?540:180,y:dungeon?1100:245,hp:stats().hp,dir:0};paused=false;$('overlay').style.display='none';resetInput();screen('battle');resize();if(dungeon)dungeonSpawn();else spawn();last=performance.now();raf=requestAnimationFrame(loop)}
+function start(explore=false){if(saveBlocked){campView='settings';camp();return false}resetCombat();hudLast=-Infinity;disposeEncounter();$('bossHud').hidden=true;bossHudOwner=null;bossHudPhase=0;bossHudUntil=0;bestiaryScan=0;bestiaryFlush=0;bestiaryNoticeTime=0;resetMods();dungeon=explore;floorGate=null;depth=explore?clamp(selectedDepth,1,d.deepest):1;floorKills=0;stairsReady=false;lootCount=0;casts=[];facing=-Math.PI/2;cancelAnimationFrame(raf);d.runs++;save();if(saveBlocked){d.runs--;campView='settings';camp();return false}wave=1;earned=0;cd=at=delay=0;fx=[];coins=[];shots=[];particles=[];inv=0;kills=dealt=taken=elapsed=0;p={x:dungeon?540:180,y:dungeon?1100:245,hp:stats().hp,dir:0};paused=false;$('overlay').style.display='none';resetInput();screen('battle');resize();if(dungeon)dungeonSpawn();else spawn();last=performance.now();raf=requestAnimationFrame(loop)}
 function bossPalette(id){return {hollow_king:['#713b40','#77746c','#e4bc55'],bone_architect:['#645f50','#d6cfb8','#f0e7b9'],iron_warden:['#343e49','#727b85','#cbd0d7'],drowned_hierophant:['#37626d','#477c88','#81c8d9'],abyssal_sovereign:['#392e4b','#66537d','#c29ae8']}[id]}
 function bossPoly(x,c,pts){x.fillStyle=c;x.beginPath();x.moveTo(...pts[0]);for(let q of pts.slice(1))x.lineTo(...q);x.closePath();x.fill()}
 function bossSprite(x,e){let c=bossPalette(e.bossId),b=e.encounter,id=e.bossId;x.save();x.translate(e.x,e.y+Math.sin(clock*5));x.scale(e.r/24,e.r/24);x.fillStyle='#11151b88';x.beginPath();x.ellipse(0,12,25,15,0,0,7);x.fill();bossPoly(x,c[0],[[-14,-12],[14,-12],[24,24],[-24,24]]);if(id==='bone_architect'){x.fillStyle=c[1];x.beginPath();x.ellipse(0,-17,11,13,0,0,7);x.fill();x.fillStyle='#252830';x.fillRect(-8,-21,6,7);x.fillRect(2,-21,6,7);x.fillStyle=c[1];for(let y=0;y<18;y+=6)x.fillRect(-12,y,24,3);x.fillRect(-2,-5,4,24);x.fillRect(23,-14,3,39);x.beginPath();x.arc(24,-18,6,0,7);x.fill()}else if(id==='drowned_hierophant'){bossPoly(x,c[1],[[-15,-10],[-10,-27],[0,-34],[10,-27],[15,-10],[0,0]]);bossPoly(x,'#202e39',[[-8,-21],[8,-21],[5,-7],[-5,-7]]);x.fillStyle=c[2];for(let k=-1;k<=1;k++)x.fillRect(k*9,0,2,22);x.fillRect(22,-25,3,49);bossPoly(x,c[2],[[17,-24],[24,-36],[31,-24],[24,-17]])}else{bossPoly(x,c[1],[[-17,-8],[17,-8],[20,9],[12,23],[-12,23],[-20,9]]);x.fillStyle=c[1];x.fillRect(-13,-27,26,21);x.fillStyle='#20242a';x.fillRect(-10,-19,20,6);if(id==='iron_warden'){x.fillStyle=c[2];x.fillRect(-1,-27,2,20);x.strokeStyle=c[2];x.setLineDash([4,3]);x.beginPath();x.moveTo(-20,-4);x.lineTo(0,16);x.lineTo(20,-4);x.stroke();x.setLineDash([]);x.fillRect(22,-12,4,36);x.fillRect(17,-16,14,12)}else{bossPoly(x,c[2],[[-15,-27],[-18,-39],[-7,-33],[0,-43],[7,-33],[18,-39],[15,-27]]);x.fillStyle=c[2];x.fillRect(22,-25,4,43);x.fillRect(17,9,14,3);if(id==='abyssal_sovereign')bossPoly(x,c[2],[[0,0],[6,9],[0,18],[-6,9]])}}if(b.phase>1||b.exposed>0){x.strokeStyle=b.exposed>0?'#f4d9a4':c[2];x.globalAlpha=.6;x.lineWidth=2;x.beginPath();x.arc(0,0,25+b.phase*2,0,7);x.stroke()}if(b.phase===3){for(let k=0;k<6;k++){let a=clock+k*Math.PI/3;x.beginPath();x.arc(Math.cos(a)*34,Math.sin(a)*34,2,0,7);x.stroke()}}x.restore()}
@@ -433,5 +980,5 @@ let j=$('joy');function move(e){let b=j.getBoundingClientRect(),dx=e.clientX-b.l
 j.addEventListener('pointerdown',e=>{if(paused||pointer!==null)return;e.preventDefault();pointer=e.pointerId;j.setPointerCapture(pointer);move(e)});j.addEventListener('pointermove',e=>{if(e.pointerId===pointer)move(e)});for(let n of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(n,e=>{if(e.pointerId===pointer)resetInput()},true);
 $('combatAction').addEventListener('pointerdown',e=>{e.preventDefault();combatAction()});$('combatAction').addEventListener('click',e=>{if(e.detail===0)combatAction()});$('special').addEventListener('pointerdown',e=>{e.preventDefault();special()});$('special').addEventListener('click',e=>{if(e.detail===0)special()});
 function pause(){if(mode!=='battle'||paused)return;flushBestiary();paused=true;cancelAnimationFrame(raf);resetInput();let info=$('pauseSeed');info.hidden=!dungeon;info.textContent=dungeon?'Floor '+depth+' · '+DEPTH_NAMES[depth-1]+' · Seed '+dungeonSeed:'';let inspect=$('enemyInspect'),target=dungeon?focusEnemy():null;inspect.hidden=!target;if(target){let q=enemyIdentity(target);inspect.textContent=q.label+' · Tier '+q.tier+'\n'+q.modifiers.map(m=>m.name+': '+m.description).join('\n')}$('retreat').disabled=retreatBlocked();$('overlay').style.display='grid'}
-$('pause').onclick=pause;$('resume').onclick=()=>{paused=false;$('overlay').style.display='none';last=performance.now();raf=requestAnimationFrame(loop)};$('retreat').onclick=()=>{if(retreatBlocked())return;flushBestiary();camp()};window.addEventListener('pagehide',flushBestiary);window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden){flushBestiary();pause()}});window.addEventListener('resize',()=>{if(mode==='battle'){resize();draw()}});window.addEventListener('keydown',e=>{if(mode!=='battle'||paused)return;keys[e.key]=true;if(e.key.toLowerCase()==='q'&&!e.repeat){e.preventDefault();combatAction()}if(e.key===' '){e.preventDefault();special()}if(e.key.startsWith('Arrow'))e.preventDefault()});window.addEventListener('keyup',e=>{keys[e.key]=false});let registration=null,updateReady=false,checking=false;function wireUpdate(){let b=$('checkUpdate'),a=$('applyUpdate'),m=$('updateStatus');if(!b)return;a.hidden=!updateReady;m.textContent=updateReady?'New version available.':checking?'Checking for updates…':'';b.onclick=()=>checkUpdate(true);a.onclick=()=>{if(mode!=='camp')return;save();location.reload()}}async function checkUpdate(manual=false){if(checking)return;checking=true;wireUpdate();try{if(registration)await registration.update();let res=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('version unavailable');let v=await res.json();updateReady=v.version!=='0.6.5';checking=false;wireUpdate();if(manual&&!updateReady&&$('updateStatus'))$('updateStatus').textContent='You are up to date.'}catch(e){checking=false;wireUpdate();if(manual&&$('updateStatus'))$('updateStatus').textContent='Could not check for updates. Try again online.'}}camp();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;checkUpdate()}).catch(()=>{});window.addEventListener('focus',()=>checkUpdate());setInterval(()=>{if(mode==='camp')checkUpdate()},60000);
+$('pause').onclick=pause;$('resume').onclick=()=>{paused=false;$('overlay').style.display='none';last=performance.now();raf=requestAnimationFrame(loop)};$('retreat').onclick=()=>{if(retreatBlocked())return;flushBestiary();camp()};window.addEventListener('pagehide',flushBestiary);window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden){flushBestiary();pause()}});window.addEventListener('resize',()=>{if(mode==='battle'){resize();draw()}});window.addEventListener('keydown',e=>{if(mode!=='battle'||paused)return;keys[e.key]=true;if(e.key.toLowerCase()==='q'&&!e.repeat){e.preventDefault();combatAction()}if(e.key===' '){e.preventDefault();special()}if(e.key.startsWith('Arrow'))e.preventDefault()});window.addEventListener('keyup',e=>{keys[e.key]=false});let registration=null,updateReady=false,checking=false;function wireUpdate(){let b=$('checkUpdate'),a=$('applyUpdate'),m=$('updateStatus');if(!b)return;a.hidden=!updateReady;m.textContent=updateReady?'New version available.':checking?'Checking for updates…':'';b.onclick=()=>checkUpdate(true);a.onclick=()=>{if(mode!=='camp')return;if(!save()){m.textContent='Save unsuccessful. Export or recover your progress before restarting.';return}location.reload()}}async function checkUpdate(manual=false){if(checking)return;checking=true;wireUpdate();try{if(registration)await registration.update();let res=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('version unavailable');let v=await res.json();updateReady=v.version!=='0.6.6-dev.1';checking=false;wireUpdate();if(manual&&!updateReady&&$('updateStatus'))$('updateStatus').textContent='You are up to date.'}catch(e){checking=false;wireUpdate();if(manual&&$('updateStatus'))$('updateStatus').textContent='Could not check for updates. Try again online.'}}window.addEventListener('storage',event=>{if((event.key===SAVE_KEY||event.key===null)&&event.newValue!==lastStoredRaw){failSave('Another window changed this save. Export this session if needed, then reload to use the latest saved game.',true);if(mode==='battle')pause();else if(mode==='camp')camp()}});camp();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;checkUpdate()}).catch(()=>{});window.addEventListener('focus',()=>checkUpdate());setInterval(()=>{if(mode==='camp')checkUpdate()},60000);
 </script></body></html>
