@@ -1,7 +1,7 @@
 name: Combat development verification
 on:
   push:
-    branches: ['dev/v0.6.4', 'release/v0.6.4.1', 'dev/v0.6.5', 'release/v0.6.5', 'dev/v0.6.6', 'release/v0.6.6']
+    branches: ['dev/v0.6.4', 'release/v0.6.4.1', 'dev/v0.6.5', 'release/v0.6.5', 'dev/v0.6.6', 'release/v0.6.6', 'dev/art-foundation']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,10 +31,11 @@ jobs:
           const fs = require('node:fs');
           const assert = require('node:assert/strict');
           const html = fs.readFileSync('index.html', 'utf8');
-          assert.ok(['0.6.3.1','0.6.4','0.6.4.1','0.6.5','0.6.6-dev.1','0.6.6'].includes(JSON.parse(fs.readFileSync('version.json')).version));
+          assert.ok(['0.6.3.1','0.6.4','0.6.4.1','0.6.5','0.6.6-dev.1','0.6.6-art.1','0.6.6'].includes(JSON.parse(fs.readFileSync('version.json')).version));
           assert.match(html, /const SAVE_KEY = 'hollowCryptStandalone';/);
           assert.match(html, /const SAVE_BACKUP_KEY = SAVE_KEY \+ 'Backup066';/);
           assert.doesNotMatch(html, /hollowCryptPreview063|qaPerf|qaFrameLast|qaDrawSum|QA PREVIEW/i);
+          new Function(fs.readFileSync('art-renderer.js', 'utf8'));
           new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
           console.log('Production configuration and JavaScript syntax passed');
           JS
