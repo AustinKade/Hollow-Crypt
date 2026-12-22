@@ -8,6 +8,8 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const gameScript = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const animationManifestPath=path.join(root,'art-animation-manifest.js');
+const animationManifestScript=fs.existsSync(animationManifestPath)?fs.readFileSync(animationManifestPath,'utf8'):'';
 const artScript = fs.readFileSync(path.join(root, 'art-renderer.js'), 'utf8');
 const swScript = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const MAIN = 'hollowCryptStandalone';
@@ -23,6 +25,15 @@ function multiply(a, b) {
     a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
 }
 function transformPoint(m, x, y) { return {x:m[0]*x+m[2]*y+m[4],y:m[1]*x+m[3]*y+m[5]}; }
+function manifestImages(manifest){
+  const images=new Map();
+  function visit(value){
+    if(!value||typeof value!=='object')return;
+    if(typeof value.src==='string'&&Number.isFinite(value.width)&&Number.isFinite(value.height))images.set(value.src,value);
+    Object.values(value).forEach(visit);
+  }
+  visit(manifest);return [...images.values()];
+}
 function canvasContext() {
   let state = {matrix:[1,0,0,1,0,0],clips:[],globalAlpha:1,imageSmoothingEnabled:true,
     fillStyle:'#000',strokeStyle:'#000',lineWidth:1,shadowBlur:0,lineDash:[]};
@@ -57,7 +68,7 @@ function canvasContext() {
   });
 }
 
-function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false}={}) {
+function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false,withAnimationManifest=true}={}) {
   const host = {images:[],timers:new Map(),values:new Map(),writes:[],randomCalls:0,contexts:[],elements:new Map(),artOptions:[]};
   let timerId=0, seed=123456789;
   const math = Object.create(Math);
@@ -104,6 +115,7 @@ function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false}=
   sandbox.window=sandbox;
   const context=vm.createContext(sandbox);
   host.run=code=>vm.runInContext(code,context);
+  if(withArt&&withAnimationManifest&&animationManifestScript)host.run(animationManifestScript);
   if(withArt)host.run(artScript);
   host.art=sandbox.HollowCryptArt;
   if(observeArt){
@@ -111,14 +123,15 @@ function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false}=
     Object.defineProperty(observed,'drawHero',{value(ctx,options){host.artOptions.push(plain(options));return host.art.drawHero(ctx,options);}});
     sandbox.HollowCryptArt=observed;
   }
-  host.finish=(index,{error=false,width=1774,height=887}={})=>{
+  host.finish=(index,{error=false,width,height}={})=>{
     const image=host.images[index];
     assert.ok(image,'Expected pending image '+index);
-    image.naturalWidth=width;image.naturalHeight=height;
+    const asset=manifestImages(host.art.manifest).find(a=>image.src.endsWith(a.src));
+    image.naturalWidth=width??asset?.width??1774;image.naturalHeight=height??asset?.height??887;
     const callback=error?image.onerror:image.onload;
     if(callback)callback.call(image);
   };
-  host.finishAll=async()=>{host.images.forEach((_,i)=>host.finish(i));await host.art.load();await Promise.resolve();};
+  host.finishAll=async()=>{const done=host.art.load();host.images.forEach((_,i)=>host.finish(i));await done;await Promise.resolve();};
   host.fireTimers=()=>{for(const [id,timer] of [...host.timers]){host.timers.delete(id);timer.fn();}};
   if(withGame)host.run(gameScript);
   return host;
@@ -148,7 +161,7 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
   floor,depth,dungeon,dungeonSeed,combatResource,guardTime,inv,clock,elapsed,at,cd,
   coins,shots:shots.map(q=>({x:q.x,y:q.y,t:q.t,damage:q.damage})),particles,kills,dealt,taken})`);}
 
-(async()=>{
+async function runFoundationTests(){
   await test('Manifest, assets, script order and offline files agree',async()=>{
     const h=makeHost(),m=h.art.manifest;
     eq(m.directions,['S','SW','W','NW','N','NE','E','SE'],'Atlas direction contract');
@@ -156,7 +169,8 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
     const external=html.indexOf('<script src="./art-renderer.js"'),inline=html.indexOf('<script>');
     ok(external>=0&&external<inline,'Renderer loads before the production inline script');
     ok(swScript.includes('./art-renderer.js'),'Offline cache includes the module');
-    for(const [weapon,asset] of Object.entries(m.assets)){
+    for(const weapon of ['Sword','Axe']){
+      const asset=m.assets[weapon];
       const bytes=fs.readFileSync(path.join(root,asset.src));
       eq(webpDimensions(bytes),{width:asset.width,height:asset.height},weapon+' dimensions match the actual asset');
       ok(swScript.includes('./'+asset.src),weapon+' exact asset path is cached offline');
@@ -169,15 +183,19 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
     }
   });
 
-  await test('Loading is cached, asynchronous and all-or-nothing',async()=>{
-    const h=makeHost();eq(h.art.status(),{state:'idle',ready:false,loaded:0,total:2,errors:[]},'Initial status');
+  await test('Loading is cached, asynchronous and independent for usable assets',async()=>{
+    const h=makeHost(),total=manifestImages(h.art.manifest).length;
+    const initial=h.art.status();eq({state:initial.state,ready:initial.ready,loaded:initial.loaded,total:initial.total,pending:initial.pending,errors:initial.errors},
+      {state:'idle',ready:false,loaded:0,total,pending:0,errors:[]},'Initial status');
     const first=h.art.load();ok(first===h.art.load()&&first===h.art.preload,'One cached load promise');
-    eq(h.images.length,2,'Exactly two atlas requests');eq(h.art.status().state,'loading','Loading status');
-    ok(h.images.every(i=>i.src.startsWith('https://example.test/hollow/assets/art-foundation/')),'URLs use module directory');
+    eq(h.images.length,total,'Exactly one request for each declared atlas');eq(h.art.status().state,'loading','Loading status');
+    ok(h.images.every(i=>manifestImages(h.art.manifest).some(a=>i.src==='https://example.test/hollow/'+a.src)),'URLs use module directory');
     eq(h.art.drawHero(h.ctx,actor()),false,'Pending load uses classic fallback');
-    h.finish(0);eq(h.art.ready,false,'One image alone is not ready');
-    eq(h.art.drawHero(h.ctx,actor()),false,'Partial load cannot change presentation mid-selection');
-    h.finish(1);eq((await first).state,'ready','Both images complete');eq(h.art.ready,true,'Ready getter');
+    h.finish(0);eq(h.art.ready,true,'A completed supported image is immediately usable');
+    eq(h.art.status().pending,total-1,'Other requests stay independently pending');
+    eq(h.art.drawHero(h.ctx,actor()),true,'Ready Sword does not wait for unrelated assets');
+    eq(h.art.drawHero(h.ctx,actor({weapon:'Axe'})),false,'Pending Axe still uses classic fallback');
+    h.images.forEach((_,i)=>h.finish(i));eq((await first).state,'ready','Declared images complete');eq(h.art.ready,true,'Ready getter');
     eq(h.timers.size,0,'Completed loads clear timeout handles');
     eq(h.art.drawHero(h.ctx,actor()),true,'Loaded supported actor draws');
     eq(h.randomCalls,0,'Loader and drawing do not consume RNG');eq(h.writes.length,0,'Loader and drawing do not write saves');
@@ -227,14 +245,17 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
   });
 
   await test('Load errors, invalid dimensions, absent Image and timeouts resolve safely',async()=>{
-    const partial=makeHost();const p=partial.art.load();partial.finish(1,{error:true});partial.finish(0);await p;
-    eq(partial.art.status(),{state:'error',ready:false,loaded:1,total:2,errors:['warrior-axe']},'One failed atlas keeps fallback active');
-    eq(partial.art.drawHero(partial.ctx,actor()),false,'Loaded Sword does not bypass failed all-or-nothing load');
-    const wrong=makeHost();const w=wrong.art.load();wrong.finish(1,{width:1});wrong.finish(0,{error:true});await w;
+    const partial=makeHost({withAnimationManifest:false});const p=partial.art.load();partial.finish(1,{error:true});partial.finish(0);await p;
+    const state=partial.art.status();eq({state:state.state,ready:state.ready,loaded:state.loaded,total:state.total,errors:state.errors},
+      {state:'ready',ready:true,loaded:1,total:2,errors:['warrior-axe']},'One failed atlas leaves usable art available');
+    eq(state.assets.Axe,'error','Failed weapon is reported independently');eq(state.degraded,true,'Partial availability is disclosed');
+    eq(partial.art.drawHero(partial.ctx,actor()),true,'Loaded Sword survives failed Axe');
+    eq(partial.art.drawHero(partial.ctx,actor({weapon:'Axe'})),false,'Failed Axe still requests classic fallback');
+    const wrong=makeHost({withAnimationManifest:false});const w=wrong.art.load();wrong.finish(1,{width:1});wrong.finish(0,{error:true});await w;
     eq(wrong.art.status().errors,['warrior-sword','warrior-axe'],'Dimension errors are deterministic regardless of completion order');
-    const absent=makeHost({withImage:false});eq((await absent.art.load()).state,'error','Missing image API resolves to failure');
-    const throwing=makeHost();eq((await throwing.art.load({imageFactory(){throw Error('No image');}})).state,'error','Throwing factory resolves to failure');
-    const timeout=makeHost();const t=timeout.art.load({timeoutMs:20});const late=timeout.images.map(i=>i.onload);timeout.fireTimers();
+    const absent=makeHost({withImage:false,withAnimationManifest:false});eq((await absent.art.load()).state,'error','Missing image API resolves to failure');
+    const throwing=makeHost({withAnimationManifest:false});eq((await throwing.art.load({imageFactory(){throw Error('No image');}})).state,'error','Throwing factory resolves to failure');
+    const timeout=makeHost({withAnimationManifest:false});const t=timeout.art.load({timeoutMs:20});const late=timeout.images.map(i=>i.onload);timeout.fireTimers();
     eq((await t).state,'error','Timeout resolves without hanging');eq(timeout.timers.size,0,'Timeout handles cleared');
     timeout.images.forEach((im,i)=>{im.naturalWidth=1774;im.naturalHeight=887;late[i]();});
     eq(timeout.art.status().loaded,0,'Late success cannot revive timed-out assets');
@@ -299,14 +320,14 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
   await test('Production adapter passes real motion, combat facing and effect signals',async()=>{
     const h=makeHost({withGame:true,observeArt:true});await h.finishAll();h.run('start(false);clock=1;p.dir=0;facing=Math.PI;fx=[];draw();');
     let options=h.artOptions.at(-1);eq(options.moving,false,'First frame is stationary');eq(options.facing,0,'Zero-valued actual combat facing is retained');
-    h.run('clock+=.016;draw();');eq(h.artOptions.at(-1).moving,false,'Clock progression alone is not walking');
-    h.run('clock+=.016;p.x+=2;draw();');eq(h.artOptions.at(-1).moving,true,'Actual world displacement marks walking');
-    h.run('draw();');eq(h.artOptions.at(-1).moving,false,'Repeat render without simulation step does not fabricate movement');
-    h.run("clock+=.016;p.dir=-Math.PI/4;guardTime=.8;inv=.2;fx=[{x:p.x,y:p.y,angle:0,t:.11,r:20,color:'#fff'}];draw();");
-    options=h.artOptions.at(-1);near(options.facing,-Math.PI/4,'Uses actor combat orientation');near(options.attack,.5,'Uses real melee swing lifetime');
+    h.run('{const step=beginArtStep();clock+=.016;trackArtMovement(step);draw();}');eq(h.artOptions.at(-1).moving,false,'Clock progression alone is not walking');
+    h.run('{const step=beginArtStep();clock+=.016;p.x+=2;trackArtMovement(step);draw();}');eq(h.artOptions.at(-1).moving,true,'Committed world displacement marks walking');
+    h.run('draw();');eq(h.artOptions.at(-1).moving,true,'Repeat render retains the last committed movement state');
+    h.run('p.dir=-Math.PI/4;guardTime=.8;inv=.2;recordArtAttack(p.dir);clock+=ART_ATTACK_SECONDS/2;draw();');
+    options=h.artOptions.at(-1);near(options.facing,-Math.PI/4,'Uses actor combat orientation');near(options.attack,.5,'Uses committed melee event lifetime');
     eq(options.guard,true,'Guard state passed');eq(options.invulnerable,true,'Invulnerability state passed');
     eq({x:options.x,y:options.y},h.run('({x:p.x,y:p.y})'),'Rendering uses original world coordinates');
-    h.run('fx=[{x:p.x+100,y:p.y,angle:0,t:.11}];guardTime=0;inv=0;p.dir=NaN;facing=1.2;draw();');
+    h.run('clock+=ART_ATTACK_SECONDS;fx=[{x:p.x+100,y:p.y,angle:0,t:.11}];guardTime=0;inv=0;p.dir=NaN;facing=1.2;draw();');
     options=h.artOptions.at(-1);eq(options.attack,0,'Unrelated remote effect does not trigger hero attack');
     eq(options.guard,false,'Expired guard clears');eq(options.invulnerable,false,'Expired invulnerability clears');
     near(options.facing,1.2,'Invalid actor facing uses current simulation facing');
@@ -323,7 +344,8 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
     ok(input.onchange===originalHandler,'Save import keeps its existing asynchronous handler');
     eq(input.value,'retained-selection.json','Selected import input is untouched');
     eq(h.element('msg').textContent,'Existing save message','Save feedback is not overwritten');
-    ok(h.element('artStatus').textContent.includes('art ready'),'Only art status is refreshed');
+    eq(h.element('artStatus').textContent,h.run('artStatusText()'),'Only art status is refreshed to the current availability');
+    ok(!h.element('artStatus').textContent.startsWith('Loading Warrior'),'Completed availability replaces the pending message');
     eq(h.writes.length,writes,'Preload completion does not save');
   });
 
@@ -367,4 +389,10 @@ function simulation(host){return host.run(`JSON.stringify({data:serializeCombatS
   });
 
   console.log({suite:'art-foundation',scenarios,checks});
-})().catch(error=>{console.error(error);process.exitCode=1;});
+}
+
+// Shared, deterministic Canvas/game harness for the additive animation suite.
+// Requiring this file does not run the foundation checks a second time.
+module.exports={root,html,gameScript,artScript,animationManifestScript,swScript,MAIN,plain,makeHost,canvasContext,
+  artImages,actor,equip,simulation,webpDimensions,transformPoint,manifestImages};
+if(require.main===module)runFoundationTests().catch(error=>{console.error(error);process.exitCode=1;});

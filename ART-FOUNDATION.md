@@ -1,19 +1,20 @@
 # Hollow Crypt — Art Foundation
 
-Build target: **v0.6.6-art.1**
+Build target: **v0.6.6-art.2**
 
-Scope: first character-art integration into the playable game
+Scope: Warrior Sword animation on the playable art foundation
 Status: implementation reference; verification and deployment results are recorded separately below.
 
 ## Purpose and implemented scope
 
-This stage brings the existing Warrior art prototype into the game's character-rendering path. It establishes an adapter that can accept additional character assets while the game's combat and movement systems continue to own player state.
+This stage adds authored Warrior Sword frames to the real dungeon game. The presentation adapter consumes movement and combat events while the existing game continues to own player position, damage, cooldowns, and saves.
 
 - Warrior **Sword** and **Axe** assets are available to the presentation adapter. An unequipped Warrior uses the Sword visual fallback selected by `equippedArtWeapon()`.
-- Directional poses receive procedural movement and combat-presentation inputs from the running game.
+- Sword walking and basic attacks use four separate frames for each of eight directions. Guard and hit feedback each use one authored pose per direction.
+- Axe keeps its accepted eight directional poses and procedural presentation. Full Axe animation and other classes are later milestones.
 - Unsupported combinations, including Rogue, Mage, and Warrior weapons without an art entry, retain the existing character renderer.
 - Settings provides **Character visuals → Visual style → Art foundation / Classic**, with a loading or fallback message. The selection lasts for the current session.
-- The service-worker file list includes the art renderer and both atlases alongside the game assets.
+- The service worker caches the game core first, then attempts each optional art asset independently. One missing art file does not prevent core installation.
 
 This is the first in-game use of the prototype's assets. It does not establish a new art direction or change the approved world and lore.
 
@@ -41,29 +42,30 @@ The separate [private art lab](https://hollow-crypt-art-lab.reedyplum256.chatgpt
 | `drawArtHero(context, actor)` | Pass the existing world position, class, weapon, facing, movement, time, attack progress, guard, and invulnerability state to the art renderer. |
 | `sprite(e, hero)` | Use the art result only when `drawArtHero()` returns `true`; otherwise draw the existing character sprite. Enemy rendering continues through its existing paths. |
 
-The adapter reads current gameplay state. It does not calculate attacks, spend resources, choose targets, move the character, change collision, or award progression. The existing render ordering still determines how the player overlaps enemies and the world.
+The adapter reads gameplay state and records presentation-only movement/action events. It does not calculate attacks, spend resources, choose targets, move the character, change collision, or award progression. The existing render ordering still determines how the player overlaps enemies and the world.
 
 Asset loading and drawing failures select the classic path. The renderer returns `false` after a drawing failure so the classic sprite can be drawn. An unexpected exception that reaches the game adapter disables that adapter for the session and updates its status. Loading-state fallback is important on slower connections: the player must remain visible and controllable while an atlas is unavailable.
 
 ### Extension point
 
-Additional art should be registered inside the art renderer with explicit class/weapon support and documented crops and anchors. Keep the `drawHero()` success/fallback contract and the main game's authoritative coordinates. Separate authored animation frames can later replace the pose transforms without moving damage, cooldowns, collision, or save logic into the renderer.
+Additional art should be registered inside the art renderer with explicit class/weapon support and documented crops and anchors. Keep the `drawHero()` success/fallback contract and the main game's authoritative coordinates. Authored Sword clips are described in `art-animation-manifest.js`. Each clip uses a constant body scale and reviewed per-frame ground anchors. Adding a clip does not move damage, cooldowns, collision, or save logic into the renderer.
 
 Every additional class or weapon needs its own readable directional set and a verified fallback. Do not reuse a Sword or Axe silhouette for an unsupported weapon merely to avoid the fallback path.
 
 ## Known limitations
 
 - **Warrior Sword and Axe only.** This is not a complete class or equipment-art migration.
-- **Directional poses with procedural movement effects.** These are not complete authored idle, walk, attack, guard, hit, and death animation cycles.
+- **First Sword animation pass.** Walk and basic slash have four frames per direction; Guard and recoil have one pose per direction. Idle remains a directional pose. Separate death, idle breathing, and special-attack body cycles are not implemented.
+- Generated artwork has been inspected for direction, silhouette, alpha, and anchors. It remains prototype-quality art: cape, face, and stride continuity still warrant human polish.
 - **Original world geometry, camera, collision, and enemy visuals remain.** The character art does not turn the game into an isometric projection. A future projection change would need a separate world/input/occlusion design.
 - The camp character model and other interface artwork are not the target of this combat-sprite integration.
-- Attack presentation derives from existing effect state; it is not a new combat animation state machine and must not be treated as the authority for hit timing.
+- Attack presentation starts from a committed basic-attack event. The first frame depicts contact/recovery because the existing game applies melee damage immediately. Spin, Bash, and Earth retain their existing effects; this pass does not give those actions separate body-animation clips.
 - The Classic/Art choice is intentionally session-scoped in this stage. It is not a new save-format preference.
 - Asset and fallback code being present is not evidence of successful iPhone rendering, offline installation, or unchanged device performance. Those require the checks below on the candidate build.
 
 ## Focused iPhone QA checklist
 
-**Results are unrecorded here.** Run on the isolated candidate preview, record device/iOS/browser, exact build, and whether testing in Safari or a home-screen installation. Use a test save or an explicitly exported copy of a real save. Do not clear production site data.
+**The user reported that art.1 worked well. The new art.2 animation-specific device checks remain open.** Run on the isolated candidate preview, record device/iOS/browser, exact build, and whether testing in Safari or a home-screen installation. Use a test save or an explicitly exported copy of a real save. Do not clear production site data.
 
 - [ ] **Load and fallback:** open the candidate, enter a dungeon as Warrior, and verify that the character remains visible while art loads. Check the Settings status after loading.
 - [ ] **Sword directions:** move and stop in each supported direction with the default or equipped Sword. Check facing, size, feet/ground alignment, and movement transitions.
@@ -90,8 +92,30 @@ Recorded for the first integration candidate; physical-device acceptance remains
 | Automated checks | All 31 existing suites passed locally (14.17 seconds). New art suite passed 402 assertions in 15 scenarios; 32 suites total. |
 | Browser graphics and interaction check | Managed preview in cloud Chrome: boot, ready asset status, Art/Classic selection, real Floor 1 entry, directional Warrior rendering after movement, and pause verified. Application errors were not observed in the inspected console; browser-extension metadata errors were separate. This is not an iPhone performance result. |
 | Private preview target | https://hollow-crypt-art-foundation.reedyplum256.chatgpt.site — publication status and deployment identifier are recorded by Sites. |
-| iPhone acceptance | Not yet recorded |
+| Initial art.1 user playtest | User reported “Alright works great!”; this is positive initial playtest feedback, not a full device performance or all-floor certification. |
 | Remaining limitations | Only Sword/Axe Warrior poses migrated; complete animation, other characters, scenery migration, and iPhone acceptance remain. |
+
+## Animation event contract
+
+`actor.animation` contains `{state, phase, facing}`. Frame selection is stateless in the renderer. The main game records presentation state separately from save data.
+
+- Walking phase advances with actual controlled movement after collision and bounds, once per simulation step. A full cycle covers 40 world units; moving against a wall does not animate a stride. Enemy knockback is not counted as walking.
+- Every accepted basic melee/prop attack records its own start time and facing. The visual sequence lasts 0.26 simulation seconds and restarts on each new attack. It never delays damage or input.
+- The three actual HP-deduction paths record recoil only when damage is positive. Dodges and full absorption do not produce a false hit pose. Recoil lasts 0.16 simulation seconds.
+- State priority is hit, attack, Guard, walk, idle. Movement and attacks remain mechanically available regardless of the chosen visual state.
+- Paused simulation freezes clip progress. A new run, floor reposition, or class/weapon change clears stale visual events.
+- Missing optional clips fall back to an available weapon pose; unavailable weapon artwork falls back to the original character renderer. Asset readiness is independent per file.
+
+## Art.2 verification record
+
+| Check | Result |
+|---|---|
+| Local gameplay regression | All 31 legacy suites passed after the simulation hooks were added. |
+| Animation and fallback checks | Animation: 12 scenarios / 1,160 assertions. Foundation: 15 scenarios / 408 assertions. Together with legacy suites: 33 suites. |
+| Browser observation | Cloud Chrome loaded v0.6.6-art.2, reported all animations ready, entered the real Floor 1, and displayed a Sword prop-strike sequence and north/east movement with clean sprite transparency. Direction changes and pause were checked. No application error was present in the inspected logs; extension metadata errors were separate. |
+| Device acceptance | Physical iPhone frame pacing, touch feel, all directions in sustained combat, and art continuity are still open. The browser observation is not a performance benchmark. |
+| Asset cost | Five atlases total 4,660,988 bytes compressed, approximately 30 MiB decoded RGBA before browser overhead. |
+| Delivery | Same isolated art-foundation branch, draft PR, and owner-private Site. Remote commit, CI, and deployment identifiers are recorded in the publication receipt. |
 
 ## Next logical migration stage
 

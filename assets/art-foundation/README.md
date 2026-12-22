@@ -1,6 +1,6 @@
-# Art foundation: Warrior direction poses
+# Art foundation: Warrior pose and animation assets
 
-This folder contains the Sword and Axe Warrior assets extracted from the supplied standalone Hollow Crypt art prototype. The renderer is at the repository root in art-renderer.js.
+This folder contains the Sword and Axe Warrior poses extracted from the supplied standalone Hollow Crypt art prototype, plus generated Sword animation candidates for art.2. The renderer is at the repository root in art-renderer.js; art.2 clip metadata is in art-animation-manifest.js.
 
 ## Provenance
 
@@ -30,19 +30,19 @@ Both images were visually inspected before direction mapping and foot anchors we
 
 Angles use the existing screen/world axes: positive x to the right, positive y downward. The renderer does not change the world's projection or camera.
 
-## What these images contain
+## What the original WebP images contain
 
 These are **directional pose atlases**. Each direction contains one standing pose. They are not complete walking, guarding, or attack animation sets.
 
 Movement uses a small procedural bob of the whole pose. Attack progress adds a subtle lean around the foot pivot; the existing game's attack effects remain responsible for its combat presentation. Guard adds a small opposing lean, and invulnerability can fade the pose. These effects do not add animation frames or simulate weapon contact.
 
-Only Warrior with Sword or Axe is supported. Other classes, Mace, other weapon types, unknown values, and a missing weapon return false from the renderer so the caller can use the classic sprite. The game adapter may deliberately map an unequipped Warrior to the class's default Sword before calling the module.
+Only Warrior with Sword or Axe is supported. Other classes, Mace, other weapon types, unknown values, and a missing weapon return false from the renderer so the caller can use the classic sprite. The game adapter may deliberately map an unequipped Warrior to the class's default Sword before calling the module. Axe retains this pose-based presentation. Sword's art.2 states use the animation assets below when available.
 
 Armor appearance, shields, character customization, separate limb animation, other classes, and other weapons are future asset work. The source artwork includes minor per-pose proportions and some baked shading. The renderer supplies a small ground shadow and preserves the asset's pixels.
 
-## Offline frame bounds and foot anchors
+## Original WebP bounds and foot anchors
 
-The manifest is embedded once in art-renderer.js and exposed as HollowCryptArt.manifest. There is no runtime alpha scan or extra manifest request.
+The base-pose manifest is embedded once in art-renderer.js and exposed through HollowCryptArt.manifest. There is no runtime alpha scan. The optional art.2 metadata module contributes separately measured clips to the same presentation manifest.
 
 The measurements were calculated offline with Pillow from the unchanged WebP pixels:
 
@@ -68,6 +68,41 @@ Frame fields:
 
 The source rectangle is drawn at scale = manifest.logicalHeight / frame.bodyHeight, with destination origin −footX × scale, −footY × scale. Canvas translation supplies the caller's world position.
 
+## Art.2 Sword animation sources and review
+
+These three PNGs were generated for this project using the existing Sword appearance as the reference. They were copied from their generated source files without modifying, repacking, recoloring, or synthesizing any image pixels.
+
+| File | Source generation basename | Grid | Dimensions | Bytes | SHA-256 |
+|---|---|---|---|---:|---|
+| warrior-sword-walk.png | exec-4da455e7-1604-4b59-8e82-9bb24234b747.png | 4 columns × 8 rows | 887 × 1774 | 1,401,864 | 95cf5229ebf4ca67bc316cff5fd97dc1ba51ce5fb589550d204708b98c489a45 |
+| warrior-sword-attack.png | exec-d97b6054-4335-464e-b861-5bff62decef1.png | 4 columns × 8 rows | 887 × 1774 | 1,334,991 | 1454d80ef66a17a6b954675684315277ccf0ebd8321117ab42ea552cd8a19e1e |
+| warrior-sword-reactions.png | exec-8dedde58-41da-40aa-9af1-e0258b4eaf10.png | 2 columns × 8 rows | 1024 × 1536 | 1,564,281 | c9d0aa12ae51266230d214f675910006a495b51134d73e1a621cd689255a9df4 |
+
+Rows are S, SW, W, NW, N, NE, E, SE. Walk and attack use all four columns in their original order. **Attack begins with contact, followed by follow-through, recovery, and ready.** The game applies damage immediately; inserting a preparatory pose before that contact would misrepresent existing timing. The reactions sheet uses Guard in column 1 and Hit in column 2.
+
+### Actual source inspection findings
+
+- All 80 expected cells contain a figure. There are no exact or near-static adjacent pose duplicates under the inspector's thresholded, translation-aligned checks. The source images show articulated legs and weapon/arm changes, not a translated copy of the standing atlas.
+- South and North walking views visibly alternate the forward leg. Side-view contact poses are less easy to distinguish from a still sheet; direction transitions, gait continuity, and the four-frame loop remain subject to actual playback review. Numeric image differences are not a gait-quality approval.
+- The walking figures retain the dark hair, silver-gray plate, dark belt, brown boots, burgundy cape, and right-hand sword of the reference. Minor generated changes in proportions, hands, armor details, and cape shapes remain visible between poses. These are candidate production assets, not a claim of final frame consistency.
+- The first attack cell in the NE and E rows reaches its cell's right boundary. Core sword pixels remain in that cell, with a one-pixel low-alpha tip in the empty neighboring gutter. Those two source rectangles include three pixels of padding beyond the logical cell boundary to preserve the tip. No neighboring figure enters either rectangle.
+- The reactions PNG has genuine transparency. Brown RGB values outside the figures have alpha 0 in inspected samples; the left margin, center gutter, and right margin have maximum alpha 1 and no pixels above alpha 16. A viewer showing the RGB beneath alpha can misleadingly display a brown background.
+- Low-alpha pixels and soft fringes are present in all sheets. Walk has approximately 30.1% of all pixels at alpha 1–16; attack has 7.9%; reactions has 4.2%. These are mostly extremely faint RGB remnants, not fully opaque scenery. Whether any colored edge remains visible must be judged through normal alpha compositing on the game's gray/dark surfaces. Source inspection alone does not record that in-game visual pass.
+
+### Art.2 crop, anchor, and scale decisions
+
+The read-only inspector at scripts/art/inspect_sprite_sheet.py measures cell occupancy, alpha bounds, edge contact, component separation, tentative foot positions, and translated pose differences. Its output is a review aid; it does not alter art or automatically approve an animation.
+
+Art.2 source crops use the reviewed main silhouette above alpha 90 plus three pixels of padding, with room retained for the ground pivot. Integer floor boundaries handle the 887 × 1774 grid's unequal one-pixel cell widths/heights. FootX and footY are relative to each selected source crop.
+
+Walk uses a consistent ground pivot within each direction, selected from the contact poses, so lifting a boot does not force the entire source figure back to the floor. Attack and reactions use the reviewed boot centers with a consistent ground height within each direction. These initial anchors must be checked in playback for unwanted lateral shifts, floating feet, or clipping.
+
+All four Sword clips initially use **referenceHeight = 184 source pixels**, giving scale = 46 / 184. The value was chosen from the upright head-to-boot size of the contact/attack poses and remains constant through each clip. Full alpha-bounds height never determines a frame's scale: raising the sword must not shrink the character.
+
+Guard and Hit have shorter silhouettes, roughly 170–179 pixels, because the generated poses bend the knees or lean. Retaining 184 avoids automatically enlarging those compressed poses to standing height. This is an initial calibration choice, not proof that cross-clip head/armor scale matches perfectly; compare it in the composited game view before final acceptance.
+
+The three PNGs add 4,301,136 compressed bytes. Together with both original WebPs, the source assets total 4,660,988 bytes and approximately 30 MiB of decoded RGBA pixels before browser-specific overhead. Load time and device performance still require the candidate's actual browser and iPhone checks.
+
 ## Module interface
 
 The browser global is globalThis.HollowCryptArt, which is window.HollowCryptArt in a browser. CommonJS receives the same API through require.
@@ -87,7 +122,8 @@ const drawn = art.drawHero(ctx, {
   time: presentationTimeSeconds,
   attack: 0,            // normalized 0..1 attack presentation progress; 0 is idle
   guard: false,
-  invulnerable: false
+  invulnerable: false,
+  animation: {state: 'walk', phase: 0.25, facing: hero.dir}
 });
 if (!drawn) {
   // Call the existing classic renderer.
@@ -96,17 +132,18 @@ if (!drawn) {
 
 - load(options) starts at most one load attempt per module instance. All later calls return the same Promise.
 - The preload getter returns that Promise and starts default loading if necessary.
-- ready is a boolean getter.
-- status() returns a fresh object with state, ready, loaded, total, and errors. State is idle, loading, ready, or error; total is two.
+- ready is a boolean getter indicating that at least one supported image is usable; it does not mean that every clip is ready.
+- status() returns state, ready, loaded, total, pending, degraded, errors, per-asset states, and per-animation states. State is idle, loading, ready, or error. The art.2 total includes the two base atlases and three registered animation sheets.
 - manifest is deeply frozen.
 - directionForFacing(radians) returns the frame index. Invalid angles use South as a presentation default.
-- drawHero(ctx, actor) returns true only if it drew a supported loaded pose. It returns false for unsupported input, incomplete loading, asset failure, or a canvas drawing exception.
+- drawHero(ctx, actor) returns true only if it drew a supported loaded presentation. It returns false for unsupported input, no usable fallback, or a canvas drawing exception.
+- actor.animation selects a Sword clip with state, normalized phase, and optional locked facing. Walk loops; attack is non-looping; Guard and Hit select their single authored poses. A missing or failed optional clip falls back to a loaded standing pose instead of pretending that procedural bobbing is an authored Sword animation.
 
 For tests or an alternate asset host, load accepts an imageFactory, baseUrl, and timeoutMs. imageFactory creates an Image-compatible object. baseUrl is the directory prefix before the manifest's relative asset paths. The first call selects these options; later calls use the same attempt.
 
 The default base is the external renderer script's directory when document.currentScript is available, otherwise the document-relative asset path. Each image must load at the dimensions recorded in the manifest. The normal timeout is 15 seconds; an explicitly supplied finite timeout is constrained to 1–60,000 milliseconds.
 
-Load errors resolve the shared Promise with an error status. They do not create an unhandled rejection or a partially selected art mode. Both images must be ready before either is rendered. A failed attempt keeps classic rendering available for that module instance; a page reload creates a fresh attempt.
+Load attempts settle independently; the shared Promise completes when all registered attempts finish. A usable asset can render while optional sheets are pending. Errors appear in status rather than causing an unhandled rejection. Clip fallback, standing-pose fallback, and finally the classic renderer keep unsupported or unavailable presentations explicit. A page reload creates a fresh load attempt.
 
 ## Rendering boundaries and performance
 
@@ -114,6 +151,6 @@ The module reads no game saves, writes no game state, and consumes no gameplay r
 
 Canvas state is enclosed in save/restore, including the error path. At most one source-image draw and one small shadow are used for a hero pose. Image smoothing is disabled within that saved context.
 
-The compressed assets total 359,852 bytes. Two decoded 1774 × 887 RGBA images represent approximately 12 MiB before browser-specific overhead. This foundation preserves the imported files; repacking or reducing their resolution would be a separate asset-production step.
+The original two WebPs total 359,852 bytes and approximately 12 MiB decoded RGBA. The art.2 totals are recorded above. This foundation preserves both the imported and generated files; repacking or reducing their resolution would be a separate asset-production step.
 
-The small procedural presentation demonstrates directional integration while a complete animation pipeline is still to be built. It should be assessed at actual phone size alongside the existing enemies, attack telegraphs, lighting, and camera.
+The Sword clips add discrete source poses; the Axe remains the accepted directional/procedural presentation. Neither establishes animation coverage for every class, weapon, ability, or death state. Assess the candidate at actual phone size alongside enemies, attack telegraphs, lighting, and camera. This asset record does not mark browser or iPhone acceptance as passed.

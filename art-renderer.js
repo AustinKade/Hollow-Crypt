@@ -1,13 +1,15 @@
-/* Hollow Crypt art foundation: two eight-direction pose atlases.
- * Presentation only. No simulation, storage, random numbers, or runtime alpha scans.
- * See assets/art-foundation/README.md for provenance and limitations.
+/* Hollow Crypt presentation renderer: authored Sword clips and directional poses.
+ * The caller owns animation state, phase, facing, simulation, and damage timing.
+ * Missing optional art falls back per weapon; this module never invents frames.
  */
 (function (root, factory) {
   'use strict';
-  var api = factory(root);
-  if (typeof module === 'object' && module.exports) module.exports = api;
-  else root.HollowCryptArt = api;
-}(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+  var animationData = root.HollowCryptArtAnimationManifest || null;
+  if (typeof module === 'object' && module.exports) {
+    try { animationData = require('./art-animation-manifest.js'); } catch (error) { /* Pose fallback. */ }
+    module.exports = factory(root, animationData);
+  } else root.HollowCryptArt = factory(root, animationData);
+}(typeof globalThis !== 'undefined' ? globalThis : this, function (root, animationData) {
   'use strict';
 
   function freeze(value) {
@@ -18,9 +20,9 @@
     return value;
   }
 
-  var manifest = freeze({
-    version: 1,
-    kind: 'directional-pose-atlas',
+  var manifest = {
+    version: 2,
+    kind: 'directional-clips-and-poses',
     logicalHeight: 46,
     directions: ['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE'],
     shadow: {radiusX: 9.5, radiusY: 3, opacity: 0.26},
@@ -56,43 +58,133 @@
         ]
       }
     }
-  });
+  };
 
-  var state = 'idle', loaded = 0, errors = [], images = Object.create(null);
-  var preloadPromise = null;
-  var defaultBase = '';
-  // Capture the module's own directory once. No canvas or page inspection is needed.
+  var clipNames = ['walk', 'attack', 'guard', 'hit'];
+  var optionalAssetNames = ['SwordWalk', 'SwordAttack', 'SwordReactions'];
+  var clipLengths = {walk: 4, attack: 4, guard: 1, hit: 1};
+  var assetNames = ['Sword', 'Axe'];
+  manifest.clips = {Sword: {}};
+
+  function object(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function validFrame(frame, asset) {
+    return object(frame) && manifest.directions.indexOf(frame.direction) >= 0
+      && ['sx', 'sy', 'sw', 'sh'].every(function (key) { return Number.isInteger(frame[key]); })
+      && frame.sx >= 0 && frame.sy >= 0 && frame.sw > 0 && frame.sh > 0
+      && frame.sx + frame.sw <= asset.width && frame.sy + frame.sh <= asset.height
+      && Number.isFinite(frame.footX) && frame.footX >= 0 && frame.footX <= frame.sw
+      && Number.isFinite(frame.footY) && frame.footY >= 0 && frame.footY <= frame.sh;
+  }
+
+  // Copy reviewed metadata into a private manifest. A malformed optional
+  // descriptor cannot affect the existing Sword or Axe pose definitions.
+  if (object(animationData) && animationData.version === 1 && object(animationData.assets)
+    && object(animationData.clips) && object(animationData.clips.Sword)) {
+    var candidates = Object.create(null);
+    optionalAssetNames.forEach(function (name) {
+      var value = animationData.assets[name];
+      if (!object(value) || typeof value.id !== 'string' || !value.id
+        || typeof value.src !== 'string' || !value.src
+        || !Number.isInteger(value.width) || value.width <= 0
+        || !Number.isInteger(value.height) || value.height <= 0
+        || !Array.isArray(value.frames) || !value.frames.length
+        || !value.frames.every(function (frame) { return validFrame(frame, value); })) return;
+      candidates[name] = {
+        id: value.id, src: value.src, width: value.width, height: value.height,
+        frames: value.frames.map(function (frame) {
+          var copy = {
+            direction: frame.direction, sx: frame.sx, sy: frame.sy, sw: frame.sw, sh: frame.sh,
+            footX: frame.footX, footY: frame.footY
+          };
+          if (Number.isFinite(frame.bodyHeight) && frame.bodyHeight > 0) copy.bodyHeight = frame.bodyHeight;
+          return copy;
+        })
+      };
+    });
+    clipNames.forEach(function (name) {
+      var value = animationData.clips.Sword[name];
+      if (!object(value) || !Object.hasOwn(candidates, value.asset)
+        || !Number.isFinite(value.referenceHeight) || value.referenceHeight <= 0
+        || !Array.isArray(value.frames) || value.frames.length !== 8) return;
+      var asset = candidates[value.asset];
+      if (!value.frames.every(function (sequence, direction) {
+        return Array.isArray(sequence) && sequence.length === clipLengths[name]
+          && sequence.every(function (index) {
+            return Number.isInteger(index) && index >= 0 && index < asset.frames.length
+              && asset.frames[index].direction === manifest.directions[direction];
+          });
+      })) return;
+      manifest.clips.Sword[name] = {
+        asset: value.asset,
+        frames: value.frames.map(function (sequence) { return sequence.slice(); }),
+        loop: name === 'walk',
+        referenceHeight: value.referenceHeight
+      };
+      manifest.assets[value.asset] = asset;
+    });
+    optionalAssetNames.forEach(function (name) {
+      if (Object.hasOwn(manifest.assets, name)) assetNames.push(name);
+    });
+  }
+
+  manifest.clips.Sword.idle = {
+    asset: 'Sword', frames: manifest.directions.map(function (_, index) { return [index]; }), loop: false
+  };
+  freeze(manifest);
+
+  var records = Object.create(null), images = Object.create(null);
+  assetNames.forEach(function (name) { records[name] = {state: 'idle'}; });
+  var preloadPromise = null, started = false, defaultBase = '';
   if (root.document && root.document.currentScript && root.document.currentScript.src) {
     defaultBase = root.document.currentScript.src.replace(/[^/]*$/, '');
   }
 
   function status() {
+    var states = {}, loaded = 0, pending = 0, errors = [];
+    assetNames.forEach(function (name) {
+      var value = records[name].state;
+      states[name] = value;
+      if (value === 'ready') loaded++;
+      else if (value === 'loading') pending++;
+      else if (value === 'error') errors.push(manifest.assets[name].id);
+    });
+    var animations = {}, unavailable = false;
+    clipNames.forEach(function (name) {
+      var clip = manifest.clips.Sword[name];
+      animations[name] = clip ? records[clip.asset].state : 'unavailable';
+      if (!clip) unavailable = true;
+    });
     return {
-      state: state,
-      ready: state === 'ready',
+      state: loaded > 0 ? 'ready' : pending > 0 ? 'loading' : started ? 'error' : 'idle',
+      ready: loaded > 0,
       loaded: loaded,
-      total: 2,
-      errors: errors.slice()
+      total: assetNames.length,
+      pending: pending,
+      degraded: started && (errors.length > 0 || unavailable),
+      errors: errors,
+      assets: states,
+      animations: animations
     };
   }
 
   function resolveSource(base, relative) {
-    if (!base) return relative;
-    return base.replace(/\/?$/, '/') + relative;
+    return base ? base.replace(/\/?$/, '/') + relative : relative;
   }
 
   function load(options) {
     if (preloadPromise) return preloadPromise;
-    options = options && typeof options === 'object' ? options : {};
+    options = object(options) ? options : {};
     var factory = typeof options.imageFactory === 'function'
       ? options.imageFactory
       : typeof root.Image === 'function' ? function () { return new root.Image(); } : null;
-    var base = typeof options.baseUrl === 'string' ? options.baseUrl : defaultBase;
+    var baseUrl = typeof options.baseUrl === 'string' ? options.baseUrl : defaultBase;
     var timeout = Number.isFinite(options.timeoutMs)
       ? Math.max(1, Math.min(60000, options.timeoutMs)) : 15000;
-    state = 'loading';
-    loaded = 0;
-    errors = [];
+    started = true;
+    assetNames.forEach(function (name) { records[name].state = 'loading'; });
 
     function loadAsset(name) {
       var asset = manifest.assets[name];
@@ -101,15 +193,14 @@
         function complete(success) {
           if (finished) return;
           finished = true;
-          if (timer !== null && typeof root.clearTimeout === 'function') root.clearTimeout(timer);
-          if (image) {
-            image.onload = null;
-            image.onerror = null;
+          try {
+            if (timer !== null && typeof root.clearTimeout === 'function') root.clearTimeout(timer);
+            if (image) { image.onload = null; image.onerror = null; }
+          } catch (error) {
+            success = false;
           }
-          if (success) {
-            images[name] = image;
-            loaded++;
-          } else errors.push(asset.id);
+          records[name].state = success ? 'ready' : 'error';
+          if (success) images[name] = image;
           resolve(success);
         }
         if (!factory) { complete(false); return; }
@@ -117,31 +208,24 @@
           image = factory();
           if (!image || typeof image !== 'object') { complete(false); return; }
           image.onload = function () {
-            var width = Number(image.naturalWidth || image.width);
-            var height = Number(image.naturalHeight || image.height);
-            complete(width === asset.width && height === asset.height);
+            try {
+              var width = Number(image.naturalWidth || image.width);
+              var height = Number(image.naturalHeight || image.height);
+              complete(width === asset.width && height === asset.height);
+            } catch (error) { complete(false); }
           };
           image.onerror = function () { complete(false); };
           if (typeof root.setTimeout === 'function') {
             timer = root.setTimeout(function () { complete(false); }, timeout);
           }
-          image.src = resolveSource(base, asset.src);
-        } catch (error) {
-          complete(false);
-        }
+          image.src = resolveSource(baseUrl, asset.src);
+        } catch (error) { complete(false); }
       });
     }
 
-    // All-or-nothing readiness keeps selection and classic fallback predictable.
-    // Each asset promise resolves on error, so there is no unhandled rejection.
-    preloadPromise = Promise.all(['Sword', 'Axe'].map(loadAsset)).then(function (results) {
-      state = results.every(Boolean) ? 'ready' : 'error';
-      // Failure reporting follows the manifest order, not network completion order.
-      errors.sort(function (a, b) {
-        return ['warrior-sword', 'warrior-axe'].indexOf(a) - ['warrior-sword', 'warrior-axe'].indexOf(b);
-      });
-      return status();
-    });
+    // Pose and clip readiness are independent. The cached promise settles after
+    // all attempts, but usable images may draw while optional requests are pending.
+    preloadPromise = Promise.all(assetNames.map(loadAsset)).then(function () { return status(); });
     return preloadPromise;
   }
 
@@ -152,25 +236,59 @@
     return Math.floor((angle + sector / 2) / sector) % 8;
   }
 
+  function selectPresentation(actor) {
+    var animation = actor.weapon === 'Sword' && object(actor.animation) ? actor.animation : null;
+    var facing = animation && Number.isFinite(animation.facing) ? animation.facing : actor.facing;
+    var direction = directionForFacing(facing);
+    if (animation && clipNames.indexOf(animation.state) >= 0) {
+      var clip = manifest.clips.Sword[animation.state];
+      if (clip && records[clip.asset].state === 'ready') {
+        var sequence = clip.frames[direction];
+        var phase = Number.isFinite(animation.phase) ? animation.phase : 0;
+        phase = clip.loop ? ((phase % 1) + 1) % 1 : Math.max(0, Math.min(1, phase));
+        var index = Math.min(sequence.length - 1, Math.floor(phase * sequence.length));
+        return {
+          asset: clip.asset,
+          frame: manifest.assets[clip.asset].frames[sequence[index]],
+          scale: manifest.logicalHeight / clip.referenceHeight,
+          authored: true,
+          procedural: false,
+          facing: facing
+        };
+      }
+    }
+    if (records[actor.weapon].state !== 'ready') return null;
+    var frame = manifest.assets[actor.weapon].frames[direction];
+    return {
+      asset: actor.weapon,
+      frame: frame,
+      scale: manifest.logicalHeight / frame.bodyHeight,
+      authored: false,
+      // Explicit Sword state uses a quiet pose if its authored clip is missing.
+      // Axe retains the accepted art.1 pose presentation.
+      procedural: actor.weapon === 'Axe' || !animation,
+      facing: facing
+    };
+  }
+
   function drawHero(ctx, actor) {
-    if (state !== 'ready' || !actor || actor.cls !== 'Warrior'
+    if (!actor || actor.cls !== 'Warrior'
       || (actor.weapon !== 'Sword' && actor.weapon !== 'Axe')
       || !Number.isFinite(actor.x) || !Number.isFinite(actor.y)
       || !ctx || typeof ctx.save !== 'function' || typeof ctx.restore !== 'function'
       || typeof ctx.translate !== 'function' || typeof ctx.drawImage !== 'function'
       || typeof ctx.beginPath !== 'function' || typeof ctx.ellipse !== 'function'
       || typeof ctx.fill !== 'function') return false;
-
-    var asset = manifest.assets[actor.weapon];
-    var frame = asset.frames[directionForFacing(actor.facing)];
-    var scale = manifest.logicalHeight / frame.bodyHeight;
+    var selected = selectPresentation(actor);
+    if (!selected) return false;
+    var frame = selected.frame, scale = selected.scale;
     var time = Number.isFinite(actor.time) ? actor.time : 0;
-    var facing = Number.isFinite(actor.facing) ? actor.facing : Math.PI / 2;
+    var facing = Number.isFinite(selected.facing) ? selected.facing : Math.PI / 2;
     var attack = actor.attack === true ? 0.5
       : Number.isFinite(actor.attack) ? Math.max(0, Math.min(1, actor.attack)) : 0;
-    var pulse = Math.sin(attack * Math.PI);
-    var bob = actor.moving ? -Math.abs(Math.sin(time * 9)) * 0.8 : 0;
-    var lean = Math.cos(facing) * (pulse * 0.075 - (actor.guard ? 0.025 : 0));
+    var bob = selected.procedural && actor.moving ? -Math.abs(Math.sin(time * 9)) * 0.8 : 0;
+    var lean = selected.procedural
+      ? Math.cos(facing) * (Math.sin(attack * Math.PI) * 0.075 - (actor.guard ? 0.025 : 0)) : 0;
     var fade = actor.invulnerable && Math.floor(time * 12) % 2 !== 0 ? 0.45 : 1;
     var saved = false, painted = false;
     try {
@@ -188,14 +306,13 @@
       if (lean && typeof ctx.rotate === 'function') ctx.rotate(lean);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(
-        images[actor.weapon],
+        images[selected.asset],
         frame.sx, frame.sy, frame.sw, frame.sh,
         -frame.footX * scale, -frame.footY * scale,
         frame.sw * scale, frame.sh * scale
       );
       painted = true;
     } catch (error) {
-      // The caller renders its classic sprite if drawing unexpectedly fails.
       painted = false;
     } finally {
       if (saved) {
@@ -212,7 +329,7 @@
     directionForFacing: directionForFacing,
     drawHero: drawHero
   };
-  Object.defineProperty(api, 'ready', {enumerable: true, get: function () { return state === 'ready'; }});
+  Object.defineProperty(api, 'ready', {enumerable: true, get: function () { return status().ready; }});
   Object.defineProperty(api, 'preload', {enumerable: true, get: function () { return load(); }});
   return Object.freeze(api);
 }));
