@@ -135,19 +135,35 @@
   };
   freeze(manifest);
 
+  // Only the selected weapon group is held by the gameplay renderer.
+  // load() remains an explicit all-asset diagnostic, never used by the game.
   var records = Object.create(null), images = Object.create(null);
-  assetNames.forEach(function (name) { records[name] = {state: 'idle'}; });
-  var preloadPromise = null, started = false, defaultBase = '';
+  assetNames.forEach(function (name) { records[name] = {state: 'idle', image: null, cancel: null}; });
+  var groupKey = null, requested = [], selectionPromise = null, defaultBase = '';
   if (root.document && root.document.currentScript && root.document.currentScript.src) {
     defaultBase = root.document.currentScript.src.replace(/[^/]*$/, '');
   }
 
+  function weaponAssets(weapon) {
+    if (weapon !== 'Sword' && weapon !== 'Axe') return [];
+    var group = [weapon];
+    var clips = manifest.clips[weapon] || {};
+    Object.keys(clips).forEach(function (name) {
+      var asset = clips[name].asset;
+      if (assetNames.indexOf(asset) >= 0 && group.indexOf(asset) < 0) group.push(asset);
+    });
+    return group;
+  }
+
   function status() {
-    var states = {}, loaded = 0, pending = 0, errors = [];
+    var states = {}, loaded = 0, pending = 0, errors = [], residentBytes = 0, requestedBytes = 0;
     assetNames.forEach(function (name) {
       var value = records[name].state;
       states[name] = value;
-      if (value === 'ready') loaded++;
+      if (requested.indexOf(name) < 0) return;
+      var bytes = manifest.assets[name].width * manifest.assets[name].height * 4;
+      requestedBytes += bytes;
+      if (value === 'ready') { loaded++; residentBytes += bytes; }
       else if (value === 'loading') pending++;
       else if (value === 'error') errors.push(manifest.assets[name].id);
     });
@@ -155,15 +171,20 @@
     clipNames.forEach(function (name) {
       var clip = manifest.clips.Sword[name];
       animations[name] = clip ? records[clip.asset].state : 'unavailable';
-      if (!clip) unavailable = true;
+      if (!clip && requested.indexOf('Sword') >= 0) unavailable = true;
     });
     return {
-      state: loaded > 0 ? 'ready' : pending > 0 ? 'loading' : started ? 'error' : 'idle',
+      state: loaded > 0 ? 'ready' : pending > 0 ? 'loading' : requested.length ? 'error' : 'idle',
       ready: loaded > 0,
       loaded: loaded,
       total: assetNames.length,
+      requested: requested.length,
+      selected: groupKey,
       pending: pending,
-      degraded: started && (errors.length > 0 || unavailable),
+      // Estimates of decoded RGBA storage, not browser heap measurements.
+      residentBytes: residentBytes,
+      requestedBytes: requestedBytes,
+      degraded: errors.length > 0 || unavailable,
       errors: errors,
       assets: states,
       animations: animations
@@ -174,59 +195,97 @@
     return base ? base.replace(/\/?$/, '/') + relative : relative;
   }
 
-  function load(options) {
-    if (preloadPromise) return preloadPromise;
-    options = object(options) ? options : {};
-    var factory = typeof options.imageFactory === 'function'
-      ? options.imageFactory
+  function releaseAsset(name) {
+    var record = records[name], image = record.image;
+    if (record.cancel) record.cancel();
+    delete images[name];
+    record.state = 'idle';
+    record.image = null;
+    record.promise = null;
+    record.cancel = null;
+    // Detach the source when available; the browser may retain HTTP/cache data.
+    // The renderer retains no reference to the discarded decoded image.
+    if (image && typeof image.removeAttribute === 'function') {
+      try { image.removeAttribute('src'); } catch (error) { /* Reference already released. */ }
+    }
+  }
+
+  function loadAsset(name, options) {
+    var record = records[name];
+    if (record.state === 'ready' || record.state === 'error') return Promise.resolve(record.state === 'ready');
+    if (record.state === 'loading' && record.promise) return record.promise;
+    var asset = manifest.assets[name];
+    var factory = typeof options.imageFactory === 'function' ? options.imageFactory
       : typeof root.Image === 'function' ? function () { return new root.Image(); } : null;
     var baseUrl = typeof options.baseUrl === 'string' ? options.baseUrl : defaultBase;
     var timeout = Number.isFinite(options.timeoutMs)
       ? Math.max(1, Math.min(60000, options.timeoutMs)) : 15000;
-    started = true;
-    assetNames.forEach(function (name) { records[name].state = 'loading'; });
-
-    function loadAsset(name) {
-      var asset = manifest.assets[name];
-      return new Promise(function (resolve) {
-        var image = null, timer = null, finished = false;
-        function complete(success) {
-          if (finished) return;
-          finished = true;
-          try {
-            if (timer !== null && typeof root.clearTimeout === 'function') root.clearTimeout(timer);
-            if (image) { image.onload = null; image.onerror = null; }
-          } catch (error) {
-            success = false;
-          }
-          records[name].state = success ? 'ready' : 'error';
-          if (success) images[name] = image;
-          resolve(success);
-        }
-        if (!factory) { complete(false); return; }
+    record.state = 'loading';
+    record.promise = new Promise(function (resolve) {
+      var image = null, timer = null, finished = false;
+      function complete(next) {
+        if (finished) return;
+        finished = true;
         try {
-          image = factory();
-          if (!image || typeof image !== 'object') { complete(false); return; }
-          image.onload = function () {
-            try {
-              var width = Number(image.naturalWidth || image.width);
-              var height = Number(image.naturalHeight || image.height);
-              complete(width === asset.width && height === asset.height);
-            } catch (error) { complete(false); }
-          };
-          image.onerror = function () { complete(false); };
-          if (typeof root.setTimeout === 'function') {
-            timer = root.setTimeout(function () { complete(false); }, timeout);
-          }
-          image.src = resolveSource(baseUrl, asset.src);
-        } catch (error) { complete(false); }
-      });
-    }
+          if (timer !== null && typeof root.clearTimeout === 'function') root.clearTimeout(timer);
+          if (image) { image.onload = null; image.onerror = null; }
+        } catch (error) {
+          if (next !== 'idle') next = 'error';
+        }
+        record.cancel = null;
+        record.state = next;
+        record.image = next === 'ready' ? image : null;
+        if (next === 'ready') images[name] = image;
+        else delete images[name];
+        if (next === 'error' && image && typeof image.removeAttribute === 'function') {
+          try { image.removeAttribute('src'); } catch (error) { /* Ignore cleanup failure. */ }
+        }
+        resolve(next === 'ready');
+      }
+      record.cancel = function () { complete('idle'); };
+      if (!factory) { complete('error'); return; }
+      try {
+        image = factory();
+        if (!image || typeof image !== 'object') { complete('error'); return; }
+        record.image = image;
+        image.onload = function () {
+          try {
+            var width = Number(image.naturalWidth || image.width);
+            var height = Number(image.naturalHeight || image.height);
+            complete(width === asset.width && height === asset.height ? 'ready' : 'error');
+          } catch (error) { complete('error'); }
+        };
+        image.onerror = function () { complete('error'); };
+        if (typeof root.setTimeout === 'function') {
+          timer = root.setTimeout(function () { complete('error'); }, timeout);
+        }
+        image.src = resolveSource(baseUrl, asset.src);
+      } catch (error) { complete('error'); }
+    });
+    return record.promise;
+  }
 
-    // Pose and clip readiness are independent. The cached promise settles after
-    // all attempts, but usable images may draw while optional requests are pending.
-    preloadPromise = Promise.all(assetNames.map(loadAsset)).then(function () { return status(); });
-    return preloadPromise;
+  function requestGroup(key, names, options) {
+    if (selectionPromise && groupKey === key) return selectionPromise;
+    options = object(options) ? options : {};
+    groupKey = key;
+    requested = names.slice();
+    assetNames.forEach(function (name) {
+      if (requested.indexOf(name) < 0) releaseAsset(name);
+    });
+    selectionPromise = Promise.all(requested.map(function (name) {
+      return loadAsset(name, options);
+    })).then(function () { return status(); });
+    return selectionPromise;
+  }
+
+  function selectWeapon(weapon, options) {
+    var names = weaponAssets(weapon);
+    return requestGroup(names.length ? weapon : null, names, options);
+  }
+
+  function load(options) {
+    return requestGroup('all', assetNames, options);
   }
 
   function directionForFacing(facing) {
@@ -325,6 +384,7 @@
   var api = {
     manifest: manifest,
     load: load,
+    selectWeapon: selectWeapon,
     status: status,
     directionForFacing: directionForFacing,
     drawHero: drawHero

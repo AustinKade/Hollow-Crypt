@@ -120,3 +120,12 @@ Recorded for the first integration candidate; physical-device acceptance remains
 ## Next logical migration stage
 
 Complete the Warrior's supported weapon silhouettes and author a coherent set of directional animation states, using this adapter as the boundary with gameplay. Validate size, anchors, telegraphs, and mobile performance before expanding the same pattern to Rogue and Mage. Environment and enemy-art migration should follow a separate, explicit scope so the visual expansion can be evaluated without silently changing the camera or world rules.
+
+
+## Art.3-dev.1 — Selected-weapon asset residency
+
+This preparatory build limits decoded image references owned by the renderer to the active supported weapon. Sword loads its base pose and three optional animation sheets; Axe loads its base pose alone. Classic, Rogue, Mage, and unsupported Warrior weapons request no art. Changing equipment or class in camp, toggling Classic, and entering a run synchronize the selected group. A pending request is settled and detached when its group is released; late callbacks cannot repopulate a released image. Missing clips continue to use the appropriate standing pose or classic fallback.
+
+The old load() method remains an explicit all-atlas diagnostic for tests; gameplay calls selectWeapon(). status() reports the current requested count, ready count, selected group and estimated raw RGBA bytes for the selected and resident assets. These are estimates from dimensions, not a measurement of device RAM. The browser may retain decoded/cache data internally after the renderer drops references. Service-worker offline precaching remains independent from Image decoding.
+
+No art pixels or gameplay/save rules are modified in this step. No new Axe/Mace animations, browser benchmark, or physical iPhone test is claimed. The prior private preview remains art.2 until this candidate is deployed and checked. Subsequent work adds new weapon frames, then other classes using this loading boundary.

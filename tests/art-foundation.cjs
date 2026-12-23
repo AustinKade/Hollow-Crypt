@@ -131,7 +131,7 @@ function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false,w
     const callback=error?image.onerror:image.onload;
     if(callback)callback.call(image);
   };
-  host.finishAll=async()=>{const done=host.art.load();host.images.forEach((_,i)=>host.finish(i));await done;await Promise.resolve();};
+  host.finishAll=async()=>{const done=withGame?host.run('preloadArt()'):host.art.load();host.images.forEach((image,i)=>{if(image.onload)host.finish(i)});await done;await Promise.resolve();};
   host.fireTimers=()=>{for(const [id,timer] of [...host.timers]){host.timers.delete(id);timer.fn();}};
   if(withGame)host.run(gameScript);
   return host;
@@ -282,7 +282,7 @@ async function runFoundationTests(){
       h.run('draw()');eq(artImages(h.ctx).length,0,'Pending/absent module uses classic hero');
       ok(h.ctx.calls.some(c=>c.name==='fillRect'),'Classic path paints');eq(simulation(h),before,'Fallback draw preserves simulation');
       eq(h.writes.length,writes,'Fallback draw does not save');eq(h.randomCalls,rng,'Fallback draw does not change RNG');eq(h.ctx.depth(),0,'Fallback draw balances Canvas');
-      if(withArt){h.images.forEach((_,i)=>h.finish(i,{error:true}));await h.art.load();h.run('draw()');
+      if(withArt){h.images.forEach((_,i)=>h.finish(i,{error:true}));await h.run('preloadArt()');h.run('draw()');
         eq(h.run('artStatusText()'),'Art could not load. Classic visuals remain active.','Failed loading is explained');}
     }
   });
@@ -292,7 +292,7 @@ async function runFoundationTests(){
     for(const [cls,base,weapon,supported] of [['Warrior',null,'Sword',true],['Warrior',0,'Sword',true],
       ['Warrior',1,'Axe',true],['Warrior',2,'Mace',false],['Rogue',0,'Dagger',false],
       ['Rogue',1,'Short sword',false],['Mage',0,'Staff',false],['Mage',1,'Wand',false],['Mage',null,null,false]]){
-      equip(h,cls,base);eq(h.run('equippedArtWeapon()'),weapon,'Actual equipment mapping '+cls+' '+base);
+      equip(h,cls,base);await h.finishAll();eq(h.run('equippedArtWeapon()'),weapon,'Actual equipment mapping '+cls+' '+base);
       h.ctx.clearCalls();h.run('draw()');const images=artImages(h.ctx);eq(images.length,supported?1:0,'Production render selection '+cls+' '+base);
       if(supported)ok(images[0].args[0].src.endsWith(h.art.manifest.assets[weapon].src),'Correct weapon image used');
       eq(h.ctx.depth(),0,'Production render balances Canvas');
@@ -310,7 +310,7 @@ async function runFoundationTests(){
     h.run('wireArtSettings()');const select=h.element('visualStyle');select.value='classic';select.onchange();h.ctx.clearCalls();h.run('draw()');
     eq(artImages(h.ctx).length,0,'Classic selected via actual Settings handler');
     eq(h.run('artEnabled'),false,'Visual switch controls only session state');eq(simulation(h),before,'Classic toggle leaves simulation unchanged');
-    select.value='art';select.onchange();h.ctx.clearCalls();h.run('draw()');eq(artImages(h.ctx).length,1,'Art selected via actual Settings handler');
+    select.value='art';select.onchange();await h.finishAll();h.ctx.clearCalls();h.run('draw()');eq(artImages(h.ctx).length,1,'Art selected via actual Settings handler');
     eq(h.values.get(MAIN),raw,'Toggles preserve exact stored save');eq(h.writes.length,writes,'Toggles do not save');
     eq(h.randomCalls,rng,'Toggles do not consume RNG');
     ok(!h.run('serializeCombatSave(d)').includes('artEnabled')&&!h.run('serializeCombatSave(d)').includes('visualStyle'),'Visual preference is not persisted');
