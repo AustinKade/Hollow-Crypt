@@ -936,7 +936,7 @@ function artIdentity() { return d.cls + ':' + equippedArtWeapon(); }
 function resetArtAnimation() {
   artMotion = {identity:artIdentity(), epoch:++artEpoch, distance:0, moving:false, attack:null, hit:null, sequence:0};
 }
-function syncArtIdentity() { if (artMotion.identity !== artIdentity()) resetArtAnimation(); }
+function syncArtIdentity() { if (artMotion.identity !== artIdentity()) { resetArtAnimation(); if (artEnabled) preloadArt(); } }
 function beginArtStep() {
   syncArtIdentity();
   return {x:p.x, y:p.y, epoch:artMotion.epoch};
@@ -970,13 +970,16 @@ function artStatusText() {
   if (!artEnabled) return 'Classic visuals selected for this session.';
   if (!artRenderer || artDrawFailed) return 'Art unavailable. Classic visuals remain active.';
   const status = artRenderer.status();
-  if (status.state === 'ready') {
-    if (status.pending) return 'Warrior art is available. Additional animation frames are loading.';
-    if (status.degraded) return 'Some animation art is unavailable. Available poses and classic visuals remain active.';
-    return 'Warrior sword animations and axe poses are ready. Other classes and weapons use classic visuals.';
-  }
   if (status.state === 'error') return 'Art could not load. Classic visuals remain active.';
-  return 'Loading Warrior art. Classic visuals remain active until it is ready.';
+  const weapon = d.cls === 'Warrior' ? equippedArtWeapon() : null;
+  if (!weapon || !Object.hasOwn(status.assets, weapon)) return 'This class or weapon uses classic visuals.';
+  if (status.assets[weapon] === 'loading' || status.assets[weapon] === 'idle')
+    return 'Loading Warrior ' + weapon.toLowerCase() + ' art. Classic visuals remain active until it is ready.';
+  if (status.assets[weapon] === 'error')
+    return 'Warrior ' + weapon.toLowerCase() + ' art is unavailable. Classic visuals remain active.';
+  if (status.pending) return 'Warrior art is available. Additional animation frames are loading.';
+  if (status.degraded) return 'Some animation art is unavailable. Available poses and classic visuals remain active.';
+  return 'Warrior art is ready for the equipped weapon. Additional reaction poses load when needed.';
 }
 function refreshArtStatus() {
   const node = $('artStatus');
@@ -988,7 +991,7 @@ function artSettingsUI() {
 function wireArtSettings() {
   const select = $('visualStyle');
   if (!select) return;
-  select.onchange = () => { artEnabled = select.value === 'art'; refreshArtStatus(); };
+  select.onchange = () => { artEnabled = select.value === 'art'; if (artEnabled) preloadArt(); refreshArtStatus(); };
   refreshArtStatus();
 }
 function drawArtHero(context, actor) {
@@ -1012,7 +1015,10 @@ function drawArtHero(context, actor) {
 function preloadArt() {
   if (!artRenderer || typeof artRenderer.load !== 'function') return;
   try {
-    Promise.resolve(artRenderer.load()).then(refreshArtStatus).catch(() => {
+    const weapon = d.cls === 'Warrior' ? equippedArtWeapon() : null;
+    const request = typeof artRenderer.loadWeapon === 'function'
+      ? artRenderer.loadWeapon(weapon) : artRenderer.load();
+    Promise.resolve(request).then(refreshArtStatus).catch(() => {
       artDrawFailed = true; refreshArtStatus();
     });
   } catch (error) { artDrawFailed = true; refreshArtStatus(); }
