@@ -1347,6 +1347,158 @@
           "footY": 99
         }
       ]
+    },
+    "AxeReactions": {
+      "id": "warrior-axe-reactions",
+      "src": "assets/art-foundation/warrior-axe-reactions.webp",
+      "width": 512,
+      "height": 512,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 15,
+          "sy": 11,
+          "sw": 97,
+          "sh": 106,
+          "footX": 56.683,
+          "footY": 104.394
+        },
+        {
+          "direction": "S",
+          "sx": 140,
+          "sy": 10,
+          "sw": 103,
+          "sh": 107,
+          "footX": 52.702,
+          "footY": 105.403
+        },
+        {
+          "direction": "SW",
+          "sx": 268,
+          "sy": 10,
+          "sw": 104,
+          "sh": 107,
+          "footX": 61.6,
+          "footY": 105.397
+        },
+        {
+          "direction": "SW",
+          "sx": 395,
+          "sy": 10,
+          "sw": 106,
+          "sh": 108,
+          "footX": 56.011,
+          "footY": 106.4
+        },
+        {
+          "direction": "W",
+          "sx": 10,
+          "sy": 140,
+          "sw": 107,
+          "sh": 104,
+          "footX": 63.118,
+          "footY": 102.4
+        },
+        {
+          "direction": "W",
+          "sx": 140,
+          "sy": 139,
+          "sw": 104,
+          "sh": 106,
+          "footX": 47.8,
+          "footY": 104.4
+        },
+        {
+          "direction": "NW",
+          "sx": 270,
+          "sy": 140,
+          "sw": 100,
+          "sh": 104,
+          "footX": 50.803,
+          "footY": 102.406
+        },
+        {
+          "direction": "NW",
+          "sx": 394,
+          "sy": 138,
+          "sw": 108,
+          "sh": 107,
+          "footX": 45.77,
+          "footY": 105.403
+        },
+        {
+          "direction": "N",
+          "sx": 16,
+          "sy": 270,
+          "sw": 95,
+          "sh": 100,
+          "footX": 39.884,
+          "footY": 98.4
+        },
+        {
+          "direction": "N",
+          "sx": 144,
+          "sy": 266,
+          "sw": 96,
+          "sh": 108,
+          "footX": 48.201,
+          "footY": 106.394
+        },
+        {
+          "direction": "NE",
+          "sx": 269,
+          "sy": 271,
+          "sw": 102,
+          "sh": 98,
+          "footX": 43.2,
+          "footY": 96.407
+        },
+        {
+          "direction": "NE",
+          "sx": 404,
+          "sy": 271,
+          "sw": 87,
+          "sh": 98,
+          "footX": 43.7,
+          "footY": 96.407
+        },
+        {
+          "direction": "E",
+          "sx": 12,
+          "sy": 395,
+          "sw": 103,
+          "sh": 105,
+          "footX": 31.261,
+          "footY": 103.397
+        },
+        {
+          "direction": "E",
+          "sx": 143,
+          "sy": 395,
+          "sw": 98,
+          "sh": 105,
+          "footX": 36.65,
+          "footY": 103.403
+        },
+        {
+          "direction": "SE",
+          "sx": 269,
+          "sy": 396,
+          "sw": 101,
+          "sh": 103,
+          "footX": 28.743,
+          "footY": 101.397
+        },
+        {
+          "direction": "SE",
+          "sx": 399,
+          "sy": 396,
+          "sw": 98,
+          "sh": 104,
+          "footX": 36.2,
+          "footY": 102.4
+        }
+      ]
     }
   },
   "clips": {
@@ -1630,6 +1782,68 @@
             29,
             30,
             31
+          ]
+        ],
+        "loop": false,
+        "referenceHeight": 102
+      },
+      "guard": {
+        "asset": "AxeReactions",
+        "frames": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            10
+          ],
+          [
+            12
+          ],
+          [
+            14
+          ]
+        ],
+        "loop": false,
+        "referenceHeight": 102
+      },
+      "hit": {
+        "asset": "AxeReactions",
+        "frames": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ],
+          [
+            13
+          ],
+          [
+            15
           ]
         ],
         "loop": false,

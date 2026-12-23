@@ -253,9 +253,9 @@
       clipNames.forEach(function (name) {
         var clip = manifest.clips[weapon][name];
         statesForWeapon[name] = clip ? records[clip.asset].state : 'unavailable';
-        // Axe walk and attack are authored; Guard and hit deliberately use poses.
-        if (!clip && requested.indexOf(weapon) >= 0
-            && (weapon === 'Sword' || (weapon === 'Axe' && (name === 'walk' || name === 'attack')))) unavailable = true;
+        // Both weapon families now have all four authored clip states.
+        // Missing descriptors remain safe but are reported as degraded.
+        if (!clip && requested.indexOf(weapon) >= 0) unavailable = true;
       });
       animationsByWeapon[weapon] = statesForWeapon;
     });

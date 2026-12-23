@@ -182,3 +182,11 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - Source `a_detailed_high_resolution_game_sprite_atlas_on_a.png`: 887 × 1774 RGBA; SHA-256 `3f6878f0c84d6d62066b8dea663abe18e1775eeaec21ff95a19ad64904e4bd4e`.
 - Thirty-two dominant alpha components (8 directions × 4 phases) isolated with nearest-component masking and a four-pixel soft fringe; alpha ≤8 excluded; Lanczos half-resolution packing. Reference height 102; per-row ground line and estimated lower-silhouette x anchors. See `axe-attack-broadaxe-review.json` for geometry and provenance.
 - Candidate artwork; source uses paired crescent steel blades but minor weapon detail and grip variation remain. No separately authored Guard or recoil sheet is accepted. This is not a phone performance or final art acceptance result.
+
+
+### Double-sided broadaxe reactions (art.3-dev.6)
+
+- `warrior-axe-reactions.webp`: 512 × 512, 212432 bytes, SHA-256 `769798c2953942a09969e0228d6343adb25f135ac1dae2dc681ce6f3f8199f8a`.
+- Source `a_clean_high_resolution_sprite_sheet_game_asset.png`: 1295 × 1214 RGBA; SHA-256 `48fa79579ee9e0cb4b0230351d739c5bf56a4e0e104b528d3f1bebbe0589aa17`.
+- Eight direction pairs in S, SW, W, NW, N, NE, E, SE order. Guard at even indices; hit at odd indices. Each source cell has one dominant component and no strong-alpha boundary contact. Common 0.4 scale, Lanczos, estimated boot pivot; referenceHeight 102. Review metadata: `axe-reactions-review.json`.
+- Single authored poses. Minor broadaxe engraving/grip variations remain; visual transitions and iPhone performance are not yet approved.

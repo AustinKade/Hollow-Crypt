@@ -16,10 +16,10 @@ const near=(a,b,label)=>ok(Math.abs(a-b)<1e-7,label);
  ok(swScript.includes('./'+asset.src),'Offline cache includes actual attack sheet');
  const p=h.art.selectWeapon('Axe');
  h.images.forEach((image,i)=>h.finish(i));await p;
- eq(h.art.status().requested,3,'Selected group contains three atlases');
+ eq(h.art.status().requested,4,'Selected group contains four atlases');
  eq(h.art.status().animations.attack,'ready','Attack atlas ready');
- eq(h.art.status().animations.guard,'unavailable','Guard remains a pose fallback');
- eq(h.art.status().animations.hit,'unavailable','Hit remains a pose fallback');
+ eq(h.art.status().animations.guard,'ready','Authored Guard available');
+ eq(h.art.status().animations.hit,'ready','Authored hit available');
  const used=new Set();
  for(let d=0;d<8;d++){
    eq(clip.frames[d].length,4,'Four distinct phases per direction');
@@ -38,8 +38,8 @@ const near=(a,b,label)=>ok(Math.abs(a-b)<1e-7,label);
  eq(used.size,32,'Every attack frame exercised');
  for(const state of ['guard','hit']){
    h.ctx.clearCalls();
-   eq(h.art.drawHero(h.ctx,actor({weapon:'Axe',animation:{state,phase:.1,facing:0}})),true,'Reaction fallback draws');
-   ok(artImages(h.ctx).at(-1).args[0].src.endsWith(m.assets.Axe.src),'Revised double-sided pose remains available');
+   eq(h.art.drawHero(h.ctx,actor({weapon:'Axe',animation:{state,phase:.1,facing:0}})),true,'Authored reaction draws');
+   ok(artImages(h.ctx).at(-1).args[0].src.endsWith(m.assets.AxeReactions.src),'Reaction uses its own atlas');
  }
  const g=makeHost({withGame:true,observeArt:true});
  equip(g,'Warrior',1);await g.finishAll();

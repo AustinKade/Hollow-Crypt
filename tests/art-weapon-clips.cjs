@@ -1,6 +1,6 @@
 'use strict';
 // Synthetic metadata tests use the actual renderer/loader, not fabricated
-// production art. Axe has authored walk/attack candidates and pose-based reactions.
+// production art. Axe now has authored walk/attack and directional reaction candidates.
 const assert=require('node:assert/strict');
 const {makeHost,actor,artImages,equip,plain,simulation,transformPoint}=require('./art-foundation.cjs');
 const source=require('../art-animation-manifest.js');
@@ -14,6 +14,7 @@ function fixture(){
   data.clips.Axe={};
   delete data.assets.AxeWalk;
   delete data.assets.AxeAttack;
+  delete data.assets.AxeReactions;
   for(const [kind,suffix] of [['walk','Walk'],['attack','Attack'],['guard','Reactions'],['hit','Reactions']]){
     const key='Axe'+suffix, sourceKey='Sword'+suffix;
     const original=JSON.parse(JSON.stringify(data.assets[sourceKey]));
@@ -73,7 +74,7 @@ function draw(h,weapon,state,phase,dir,extra={}){
   }
   // Force a real optional asset failure to exercise the procedural attack fallback.
   const base=makeHost();const baseLoad=base.art.selectWeapon('Axe');
-  base.images.forEach((image,i)=>base.finish(i,{error:image.src.endsWith('warrior-axe-attack.webp')}));await baseLoad;
+  base.images.forEach((image,i)=>base.finish(i,{error:image.src.endsWith('warrior-axe-attack.webp')||image.src.endsWith('warrior-axe-reactions.webp')}));await baseLoad;
   eq(base.art.status().animations.attack,'error','Actual attack atlas failure exposed');
   const contact=draw(base,'Axe','attack',0,0).call;
   const heavy=draw(base,'Axe','attack',.22,0).call;
