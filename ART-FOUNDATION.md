@@ -140,3 +140,8 @@ The shipped Axe still uses its existing directional pose atlas. It now has deter
 To register future authored Axe art, add reviewed descriptors named AxeWalk, AxeAttack and AxeReactions to art-animation-manifest.js (following the existing Sword schema), using assets/art-foundation/warrior-axe-walk.png or .webp, warrior-axe-attack.png or .webp, and warrior-axe-reactions.png or .webp. Each clip must supply eight distinct direction rows, validated crop rectangles, reviewed ground anchors and a constant reference height. Add the exact files to the optional service-worker cache and extend physical-asset tests. Synthetic clip fixtures test the renderer contract only; they are not production artwork. No new sprite images have been published in this commit.
 
 All changes remain in the isolated art branch; device QA and private publication are separate.
+
+
+## Approved roster expansion
+
+The Rogue gains a Bow (ranged physical precision) and the Mage gains a Grimoire (primary runic casting, distinct from the off-hand Spellbook). Each class now has three planned primary weapon families. The [nine-weapon expansion specification](DESIGN-WEAPON-EXPANSION.md) records the approved roster, art sequence, compatibility hazards and provisional implementation gates. Existing numeric weapon bases must be normalized without reinterpreting old equipment before new families are introduced. This is a design-only addition; the current art.3-dev.2 runtime and publication are unchanged.
