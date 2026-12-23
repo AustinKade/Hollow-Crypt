@@ -61,10 +61,10 @@
   };
 
   var clipNames = ['walk', 'attack', 'guard', 'hit'];
-  var optionalAssetNames = ['SwordWalk', 'SwordAttack', 'SwordReactions'];
-  var clipLengths = {walk: 4, attack: 4, guard: 1, hit: 1};
-  var assetNames = ['Sword', 'Axe'];
-  manifest.clips = {Sword: {}};
+  var weapons = ['Sword', 'Axe'];
+  var clipSuffix = {walk:'Walk', attack:'Attack', guard:'Reactions', hit:'Reactions'};
+  var assetNames = weapons.slice();
+  manifest.clips = {Sword: {}, Axe: {}};
 
   function object(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -79,60 +79,65 @@
       && Number.isFinite(frame.footY) && frame.footY >= 0 && frame.footY <= frame.sh;
   }
 
-  // Copy reviewed metadata into a private manifest. A malformed optional
-  // descriptor cannot affect the existing Sword or Axe pose definitions.
+  // Only explicit, weapon-local asset names are accepted. An optional sheet
+  // must not override a base pose, borrow another weapon's clip, or redirect
+  // an image request outside the asset directory.
   if (object(animationData) && animationData.version === 1 && object(animationData.assets)
-    && object(animationData.clips) && object(animationData.clips.Sword)) {
-    var candidates = Object.create(null);
-    optionalAssetNames.forEach(function (name) {
-      var value = animationData.assets[name];
-      if (!object(value) || typeof value.id !== 'string' || !value.id
-        || typeof value.src !== 'string' || !value.src
-        || !Number.isInteger(value.width) || value.width <= 0
-        || !Number.isInteger(value.height) || value.height <= 0
-        || !Array.isArray(value.frames) || !value.frames.length
-        || !value.frames.every(function (frame) { return validFrame(frame, value); })) return;
-      candidates[name] = {
-        id: value.id, src: value.src, width: value.width, height: value.height,
-        frames: value.frames.map(function (frame) {
-          var copy = {
-            direction: frame.direction, sx: frame.sx, sy: frame.sy, sw: frame.sw, sh: frame.sh,
-            footX: frame.footX, footY: frame.footY
-          };
-          if (Number.isFinite(frame.bodyHeight) && frame.bodyHeight > 0) copy.bodyHeight = frame.bodyHeight;
-          return copy;
-        })
-      };
-    });
-    clipNames.forEach(function (name) {
-      var value = animationData.clips.Sword[name];
-      if (!object(value) || !Object.hasOwn(candidates, value.asset)
-        || !Number.isFinite(value.referenceHeight) || value.referenceHeight <= 0
-        || !Array.isArray(value.frames) || value.frames.length !== 8) return;
-      var asset = candidates[value.asset];
-      if (!value.frames.every(function (sequence, direction) {
-        return Array.isArray(sequence) && sequence.length === clipLengths[name]
-          && sequence.every(function (index) {
-            return Number.isInteger(index) && index >= 0 && index < asset.frames.length
-              && asset.frames[index].direction === manifest.directions[direction];
-          });
-      })) return;
-      manifest.clips.Sword[name] = {
-        asset: value.asset,
-        frames: value.frames.map(function (sequence) { return sequence.slice(); }),
-        loop: name === 'walk',
-        referenceHeight: value.referenceHeight
-      };
-      manifest.assets[value.asset] = asset;
-    });
-    optionalAssetNames.forEach(function (name) {
-      if (Object.hasOwn(manifest.assets, name)) assetNames.push(name);
+      && object(animationData.clips)) {
+    weapons.forEach(function (weapon) {
+      if (!Object.hasOwn(animationData.clips, weapon) || !object(animationData.clips[weapon])) return;
+      var candidates = Object.create(null);
+      ['Walk','Attack','Reactions'].forEach(function (suffix) {
+        var name = weapon + suffix;
+        if (!Object.hasOwn(animationData.assets, name)) return;
+        var value = animationData.assets[name];
+        var slug = 'warrior-' + weapon.toLowerCase() + '-' + suffix.toLowerCase();
+        var prefix = 'assets/art-foundation/' + slug;
+        if (!object(value) || value.id !== slug
+          || (value.src !== prefix + '.png' && value.src !== prefix + '.webp')
+          || !Number.isInteger(value.width) || value.width <= 0 || value.width > 4096
+          || !Number.isInteger(value.height) || value.height <= 0 || value.height > 4096
+          || !Array.isArray(value.frames) || !value.frames.length || value.frames.length > 128
+          || !value.frames.every(function (frame) { return validFrame(frame, value); })) return;
+        candidates[name] = {
+          id:value.id, src:value.src, width:value.width, height:value.height,
+          frames:value.frames.map(function (frame) {
+            return {direction:frame.direction,sx:frame.sx,sy:frame.sy,sw:frame.sw,sh:frame.sh,
+              footX:frame.footX,footY:frame.footY};
+          })
+        };
+      });
+      clipNames.forEach(function (name) {
+        var value = animationData.clips[weapon][name], expected = weapon + clipSuffix[name];
+        if (!object(value) || value.asset !== expected || !Object.hasOwn(candidates, expected)
+          || !Number.isFinite(value.referenceHeight) || value.referenceHeight <= 0
+          || !Array.isArray(value.frames) || value.frames.length !== 8) return;
+        var asset = candidates[expected];
+        if (value.referenceHeight > asset.height) return;
+        var animated = name === 'walk' || name === 'attack';
+        var count = Array.isArray(value.frames[0]) ? value.frames[0].length : 0;
+        if (count < (animated ? 2 : 1) || count > (animated ? 8 : 4)) return;
+        if (!value.frames.every(function (sequence, direction) {
+          return Array.isArray(sequence) && sequence.length === count
+            && new Set(sequence).size === count && sequence.every(function (index) {
+              return Number.isInteger(index) && index >= 0 && index < asset.frames.length
+                && asset.frames[index].direction === manifest.directions[direction];
+            });
+        })) return;
+        manifest.clips[weapon][name] = {
+          asset:expected,frames:value.frames.map(function (sequence) { return sequence.slice(); }),
+          loop:name === 'walk',referenceHeight:value.referenceHeight
+        };
+        if (!Object.hasOwn(manifest.assets, expected)) assetNames.push(expected);
+        manifest.assets[expected] = asset;
+      });
     });
   }
-
-  manifest.clips.Sword.idle = {
-    asset: 'Sword', frames: manifest.directions.map(function (_, index) { return [index]; }), loop: false
-  };
+  weapons.forEach(function (weapon) {
+    manifest.clips[weapon].idle = {
+      asset:weapon, frames:manifest.directions.map(function (_, index) { return [index]; }), loop:false
+    };
+  });
   freeze(manifest);
 
   // Only the selected weapon group is held by the gameplay renderer.
@@ -167,12 +172,20 @@
       else if (value === 'loading') pending++;
       else if (value === 'error') errors.push(manifest.assets[name].id);
     });
-    var animations = {}, unavailable = false;
-    clipNames.forEach(function (name) {
-      var clip = manifest.clips.Sword[name];
-      animations[name] = clip ? records[clip.asset].state : 'unavailable';
-      if (!clip && requested.indexOf('Sword') >= 0) unavailable = true;
+    var animations = {}, animationsByWeapon = {}, unavailable = false;
+    weapons.forEach(function (weapon) {
+      var statesForWeapon = {};
+      clipNames.forEach(function (name) {
+        var clip = manifest.clips[weapon][name];
+        statesForWeapon[name] = clip ? records[clip.asset].state : 'unavailable';
+        // Missing Sword clips indicate degraded art. Axe is explicitly
+        // pose-based until authored sheets have been registered.
+        if (!clip && requested.indexOf(weapon) >= 0
+            && (weapon === 'Sword' || Object.keys(manifest.clips[weapon]).length > 1)) unavailable = true;
+      });
+      animationsByWeapon[weapon] = statesForWeapon;
     });
+    animations = animationsByWeapon[groupKey === 'Axe' ? 'Axe' : 'Sword'];
     return {
       state: loaded > 0 ? 'ready' : pending > 0 ? 'loading' : requested.length ? 'error' : 'idle',
       ready: loaded > 0,
@@ -187,7 +200,8 @@
       degraded: errors.length > 0 || unavailable,
       errors: errors,
       assets: states,
-      animations: animations
+      animations: animations,
+      animationsByWeapon: animationsByWeapon
     };
   }
 
@@ -296,11 +310,11 @@
   }
 
   function selectPresentation(actor) {
-    var animation = actor.weapon === 'Sword' && object(actor.animation) ? actor.animation : null;
+    var animation = object(actor.animation) ? actor.animation : null;
     var facing = animation && Number.isFinite(animation.facing) ? animation.facing : actor.facing;
     var direction = directionForFacing(facing);
     if (animation && clipNames.indexOf(animation.state) >= 0) {
-      var clip = manifest.clips.Sword[animation.state];
+      var clip = manifest.clips[actor.weapon][animation.state];
       if (clip && records[clip.asset].state === 'ready') {
         var sequence = clip.frames[direction];
         var phase = Number.isFinite(animation.phase) ? animation.phase : 0;
@@ -323,8 +337,8 @@
       frame: frame,
       scale: manifest.logicalHeight / frame.bodyHeight,
       authored: false,
-      // Explicit Sword state uses a quiet pose if its authored clip is missing.
-      // Axe retains the accepted art.1 pose presentation.
+      // The Axe's pose-only presentation is intentionally procedural.
+      // Sword's missing authored clips remain quiet rather than fake frames.
       procedural: actor.weapon === 'Axe' || !animation,
       facing: facing
     };
@@ -348,6 +362,28 @@
     var bob = selected.procedural && actor.moving ? -Math.abs(Math.sin(time * 9)) * 0.8 : 0;
     var lean = selected.procedural
       ? Math.cos(facing) * (Math.sin(attack * Math.PI) * 0.075 - (actor.guard ? 0.025 : 0)) : 0;
+    // Phase-controlled, grounded Axe fallback. This is an animated transform
+    // of the existing pose, not a newly authored limb/weapon frame.
+    if (selected.procedural && actor.weapon === 'Axe' && object(actor.animation)) {
+      var state = actor.animation.state;
+      var rawPhase = Number.isFinite(actor.animation.phase) ? actor.animation.phase : 0;
+      var phase = state === 'walk' ? ((rawPhase % 1) + 1) % 1 : Math.max(0, Math.min(1, rawPhase));
+      var side = Math.cos(facing);
+      bob = 0;
+      lean = 0;
+      if (state === 'walk') {
+        // Subtle alternating weight shift anchored to actual distance.
+        bob = -0.65 * Math.abs(Math.sin(phase * Math.PI * 2));
+        lean = side * 0.025 * Math.sin(phase * Math.PI * 2);
+      } else if (state === 'attack') {
+        // Contact is immediate in the simulation. Weight the follow-through
+        // early in the clip, then settle more slowly back to ready.
+        var weight = phase < 0.22 ? 0.55 + 0.45 * phase / 0.22
+          : Math.pow((1 - phase) / 0.78, 1.5);
+        lean = side * 0.17 * weight;
+      } else if (state === 'guard') lean = -side * 0.045;
+      else if (state === 'hit') lean = -side * 0.10 * (1 - phase);
+    }
     var fade = actor.invulnerable && Math.floor(time * 12) % 2 !== 0 ? 0.45 : 1;
     var saved = false, painted = false;
     try {

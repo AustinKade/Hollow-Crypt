@@ -129,3 +129,14 @@ This preparatory build limits decoded image references owned by the renderer to 
 The old load() method remains an explicit all-atlas diagnostic for tests; gameplay calls selectWeapon(). status() reports the current requested count, ready count, selected group and estimated raw RGBA bytes for the selected and resident assets. These are estimates from dimensions, not a measurement of device RAM. The browser may retain decoded/cache data internally after the renderer drops references. Service-worker offline precaching remains independent from Image decoding.
 
 No art pixels or gameplay/save rules are modified in this step. No new Axe/Mace animations, browser benchmark, or physical iPhone test is claimed. The prior private preview remains art.2 until this candidate is deployed and checked. Subsequent work adds new weapon frames, then other classes using this loading boundary.
+
+
+## Art.3-dev.2 — Independent weapon clips and Axe pose motion
+
+The renderer now validates and registers separate Sword and Axe clip descriptors, each with its own walk/attack/reactions sheet. Assets must use their own weapon-local IDs and relative paths; malformed crops, duplicate source indices, mismatched direction rows, and cross-weapon references are rejected without disabling the other weapon. Walk and attack can contain 2–8 reviewed frames per direction; Guard and hit can contain 1–4. The selected weapon loader requests only its own registered assets.
+
+The shipped Axe still uses its existing directional pose atlas. It now has deterministic distance-driven walking motion (44 logical units per cycle), a 0.38-second contact/follow-through/recovery transform, a modest Guard lean and a 0.18-second hit recoil. These are **procedural pose transformations**, not new walking or axe-swing sprite frames. The Sword keeps its authored animation and original timings. The 0.38-second visual interval does not delay damage, change hitboxes or change attack cooldowns. A new accepted attack restarts the visual and locks its own facing. Mace has a provisional visual timing profile only; it remains classic until its base art exists.
+
+To register future authored Axe art, add reviewed descriptors named AxeWalk, AxeAttack and AxeReactions to art-animation-manifest.js (following the existing Sword schema), using assets/art-foundation/warrior-axe-walk.png or .webp, warrior-axe-attack.png or .webp, and warrior-axe-reactions.png or .webp. Each clip must supply eight distinct direction rows, validated crop rectangles, reviewed ground anchors and a constant reference height. Add the exact files to the optional service-worker cache and extend physical-asset tests. Synthetic clip fixtures test the renderer contract only; they are not production artwork. No new sprite images have been published in this commit.
+
+All changes remain in the isolated art branch; device QA and private publication are separate.

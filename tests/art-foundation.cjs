@@ -68,7 +68,7 @@ function canvasContext() {
   });
 }
 
-function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false,withAnimationManifest=true}={}) {
+function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false,withAnimationManifest=true,manifestOverride=null}={}) {
   const host = {images:[],timers:new Map(),values:new Map(),writes:[],randomCalls:0,contexts:[],elements:new Map(),artOptions:[]};
   let timerId=0, seed=123456789;
   const math = Object.create(Math);
@@ -115,7 +115,8 @@ function makeHost({withArt=true,withGame=false,withImage=true,observeArt=false,w
   sandbox.window=sandbox;
   const context=vm.createContext(sandbox);
   host.run=code=>vm.runInContext(code,context);
-  if(withArt&&withAnimationManifest&&animationManifestScript)host.run(animationManifestScript);
+  if(withArt&&manifestOverride)host.run('globalThis.HollowCryptArtAnimationManifest='+JSON.stringify(manifestOverride)+';');
+  else if(withArt&&withAnimationManifest&&animationManifestScript)host.run(animationManifestScript);
   if(withArt)host.run(artScript);
   host.art=sandbox.HollowCryptArt;
   if(observeArt){
