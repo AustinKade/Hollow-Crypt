@@ -43,19 +43,94 @@
         ]
       },
       Axe: {
-        id: 'warrior-axe',
-        src: 'assets/art-foundation/warrior-axe.webp',
-        width: 1774, height: 887, columns: 4, rows: 2,
-        frames: [
-          {direction:'S',sx:142,sy:46,sw:220,sh:356,footX:138.5,footY:354,bodyHeight:352},
-          {direction:'SW',sx:546,sy:49,sw:244,sh:358,footX:135,footY:356,bodyHeight:354},
-          {direction:'W',sx:987,sy:49,sw:213,sh:357,footX:124.5,footY:355,bodyHeight:353},
-          {direction:'NW',sx:1421,sy:49,sw:231,sh:357,footX:98,footY:355,bodyHeight:353},
-          {direction:'N',sx:145,sy:494,sw:225,sh:352,footX:88,footY:350,bodyHeight:348},
-          {direction:'NE',sx:572,sy:494,sw:224,sh:355,footX:100,footY:353,bodyHeight:351},
-          {direction:'E',sx:1014,sy:495,sw:193,sh:354,footX:86,footY:352,bodyHeight:350},
-          {direction:'SE',sx:1430,sy:495,sw:188,sh:357,footX:111.5,footY:355,bodyHeight:353}
-        ]
+        "id": "warrior-axe",
+        "src": "assets/art-foundation/warrior-axe.webp",
+        "width": 448,
+        "height": 232,
+        "frames": [
+          {
+            "direction": "S",
+            "sx": 6,
+            "sy": 3,
+            "sw": 84,
+            "sh": 107,
+            "footX": 50,
+            "footY": 106,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "SW",
+            "sx": 119,
+            "sy": 6,
+            "sw": 94,
+            "sh": 104,
+            "footX": 49,
+            "footY": 103,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "W",
+            "sx": 238,
+            "sy": 5,
+            "sw": 82,
+            "sh": 106,
+            "footX": 42,
+            "footY": 104,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "NW",
+            "sx": 353,
+            "sy": 3,
+            "sw": 74,
+            "sh": 106,
+            "footX": 39,
+            "footY": 106,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "N",
+            "sx": 24,
+            "sy": 120,
+            "sw": 74,
+            "sh": 106,
+            "footX": 32,
+            "footY": 105,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "NE",
+            "sx": 132,
+            "sy": 118,
+            "sw": 84,
+            "sh": 107,
+            "footX": 36,
+            "footY": 107,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "E",
+            "sx": 241,
+            "sy": 122,
+            "sw": 82,
+            "sh": 104,
+            "footX": 39,
+            "footY": 103,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "SE",
+            "sx": 352,
+            "sy": 120,
+            "sw": 65,
+            "sh": 106,
+            "footX": 40,
+            "footY": 105,
+            "bodyHeight": 102
+          }
+        ],
+        "columns": 4,
+        "rows": 2
       }
     }
   };

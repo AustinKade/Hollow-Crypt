@@ -162,3 +162,15 @@ The Sword clips add discrete source poses; the Axe remains the accepted directio
 - Source generated RGBA PNG: 887 × 1774, SHA-256 `78f6489d2c5835901ac1afb17072199f7a399d31df3526db2a19c998c04f6621`.
 - Thirty-two cells in S, SW, W, NW, N, NE, E, SE order. Repacked and downsampled with Lanczos to ~2× game size; alpha ≤ 8 discarded, dominant silhouette bounds padded, row ground line retained, boot center estimated per frame. Fixed referenceHeight 94.
 - See `axe-walk-review.json` for crop metadata and per-cell source measurements. Source and portable package also retained separately; candidate is not final character-continuity or iPhone approval. No new attack sheet is included.
+
+
+### Broadaxe revision (art.3-dev.4)
+
+This supersedes the earlier Axe assets and their historical measurements above. Both current files use the approved source `a_detailed_consistent_high_quality_pixel_art_spr.png` (887 × 1774 RGBA; SHA-256 `a4b7821133b1d1a8d8bba7c434d0fe0ced251bd85b76bc390ffe9e9337f6c80e`).
+
+| File | Dimensions | Bytes | SHA-256 |
+|---|---|---:|---|
+| warrior-axe-walk.webp | 448 × 928 | 168366 | `9d5de01d5e6ba87d52c1cea9510b9edef9077205b7e787c3eb0e31950baef3ff` |
+| warrior-axe.webp | 448 × 232 | 41464 | `3fb38899ed9498936c7f334fcb262bf38465f951730e20928e35e81077bf921c` |
+
+Per-cell alpha inspection, connected figure mask with four-pixel allowance, alpha ≤ 8 removed, half-size Lanczos repack, constant reference height 102 and estimated torso-centered pivot with common row sole line. Both atlases share crop scale and anchor coordinates. The base atlas temporarily selects low-stride source poses (column indices 1,1,3,1,1,1,3,1 in S, SW, W, NW, N, NE, E, SE order); it is not an independently authored idle sequence. See `broadaxe-review.json` for the complete source and packed frame metadata. `axe-walk-review.json` describes the superseded asset for historical provenance. Final gait, weapon detail, combat transitions and phone performance require device review.

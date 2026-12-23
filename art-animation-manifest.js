@@ -764,291 +764,291 @@
       "frames": [
         {
           "direction": "S",
-          "sx": 18,
-          "sy": 7,
-          "sw": 69,
-          "sh": 99,
-          "footX": 37.8542,
-          "footY": 97.5652
+          "sx": 2,
+          "sy": 3,
+          "sw": 88,
+          "sh": 108,
+          "footX": 54,
+          "footY": 106
         },
         {
           "direction": "S",
-          "sx": 133,
-          "sy": 7,
-          "sw": 66,
-          "sh": 99,
-          "footX": 34.6861,
-          "footY": 98.0388
+          "sx": 118,
+          "sy": 3,
+          "sw": 84,
+          "sh": 107,
+          "footX": 50,
+          "footY": 106
         },
         {
           "direction": "S",
-          "sx": 244,
-          "sy": 7,
-          "sw": 64,
-          "sh": 99,
-          "footX": 36.0902,
-          "footY": 97.5652
+          "sx": 231,
+          "sy": 3,
+          "sw": 80,
+          "sh": 108,
+          "footX": 49,
+          "footY": 106
         },
         {
           "direction": "S",
-          "sx": 356,
-          "sy": 7,
-          "sw": 62,
-          "sh": 99,
-          "footX": 36.2462,
-          "footY": 98.0388
+          "sx": 345,
+          "sy": 3,
+          "sw": 80,
+          "sh": 106,
+          "footX": 47,
+          "footY": 106
         },
         {
           "direction": "SW",
-          "sx": 32,
-          "sy": 127,
-          "sw": 72,
-          "sh": 95,
-          "footX": 24.48,
-          "footY": 93.5606
+          "sx": 7,
+          "sy": 122,
+          "sw": 94,
+          "sh": 104,
+          "footX": 49,
+          "footY": 103
         },
         {
           "direction": "SW",
-          "sx": 135,
-          "sy": 127,
-          "sw": 69,
-          "sh": 95,
-          "footX": 33.2937,
-          "footY": 94.0404
+          "sx": 119,
+          "sy": 122,
+          "sw": 94,
+          "sh": 104,
+          "footX": 49,
+          "footY": 103
         },
         {
           "direction": "SW",
-          "sx": 257,
-          "sy": 127,
-          "sw": 70,
-          "sh": 95,
-          "footX": 23.0137,
-          "footY": 93.5606
+          "sx": 231,
+          "sy": 122,
+          "sw": 93,
+          "sh": 104,
+          "footX": 49,
+          "footY": 103
         },
         {
           "direction": "SW",
-          "sx": 364,
-          "sy": 127,
-          "sw": 67,
-          "sh": 95,
-          "footX": 28.4388,
-          "footY": 94.0355
+          "sx": 342,
+          "sy": 122,
+          "sw": 94,
+          "sh": 104,
+          "footX": 50,
+          "footY": 103
         },
         {
           "direction": "W",
-          "sx": 36,
-          "sy": 242,
-          "sw": 71,
-          "sh": 96,
-          "footX": 19.6689,
-          "footY": 94.5528
+          "sx": 12,
+          "sy": 237,
+          "sw": 84,
+          "sh": 106,
+          "footX": 44,
+          "footY": 104
         },
         {
           "direction": "W",
-          "sx": 133,
-          "sy": 242,
-          "sw": 68,
-          "sh": 96,
-          "footX": 34.9577,
-          "footY": 95.0352
+          "sx": 124,
+          "sy": 237,
+          "sw": 86,
+          "sh": 104,
+          "footX": 44,
+          "footY": 104
         },
         {
           "direction": "W",
-          "sx": 262,
-          "sy": 243,
-          "sw": 69,
-          "sh": 95,
-          "footX": 17.7292,
-          "footY": 94.0404
+          "sx": 238,
+          "sy": 237,
+          "sw": 82,
+          "sh": 106,
+          "footX": 42,
+          "footY": 104
         },
         {
           "direction": "W",
-          "sx": 359,
-          "sy": 243,
-          "sw": 68,
-          "sh": 95,
-          "footX": 32.7943,
-          "footY": 94.0404
+          "sx": 350,
+          "sy": 237,
+          "sw": 82,
+          "sh": 106,
+          "footX": 42,
+          "footY": 104
         },
         {
           "direction": "NW",
-          "sx": 9,
-          "sy": 356,
-          "sw": 68,
-          "sh": 98,
-          "footX": 46.9296,
-          "footY": 97.0439
+          "sx": 14,
+          "sy": 351,
+          "sw": 80,
+          "sh": 108,
+          "footX": 42,
+          "footY": 106
         },
         {
           "direction": "NW",
-          "sx": 135,
-          "sy": 355,
-          "sw": 61,
-          "sh": 99,
-          "footX": 33.1417,
-          "footY": 98.0435
+          "sx": 129,
+          "sy": 351,
+          "sw": 74,
+          "sh": 106,
+          "footX": 39,
+          "footY": 106
         },
         {
           "direction": "NW",
-          "sx": 234,
-          "sy": 356,
-          "sw": 65,
-          "sh": 98,
-          "footX": 45.8824,
-          "footY": 96.5659
+          "sx": 240,
+          "sy": 351,
+          "sw": 76,
+          "sh": 108,
+          "footX": 40,
+          "footY": 106
         },
         {
           "direction": "NW",
-          "sx": 361,
-          "sy": 356,
-          "sw": 60,
-          "sh": 98,
-          "footX": 31.2,
-          "footY": 97.0392
+          "sx": 354,
+          "sy": 352,
+          "sw": 74,
+          "sh": 106,
+          "footX": 38,
+          "footY": 105
         },
         {
           "direction": "N",
-          "sx": 26,
-          "sy": 472,
-          "sw": 59,
-          "sh": 98,
-          "footX": 29.7398,
-          "footY": 96.5659
+          "sx": 24,
+          "sy": 468,
+          "sw": 75,
+          "sh": 108,
+          "footX": 32,
+          "footY": 105
         },
         {
           "direction": "N",
-          "sx": 142,
-          "sy": 472,
-          "sw": 60,
-          "sh": 98,
-          "footX": 25.6452,
-          "footY": 97.0439
-        },
-        {
-          "direction": "N",
-          "sx": 250,
-          "sy": 472,
-          "sw": 60,
-          "sh": 98,
-          "footX": 30,
-          "footY": 97.0439
-        },
-        {
-          "direction": "N",
-          "sx": 363,
-          "sy": 471,
-          "sw": 60,
-          "sh": 99,
-          "footX": 29.0476,
-          "footY": 98.0388
-        },
-        {
-          "direction": "NE",
-          "sx": 38,
-          "sy": 589,
-          "sw": 67,
-          "sh": 97,
-          "footX": 18.1857,
-          "footY": 96.0396
-        },
-        {
-          "direction": "NE",
-          "sx": 142,
-          "sy": 588,
-          "sw": 66,
-          "sh": 98,
-          "footX": 25.5328,
-          "footY": 97.0392
-        },
-        {
-          "direction": "NE",
-          "sx": 260,
-          "sy": 588,
-          "sw": 68,
-          "sh": 98,
-          "footX": 19.773,
-          "footY": 96.5659
-        },
-        {
-          "direction": "NE",
-          "sx": 367,
-          "sy": 589,
-          "sw": 65,
-          "sh": 97,
-          "footX": 25.037,
-          "footY": 96.0443
-        },
-        {
-          "direction": "E",
-          "sx": 10,
-          "sy": 709,
-          "sw": 71,
-          "sh": 93,
-          "footX": 46.0541,
-          "footY": 92.0412
-        },
-        {
-          "direction": "E",
           "sx": 136,
-          "sy": 707,
-          "sw": 63,
-          "sh": 95,
-          "footX": 31.5,
-          "footY": 93.5533
+          "sy": 468,
+          "sw": 74,
+          "sh": 106,
+          "footX": 32,
+          "footY": 105
         },
         {
-          "direction": "E",
-          "sx": 232,
-          "sy": 708,
-          "sw": 67,
-          "sh": 94,
-          "footX": 47.8571,
-          "footY": 92.5612
+          "direction": "N",
+          "sx": 244,
+          "sy": 467,
+          "sw": 78,
+          "sh": 108,
+          "footX": 36,
+          "footY": 106
         },
         {
-          "direction": "E",
-          "sx": 360,
-          "sy": 708,
-          "sw": 63,
-          "sh": 94,
-          "footX": 32.2214,
-          "footY": 93.0408
+          "direction": "N",
+          "sx": 359,
+          "sy": 468,
+          "sw": 76,
+          "sh": 108,
+          "footX": 33,
+          "footY": 105
         },
         {
-          "direction": "SE",
-          "sx": 15,
-          "sy": 823,
-          "sw": 56,
-          "sh": 95,
-          "footX": 41.2759,
-          "footY": 93.5606
+          "direction": "NE",
+          "sx": 18,
+          "sy": 582,
+          "sw": 85,
+          "sh": 108,
+          "footX": 38,
+          "footY": 107
         },
         {
-          "direction": "SE",
+          "direction": "NE",
           "sx": 132,
-          "sy": 823,
-          "sw": 58,
-          "sh": 95,
-          "footX": 36.4298,
-          "footY": 94.0355
+          "sy": 582,
+          "sw": 84,
+          "sh": 107,
+          "footX": 36,
+          "footY": 107
+        },
+        {
+          "direction": "NE",
+          "sx": 242,
+          "sy": 582,
+          "sw": 84,
+          "sh": 109,
+          "footX": 38,
+          "footY": 107
+        },
+        {
+          "direction": "NE",
+          "sx": 358,
+          "sy": 582,
+          "sw": 83,
+          "sh": 106,
+          "footX": 34,
+          "footY": 107
+        },
+        {
+          "direction": "E",
+          "sx": 17,
+          "sy": 702,
+          "sw": 84,
+          "sh": 105,
+          "footX": 39,
+          "footY": 103
+        },
+        {
+          "direction": "E",
+          "sx": 128,
+          "sy": 702,
+          "sw": 84,
+          "sh": 104,
+          "footX": 40,
+          "footY": 103
+        },
+        {
+          "direction": "E",
+          "sx": 240,
+          "sy": 702,
+          "sw": 84,
+          "sh": 104,
+          "footX": 40,
+          "footY": 103
+        },
+        {
+          "direction": "E",
+          "sx": 353,
+          "sy": 702,
+          "sw": 82,
+          "sh": 104,
+          "footX": 39,
+          "footY": 103
         },
         {
           "direction": "SE",
-          "sx": 243,
-          "sy": 823,
-          "sw": 61,
-          "sh": 95,
-          "footX": 36.6953,
-          "footY": 94.0355
+          "sx": 16,
+          "sy": 816,
+          "sw": 64,
+          "sh": 106,
+          "footX": 40,
+          "footY": 105
         },
         {
           "direction": "SE",
-          "sx": 361,
-          "sy": 823,
-          "sw": 60,
-          "sh": 95,
-          "footX": 30.9677,
-          "footY": 94.0355
+          "sx": 128,
+          "sy": 816,
+          "sw": 65,
+          "sh": 106,
+          "footX": 40,
+          "footY": 105
+        },
+        {
+          "direction": "SE",
+          "sx": 238,
+          "sy": 816,
+          "sw": 69,
+          "sh": 107,
+          "footX": 42,
+          "footY": 105
+        },
+        {
+          "direction": "SE",
+          "sx": 352,
+          "sy": 816,
+          "sw": 66,
+          "sh": 106,
+          "footX": 40,
+          "footY": 105
         }
       ]
     }
@@ -1282,7 +1282,7 @@
           ]
         ],
         "loop": true,
-        "referenceHeight": 94
+        "referenceHeight": 102
       }
     }
   }
