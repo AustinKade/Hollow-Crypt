@@ -1,6 +1,6 @@
 'use strict';
 // Synthetic metadata tests use the actual renderer/loader, not fabricated
-// production art. The shipped Axe now has an authored walk candidate and pose combat.
+// production art. Axe has authored walk/attack candidates and pose-based reactions.
 const assert=require('node:assert/strict');
 const {makeHost,actor,artImages,equip,plain,simulation,transformPoint}=require('./art-foundation.cjs');
 const source=require('../art-animation-manifest.js');
@@ -13,6 +13,7 @@ function fixture(){
   const data=cloned();
   data.clips.Axe={};
   delete data.assets.AxeWalk;
+  delete data.assets.AxeAttack;
   for(const [kind,suffix] of [['walk','Walk'],['attack','Attack'],['guard','Reactions'],['hit','Reactions']]){
     const key='Axe'+suffix, sourceKey='Sword'+suffix;
     const original=JSON.parse(JSON.stringify(data.assets[sourceKey]));
@@ -70,12 +71,14 @@ function draw(h,weapon,state,phase,dir,extra={}){
     eq(pose.result,true,'Missing clip still renders supported pose');
     ok(pose.call.args[0].src.endsWith('warrior-axe.webp'),'Fallback is Axe, never Sword');
   }
-  // Actual shipped asset: authored walk, procedural Axe attacks/reactions.
-  const base=makeHost();await settle(base,base.art.selectWeapon('Axe'));
-  eq(base.art.manifest.clips.Axe.attack,undefined,'No invented authored Axe frames shipped');
+  // Force a real optional asset failure to exercise the procedural attack fallback.
+  const base=makeHost();const baseLoad=base.art.selectWeapon('Axe');
+  base.images.forEach((image,i)=>base.finish(i,{error:image.src.endsWith('warrior-axe-attack.webp')}));await baseLoad;
+  eq(base.art.status().animations.attack,'error','Actual attack atlas failure exposed');
   const contact=draw(base,'Axe','attack',0,0).call;
   const heavy=draw(base,'Axe','attack',.22,0).call;
   const recovered=draw(base,'Axe','attack',1,0).call;
+  ok(contact.args[0].src.endsWith('warrior-axe.webp'),'Attack failure draws revised broadaxe pose');
   ok(Math.abs(heavy.matrix[1])>Math.abs(contact.matrix[1]),'Early follow-through has greater weight');
   near(recovered.matrix[1],0,'Recovery settles to ready');
   const first=draw(base,'Axe','walk',.25,0,{time:10}).call;

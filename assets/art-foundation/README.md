@@ -174,3 +174,11 @@ This supersedes the earlier Axe assets and their historical measurements above. 
 | warrior-axe.webp | 448 × 232 | 41464 | `3fb38899ed9498936c7f334fcb262bf38465f951730e20928e35e81077bf921c` |
 
 Per-cell alpha inspection, connected figure mask with four-pixel allowance, alpha ≤ 8 removed, half-size Lanczos repack, constant reference height 102 and estimated torso-centered pivot with common row sole line. Both atlases share crop scale and anchor coordinates. The base atlas temporarily selects low-stride source poses (column indices 1,1,3,1,1,1,3,1 in S, SW, W, NW, N, NE, E, SE order); it is not an independently authored idle sequence. See `broadaxe-review.json` for the complete source and packed frame metadata. `axe-walk-review.json` describes the superseded asset for historical provenance. Final gait, weapon detail, combat transitions and phone performance require device review.
+
+
+### Double-sided broadaxe attack candidate (art.3-dev.5)
+
+- `warrior-axe-attack.webp`: 512 × 1024, 369776 bytes; SHA-256 `6b21be37421e7ebb9d67cfb4eba48e6ed3f347f0b64f6c41c82b76373a597cd2`.
+- Source `a_detailed_high_resolution_game_sprite_atlas_on_a.png`: 887 × 1774 RGBA; SHA-256 `3f6878f0c84d6d62066b8dea663abe18e1775eeaec21ff95a19ad64904e4bd4e`.
+- Thirty-two dominant alpha components (8 directions × 4 phases) isolated with nearest-component masking and a four-pixel soft fringe; alpha ≤8 excluded; Lanczos half-resolution packing. Reference height 102; per-row ground line and estimated lower-silhouette x anchors. See `axe-attack-broadaxe-review.json` for geometry and provenance.
+- Candidate artwork; source uses paired crescent steel blades but minor weapon detail and grip variation remain. No separately authored Guard or recoil sheet is accepted. This is not a phone performance or final art acceptance result.

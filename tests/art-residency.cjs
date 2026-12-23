@@ -8,7 +8,7 @@ const finish=async(h,p)=>{h.images.forEach((image,i)=>{if(image.onload)h.finish(
 (async()=>{
   const h=makeHost(),m=h.art.manifest;
   const swordKeys=['Sword','SwordWalk','SwordAttack','SwordReactions'];
-  const swordBytes=total(m,swordKeys),axeBytes=total(m,['Axe','AxeWalk']);
+  const swordBytes=total(m,swordKeys),axeBytes=total(m,['Axe','AxeWalk','AxeAttack']);
   const loading=h.art.selectWeapon('Sword');
   eq(h.art.selectWeapon('Sword'),loading,'Repeated selection shares pending promise');
   eq(h.images.length,4,'Only active sword assets requested');
@@ -18,7 +18,7 @@ const finish=async(h,p)=>{h.images.forEach((image,i)=>{if(image.onload)h.finish(
   eq(h.art.status().residentBytes,swordBytes,'Sword resident estimate');
   const axe=h.art.selectWeapon('Axe');
   eq(h.art.status().residentBytes,0,'Sword references released immediately');
-  eq(h.art.status().requested,2,'Only Axe base and walk selected');
+  eq(h.art.status().requested,3,'Only Axe base, walk and attack selected');
   eq(h.art.drawHero(h.ctx,actor()),false,'Old Sword cannot render after release');
   await finish(h,axe);
   eq(h.art.status().residentBytes,axeBytes,'Axe resident estimate');
@@ -43,7 +43,7 @@ const finish=async(h,p)=>{h.images.forEach((image,i)=>{if(image.onload)h.finish(
   }
   eq(race.art.status().assets.Sword,'idle','Late response cannot resurrect released group');
   eq(race.art.status().residentBytes,0,'No late decoded images retained');
-  eq(race.art.status().pending,2,'Only new group remains pending');
+  eq(race.art.status().pending,3,'Only new group remains pending');
   await finish(race,next);
   eq(race.art.status().residentBytes,axeBytes,'Late callback cannot disturb current group');
   eq(race.timers.size,0,'All timers cleared');

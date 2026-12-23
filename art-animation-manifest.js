@@ -1051,6 +1051,302 @@
           "footY": 105
         }
       ]
+    },
+    "AxeAttack": {
+      "id": "warrior-axe-attack",
+      "src": "assets/art-foundation/warrior-axe-attack.webp",
+      "width": 512,
+      "height": 1024,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 11,
+          "sy": 12,
+          "sw": 105,
+          "sh": 103,
+          "footX": 81.89,
+          "footY": 101.493
+        },
+        {
+          "direction": "S",
+          "sx": 142,
+          "sy": 8,
+          "sw": 99,
+          "sh": 112,
+          "footX": 73.75,
+          "footY": 109.991
+        },
+        {
+          "direction": "S",
+          "sx": 278,
+          "sy": 13,
+          "sw": 84,
+          "sh": 102,
+          "footX": 59.605,
+          "footY": 100
+        },
+        {
+          "direction": "S",
+          "sx": 403,
+          "sy": 13,
+          "sw": 89,
+          "sh": 102,
+          "footX": 55.814,
+          "footY": 100.493
+        },
+        {
+          "direction": "SW",
+          "sx": 7,
+          "sy": 141,
+          "sw": 114,
+          "sh": 102,
+          "footX": 70.75,
+          "footY": 100.995
+        },
+        {
+          "direction": "SW",
+          "sx": 143,
+          "sy": 135,
+          "sw": 97,
+          "sh": 114,
+          "footX": 56.75,
+          "footY": 111.991
+        },
+        {
+          "direction": "SW",
+          "sx": 273,
+          "sy": 139,
+          "sw": 94,
+          "sh": 106,
+          "footX": 52.781,
+          "footY": 104
+        },
+        {
+          "direction": "SW",
+          "sx": 403,
+          "sy": 141,
+          "sw": 90,
+          "sh": 101,
+          "footX": 52.793,
+          "footY": 98.99
+        },
+        {
+          "direction": "W",
+          "sx": 7,
+          "sy": 269,
+          "sw": 114,
+          "sh": 101,
+          "footX": 65.5,
+          "footY": 99.995
+        },
+        {
+          "direction": "W",
+          "sx": 142,
+          "sy": 264,
+          "sw": 99,
+          "sh": 111,
+          "footX": 50.425,
+          "footY": 110
+        },
+        {
+          "direction": "W",
+          "sx": 274,
+          "sy": 266,
+          "sw": 92,
+          "sh": 108,
+          "footX": 42.531,
+          "footY": 106.493
+        },
+        {
+          "direction": "W",
+          "sx": 406,
+          "sy": 269,
+          "sw": 84,
+          "sh": 101,
+          "footX": 36.55,
+          "footY": 98.99
+        },
+        {
+          "direction": "NW",
+          "sx": 11,
+          "sy": 396,
+          "sw": 105,
+          "sh": 103,
+          "footX": 67.572,
+          "footY": 102
+        },
+        {
+          "direction": "NW",
+          "sx": 146,
+          "sy": 390,
+          "sw": 91,
+          "sh": 115,
+          "footX": 45,
+          "footY": 112.991
+        },
+        {
+          "direction": "NW",
+          "sx": 276,
+          "sy": 395,
+          "sw": 87,
+          "sh": 106,
+          "footX": 46.55,
+          "footY": 105
+        },
+        {
+          "direction": "NW",
+          "sx": 406,
+          "sy": 396,
+          "sw": 84,
+          "sh": 103,
+          "footX": 32.75,
+          "footY": 101.493
+        },
+        {
+          "direction": "N",
+          "sx": 14,
+          "sy": 525,
+          "sw": 99,
+          "sh": 101,
+          "footX": 24.876,
+          "footY": 98.99
+        },
+        {
+          "direction": "N",
+          "sx": 148,
+          "sy": 520,
+          "sw": 87,
+          "sh": 111,
+          "footX": 34.197,
+          "footY": 109.493
+        },
+        {
+          "direction": "N",
+          "sx": 279,
+          "sy": 522,
+          "sw": 82,
+          "sh": 107,
+          "footX": 33.525,
+          "footY": 104.991
+        },
+        {
+          "direction": "N",
+          "sx": 404,
+          "sy": 526,
+          "sw": 88,
+          "sh": 100,
+          "footX": 31.5,
+          "footY": 98.492
+        },
+        {
+          "direction": "NE",
+          "sx": 8,
+          "sy": 653,
+          "sw": 112,
+          "sh": 101,
+          "footX": 33.123,
+          "footY": 99.995
+        },
+        {
+          "direction": "NE",
+          "sx": 145,
+          "sy": 648,
+          "sw": 93,
+          "sh": 111,
+          "footX": 41.272,
+          "footY": 109.995
+        },
+        {
+          "direction": "NE",
+          "sx": 276,
+          "sy": 653,
+          "sw": 88,
+          "sh": 101,
+          "footX": 39.25,
+          "footY": 99
+        },
+        {
+          "direction": "NE",
+          "sx": 404,
+          "sy": 653,
+          "sw": 87,
+          "sh": 102,
+          "footX": 35.957,
+          "footY": 100.995
+        },
+        {
+          "direction": "E",
+          "sx": 9,
+          "sy": 781,
+          "sw": 110,
+          "sh": 101,
+          "footX": 22.1,
+          "footY": 100
+        },
+        {
+          "direction": "E",
+          "sx": 142,
+          "sy": 778,
+          "sw": 100,
+          "sh": 108,
+          "footX": 28.25,
+          "footY": 106.493
+        },
+        {
+          "direction": "E",
+          "sx": 271,
+          "sy": 780,
+          "sw": 97,
+          "sh": 103,
+          "footX": 28.899,
+          "footY": 100.99
+        },
+        {
+          "direction": "E",
+          "sx": 409,
+          "sy": 780,
+          "sw": 78,
+          "sh": 103,
+          "footX": 38.5,
+          "footY": 100.99
+        },
+        {
+          "direction": "SE",
+          "sx": 11,
+          "sy": 910,
+          "sw": 105,
+          "sh": 100,
+          "footX": 34.25,
+          "footY": 98.995
+        },
+        {
+          "direction": "SE",
+          "sx": 143,
+          "sy": 905,
+          "sw": 97,
+          "sh": 110,
+          "footX": 26.285,
+          "footY": 108.995
+        },
+        {
+          "direction": "SE",
+          "sx": 274,
+          "sy": 910,
+          "sw": 92,
+          "sh": 100,
+          "footX": 31.25,
+          "footY": 99
+        },
+        {
+          "direction": "SE",
+          "sx": 411,
+          "sy": 909,
+          "sw": 73,
+          "sh": 101,
+          "footX": 37.25,
+          "footY": 99
+        }
+      ]
     }
   },
   "clips": {
@@ -1282,6 +1578,61 @@
           ]
         ],
         "loop": true,
+        "referenceHeight": 102
+      },
+      "attack": {
+        "asset": "AxeAttack",
+        "frames": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ],
+          [
+            24,
+            25,
+            26,
+            27
+          ],
+          [
+            28,
+            29,
+            30,
+            31
+          ]
+        ],
+        "loop": false,
         "referenceHeight": 102
       }
     }

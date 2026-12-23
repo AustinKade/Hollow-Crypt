@@ -253,9 +253,9 @@
       clipNames.forEach(function (name) {
         var clip = manifest.clips[weapon][name];
         statesForWeapon[name] = clip ? records[clip.asset].state : 'unavailable';
-        // Axe walk is authored, while combat states intentionally fall back.
+        // Axe walk and attack are authored; Guard and hit deliberately use poses.
         if (!clip && requested.indexOf(weapon) >= 0
-            && (weapon === 'Sword' || (weapon === 'Axe' && name === 'walk'))) unavailable = true;
+            && (weapon === 'Sword' || (weapon === 'Axe' && (name === 'walk' || name === 'attack')))) unavailable = true;
       });
       animationsByWeapon[weapon] = statesForWeapon;
     });
