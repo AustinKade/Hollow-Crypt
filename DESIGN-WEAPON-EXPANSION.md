@@ -50,4 +50,4 @@ For all nine families, target eight directional poses, grounded locomotion, basi
 - New weapon artwork is optional; missing assets do not prevent gameplay. No unused weapon family is eagerly retained by the active renderer.
 - Run dedicated iPhone QA in an isolated candidate build. Do not publish to production without separate approval.
 
-Only the Bow/Grimoire additions, signature identities and general visual direction are approved by this conversation. Detailed mechanics, timing, balancing and migration implementation are proposed constraints rather than final tuning decisions.
+The Bow/Grimoire additions, signature identities and general visual direction are approved. On December 23, 2026, the canonical six-flanged Mace and a future Warhammer cosmetic sharing unchanged Mace mechanics were approved. See [Warrior Mace and cosmetics specification](DESIGN-WARRIOR-MACE.md). Detailed mechanics, timing, balancing and migration implementation remain proposed constraints rather than final tuning decisions.
