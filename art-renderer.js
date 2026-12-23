@@ -178,10 +178,9 @@
       clipNames.forEach(function (name) {
         var clip = manifest.clips[weapon][name];
         statesForWeapon[name] = clip ? records[clip.asset].state : 'unavailable';
-        // Missing Sword clips indicate degraded art. Axe is explicitly
-        // pose-based until authored sheets have been registered.
+        // Axe walk is authored, while combat states intentionally fall back.
         if (!clip && requested.indexOf(weapon) >= 0
-            && (weapon === 'Sword' || Object.keys(manifest.clips[weapon]).length > 1)) unavailable = true;
+            && (weapon === 'Sword' || (weapon === 'Axe' && name === 'walk'))) unavailable = true;
       });
       animationsByWeapon[weapon] = statesForWeapon;
     });

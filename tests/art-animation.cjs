@@ -111,7 +111,7 @@ function imageDimensions(bytes){
     h.images.forEach((image,i)=>{if(image.onload)h.finish(i);});await done;
     eq(h.art.status().state,'ready','Optional failure does not disable other art');eq(h.art.status().degraded,true,'Partial failure is reported');eq(h.art.status().pending,0,'All attempts settled');
     eq(h.art.status().animations.walk,'error','Failed walk status is explicit');eq(h.art.status().animations.attack,'ready','Attack status remains independent');
-    result=drawFrame(h,'walk',.5,0,{weapon:'Axe'});eq(result.drawn,true,'Axe remains supported');ok(result.call.args[0].src.endsWith(m.assets.Axe.src),'Sword clips do not replace Axe artwork');
+    result=drawFrame(h,'walk',.5,0,{weapon:'Axe'});eq(result.drawn,true,'Axe remains supported');ok(result.call.args[0].src.endsWith(m.assets.AxeWalk.src),'Axe selects its own walk artwork');
   });
 
   await test('A ready requested clip can survive failed base art; missing metadata still uses poses',async()=>{

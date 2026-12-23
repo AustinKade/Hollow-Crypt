@@ -1,0 +1,42 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {root,swScript,makeHost,actor,artImages,transformPoint,equip,simulation,plain,webpDimensions}=require('./art-foundation.cjs');
+const eq=(a,b,label)=>assert.deepEqual(plain(a),plain(b),label);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8);
+(async()=>{
+ const h=makeHost(),m=h.art.manifest,asset=m.assets.AxeWalk,clip=m.clips.Axe.walk;
+ const bytes=fs.readFileSync(path.join(root,asset.src));
+ eq(webpDimensions(bytes),{width:448,height:928},'Actual packed image dimensions');
+ eq(crypto.createHash('sha256').update(bytes).digest('hex'),'c119e0cd2ca98287e2f0f4c4a5a77d48ba46b8e113b2c337c6ce1ef331ff0905','Exact reviewed packed asset');
+ eq(clip.frames.length,8,'Eight directions');
+ assert.ok(swScript.includes('./'+asset.src),'Actual WebP cached');
+ await h.finishAll();
+ const used=new Set();
+ for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+   const idx=clip.frames[i][j],frame=asset.frames[idx];used.add(idx);
+   eq(frame.direction,m.directions[i],'Correct row');
+   h.ctx.clearCalls();
+   eq(h.art.drawHero(h.ctx,actor({weapon:'Axe',animation:{state:'walk',phase:(j+.1)/4,facing:Math.PI/2+i*Math.PI/4}})),true,'Real walk frame draws');
+   const call=artImages(h.ctx).at(-1),z=m.logicalHeight/clip.referenceHeight;
+   assert.ok(call.args[0].src.endsWith(asset.src));
+   eq(call.args.slice(1,5),[frame.sx,frame.sy,frame.sw,frame.sh],'Real crop selected');
+   const p=transformPoint(call.matrix,call.args[5]+frame.footX*z,call.args[6]+frame.footY*z);
+   near(p.x,123);near(p.y,234);
+ }
+ eq(used.size,32,'All actual frames exercised');
+ const failure=makeHost();const load=failure.art.selectWeapon('Axe');
+ failure.images.forEach((image,i)=>failure.finish(i,{error:image.src.endsWith(asset.src)}));await load;
+ eq(failure.art.status().animations.walk,'error','Walk failure exposed');
+ eq(failure.art.drawHero(failure.ctx,actor({weapon:'Axe',animation:{state:'walk',phase:.5}})),true,'Failed walk retains Axe base');
+ assert.ok(artImages(failure.ctx).at(-1).args[0].src.endsWith(m.assets.Axe.src));
+ const game=makeHost({withGame:true,observeArt:true});
+ equip(game,'Warrior',1);await game.finishAll();
+ game.run("start(false);en=[];delay=99;joy={x:1,y:0};loop(1016);");
+ eq(game.artOptions.at(-1).animation.state,'walk','Actual movement selects authored walk');
+ assert.ok(artImages(game.ctx).some(c=>c.args[0].src.endsWith(asset.src)));
+ const before=simulation(game),rng=game.randomCalls,writes=game.writes.length;
+ game.run('draw();draw()');
+ eq(simulation(game),before,'Drawing leaves simulation unchanged');eq(game.randomCalls,rng);eq(game.writes.length,writes);
+ console.log({suite:'art-axe-walk',actualFrames:used.size,assetBytes:bytes.length,decodedBytes:asset.width*asset.height*4});
+})().catch(e=>{console.error(e);process.exitCode=1;});

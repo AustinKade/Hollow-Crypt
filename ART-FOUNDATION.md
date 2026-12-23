@@ -145,3 +145,8 @@ All changes remain in the isolated art branch; device QA and private publication
 ## Approved roster expansion
 
 The Rogue gains a Bow (ranged physical precision) and the Mage gains a Grimoire (primary runic casting, distinct from the off-hand Spellbook). Each class now has three planned primary weapon families. The [nine-weapon expansion specification](DESIGN-WEAPON-EXPANSION.md) records the approved roster, art sequence, compatibility hazards and provisional implementation gates. Existing numeric weapon bases must be normalized without reinterpreting old equipment before new families are introduced. This is a design-only addition; the current art.3-dev.2 runtime and publication are unchanged.
+
+
+## Art.3-dev.3 — Axe authored walking candidate
+
+Generated a four-frame, eight-direction Axe walk sheet; inspected its 32 cell silhouettes and transparent composite. Repacked to 448 × 928 WebP (124,508 bytes, 1,662,976 raw RGBA bytes) with constant body scale and per-frame boot anchors estimated from the original image. The actual asset is registered as AxeWalk and selected only with Axe; the earlier pose-based combat fallback remains. All source frame geometry and provenance are recorded in assets/art-foundation/axe-walk-review.json. This is candidate artwork: the bulkier armor and beard differ slightly from the earlier pose, and gait, anchor alignment across idle/move transitions, and sustained iPhone frame pacing still need review. Two attempted attack-sheet generations produced design boards instead and were excluded. No authored Axe attacks/Guard/recoil or Mace assets are claimed. Publication remains separate.

@@ -154,3 +154,11 @@ Canvas state is enclosed in save/restore, including the error path. At most one 
 The original two WebPs total 359,852 bytes and approximately 12 MiB decoded RGBA. The art.2 totals are recorded above. This foundation preserves both the imported and generated files; repacking or reducing their resolution would be a separate asset-production step.
 
 The Sword clips add discrete source poses; the Axe remains the accepted directional/procedural presentation. Neither establishes animation coverage for every class, weapon, ability, or death state. Assess the candidate at actual phone size alongside enemies, attack telegraphs, lighting, and camera. This asset record does not mark browser or iPhone acceptance as passed.
+
+
+### Axe walk candidate (art.3-dev.3)
+
+- `warrior-axe-walk.webp`: 448 × 928, 124508 bytes. SHA-256: `c119e0cd2ca98287e2f0f4c4a5a77d48ba46b8e113b2c337c6ce1ef331ff0905`.
+- Source generated RGBA PNG: 887 × 1774, SHA-256 `78f6489d2c5835901ac1afb17072199f7a399d31df3526db2a19c998c04f6621`.
+- Thirty-two cells in S, SW, W, NW, N, NE, E, SE order. Repacked and downsampled with Lanczos to ~2× game size; alpha ≤ 8 discarded, dominant silhouette bounds padded, row ground line retained, boot center estimated per frame. Fixed referenceHeight 94.
+- See `axe-walk-review.json` for crop metadata and per-cell source measurements. Source and portable package also retained separately; candidate is not final character-continuity or iPhone approval. No new attack sheet is included.

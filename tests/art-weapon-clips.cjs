@@ -1,6 +1,6 @@
 'use strict';
 // Synthetic metadata tests use the actual renderer/loader, not fabricated
-// production art. The shipped Axe remains a directional-pose fallback.
+// production art. The shipped Axe now has an authored walk candidate and pose combat.
 const assert=require('node:assert/strict');
 const {makeHost,actor,artImages,equip,plain,simulation,transformPoint}=require('./art-foundation.cjs');
 const source=require('../art-animation-manifest.js');
@@ -12,6 +12,7 @@ const cloned=()=>JSON.parse(JSON.stringify(source));
 function fixture(){
   const data=cloned();
   data.clips.Axe={};
+  delete data.assets.AxeWalk;
   for(const [kind,suffix] of [['walk','Walk'],['attack','Attack'],['guard','Reactions'],['hit','Reactions']]){
     const key='Axe'+suffix, sourceKey='Sword'+suffix;
     const original=JSON.parse(JSON.stringify(data.assets[sourceKey]));
@@ -69,7 +70,7 @@ function draw(h,weapon,state,phase,dir,extra={}){
     eq(pose.result,true,'Missing clip still renders supported pose');
     ok(pose.call.args[0].src.endsWith('warrior-axe.webp'),'Fallback is Axe, never Sword');
   }
-  // Actual shipped asset: procedural Axe, no fake authored sheet.
+  // Actual shipped asset: authored walk, procedural Axe attacks/reactions.
   const base=makeHost();await settle(base,base.art.selectWeapon('Axe'));
   eq(base.art.manifest.clips.Axe.attack,undefined,'No invented authored Axe frames shipped');
   const contact=draw(base,'Axe','attack',0,0).call;
