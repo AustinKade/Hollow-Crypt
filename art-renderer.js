@@ -174,59 +174,84 @@
     return base ? base.replace(/\/?$/, '/') + relative : relative;
   }
 
-  function load(options) {
-    if (preloadPromise) return preloadPromise;
+  // The full load() contract remains available for the legacy tests and
+  // explicit preloading. The game normally requests only the selected weapon.
+  var loaderConfigured = false, imageFactory = null, imageBase = '', loadTimeout = 15000;
+  var requests = Object.create(null), selectiveMode = false;
+
+  function configureLoader(options) {
+    if (loaderConfigured) return;
     options = object(options) ? options : {};
-    var factory = typeof options.imageFactory === 'function'
+    imageFactory = typeof options.imageFactory === 'function'
       ? options.imageFactory
       : typeof root.Image === 'function' ? function () { return new root.Image(); } : null;
-    var baseUrl = typeof options.baseUrl === 'string' ? options.baseUrl : defaultBase;
-    var timeout = Number.isFinite(options.timeoutMs)
+    imageBase = typeof options.baseUrl === 'string' ? options.baseUrl : defaultBase;
+    loadTimeout = Number.isFinite(options.timeoutMs)
       ? Math.max(1, Math.min(60000, options.timeoutMs)) : 15000;
-    started = true;
-    assetNames.forEach(function (name) { records[name].state = 'loading'; });
+    loaderConfigured = true;
+  }
 
-    function loadAsset(name) {
-      var asset = manifest.assets[name];
-      return new Promise(function (resolve) {
-        var image = null, timer = null, finished = false;
-        function complete(success) {
-          if (finished) return;
-          finished = true;
-          try {
-            if (timer !== null && typeof root.clearTimeout === 'function') root.clearTimeout(timer);
-            if (image) { image.onload = null; image.onerror = null; }
-          } catch (error) {
-            success = false;
-          }
-          records[name].state = success ? 'ready' : 'error';
-          if (success) images[name] = image;
-          resolve(success);
-        }
-        if (!factory) { complete(false); return; }
+  function loadAsset(name) {
+    if (Object.hasOwn(requests, name)) return requests[name];
+    if (!Object.hasOwn(manifest.assets, name)) return Promise.resolve(false);
+    var asset = manifest.assets[name];
+    records[name].state = 'loading';
+    requests[name] = new Promise(function (resolve) {
+      var image = null, timer = null, finished = false;
+      function complete(success) {
+        if (finished) return;
+        finished = true;
         try {
-          image = factory();
-          if (!image || typeof image !== 'object') { complete(false); return; }
-          image.onload = function () {
-            try {
-              var width = Number(image.naturalWidth || image.width);
-              var height = Number(image.naturalHeight || image.height);
-              complete(width === asset.width && height === asset.height);
-            } catch (error) { complete(false); }
-          };
-          image.onerror = function () { complete(false); };
-          if (typeof root.setTimeout === 'function') {
-            timer = root.setTimeout(function () { complete(false); }, timeout);
-          }
-          image.src = resolveSource(baseUrl, asset.src);
-        } catch (error) { complete(false); }
-      });
-    }
+          if (timer !== null && typeof root.clearTimeout === 'function') root.clearTimeout(timer);
+          if (image) { image.onload = null; image.onerror = null; }
+        } catch (error) {
+          success = false;
+        }
+        records[name].state = success ? 'ready' : 'error';
+        if (success) images[name] = image;
+        resolve(success);
+      }
+      if (!imageFactory) { complete(false); return; }
+      try {
+        image = imageFactory();
+        if (!image || typeof image !== 'object') { complete(false); return; }
+        image.onload = function () {
+          try {
+            var width = Number(image.naturalWidth || image.width);
+            var height = Number(image.naturalHeight || image.height);
+            complete(width === asset.width && height === asset.height);
+          } catch (error) { complete(false); }
+        };
+        image.onerror = function () { complete(false); };
+        if (typeof root.setTimeout === 'function') {
+          timer = root.setTimeout(function () { complete(false); }, loadTimeout);
+        }
+        image.src = resolveSource(imageBase, asset.src);
+      } catch (error) { complete(false); }
+    });
+    return requests[name];
+  }
 
-    // Pose and clip readiness are independent. The cached promise settles after
-    // all attempts, but usable images may draw while optional requests are pending.
+  function load(options) {
+    if (preloadPromise) return preloadPromise;
+    configureLoader(options);
+    started = true;
+    // Calling load() after a selective request reuses in-flight and ready
+    // assets; each atlas is requested at most once.
     preloadPromise = Promise.all(assetNames.map(loadAsset)).then(function () { return status(); });
     return preloadPromise;
+  }
+
+  function loadWeapon(weapon, options) {
+    if (weapon !== 'Sword' && weapon !== 'Axe') return Promise.resolve(status());
+    configureLoader(options);
+    started = true;
+    selectiveMode = true;
+    // Keep the basic Sword pose, walking, and strike warm for responsive
+    // combat. Reaction poses are deferred until the first guard/hit.
+    var names = weapon === 'Axe' ? ['Axe'] : ['Sword', 'SwordWalk', 'SwordAttack']
+      .filter(function (name) { return Object.hasOwn(manifest.assets, name); });
+    return Promise.all(names.map(loadAsset)).then(function () { return status(); });
   }
 
   function directionForFacing(facing) {
@@ -242,6 +267,11 @@
     var direction = directionForFacing(facing);
     if (animation && clipNames.indexOf(animation.state) >= 0) {
       var clip = manifest.clips.Sword[animation.state];
+      // First real reaction can request the optional atlas without blocking
+      // input, damage, or the existing directional pose fallback.
+      if (selectiveMode && clip && records[clip.asset].state === 'idle') {
+        loadAsset(clip.asset);
+      }
       if (clip && records[clip.asset].state === 'ready') {
         var sequence = clip.frames[direction];
         var phase = Number.isFinite(animation.phase) ? animation.phase : 0;
@@ -325,6 +355,7 @@
   var api = {
     manifest: manifest,
     load: load,
+    loadWeapon: loadWeapon,
     status: status,
     directionForFacing: directionForFacing,
     drawHero: drawHero
