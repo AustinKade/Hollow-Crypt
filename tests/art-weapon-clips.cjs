@@ -14,10 +14,10 @@ function fixture(){
   data.clips.Axe={};
   for(const [kind,suffix] of [['walk','Walk'],['attack','Attack'],['guard','Reactions'],['hit','Reactions']]){
     const key='Axe'+suffix, sourceKey='Sword'+suffix;
-    const original=data.assets[sourceKey];
+    const original=JSON.parse(JSON.stringify(data.assets[sourceKey]));
     const slug='warrior-axe-'+suffix.toLowerCase();
     if(!data.assets[key])data.assets[key]={...original,id:slug,src:'assets/art-foundation/'+slug+'.png'};
-    data.clips.Axe[kind]={...data.clips.Sword[kind],asset:key};
+    data.clips.Axe[kind]={...JSON.parse(JSON.stringify(data.clips.Sword[kind])),asset:key};
   }
   return data;
 }
