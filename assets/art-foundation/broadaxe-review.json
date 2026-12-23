@@ -237,7 +237,7 @@
           "sx": 358,
           "sy": 582,
           "sw": 83,
-          "sh": 106,
+          "sh": 107,
           "footX": 34,
           "footY": 107
         },
@@ -1160,7 +1160,8 @@
       "packedSize": [
         83,
         106
-      ]
+      ],
+      "cropPaddingAdjustment": "Extended source rectangle by one transparent packed pixel below the lifted boot to include the shared ground pivot."
     },
     {
       "direction": "E",
