@@ -27,7 +27,7 @@ let checks=0;const eq=(a,b,label)=>{assert.deepEqual(plain(a),plain(b),label);ch
  eq(fail.art.status().animations.guard,'error','Reaction failure disclosed');eq(fail.art.status().animations.hit,'error','Shared sheet error disclosed');eq(fail.art.status().animations.attack,'ready','Attack remains ready');
  ok(fail.art.drawHero(fail.ctx,actor({weapon:'Axe',animation:{state:'hit',phase:0,facing:0}})),'Procedural reaction fallback draws');ok(artImages(fail.ctx).at(-1).args[0].src.endsWith(m.assets.Axe.src),'Matching broadaxe fallback');
  const g=makeHost({withGame:true,observeArt:true});equip(g,'Warrior',1);await g.finishAll();
- g.run('start(false);en=[];delay=99;combatResource=0;combatAction();draw()');
+ g.run('start(false);en=[];delay=0;combatResource=0;combatAction();draw()');
  eq(g.artOptions.at(-1).animation.state,'idle','Rejected Guard does not animate');
  g.ctx.clearCalls();g.run('combatResource=100;combatAction();draw()');eq(g.artOptions.at(-1).animation.state,'guard','Actual Guard selects pose');ok(g.run('guardTime>0&&combatResource<100'),'Existing Guard cost applied');ok(artImages(g.ctx).some(c=>c.args[0].src.endsWith(asset.src)),'Real Guard draws authored atlas');
  g.run('guardTime=0;draw()');eq(g.artOptions.at(-1).animation.state,'idle','Guard expiration returns to idle');
