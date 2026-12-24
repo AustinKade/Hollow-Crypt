@@ -26,3 +26,12 @@ A compact one-handed warhammer with a broad flat striking face and reinforced sh
 The mechanical family stays Mace. Store appearance separately from combat family when the cosmetics system is implemented; do not append Warhammer to existing weapon-base arrays or introduce an independent stat/ability profile. Appearance changes must not affect the item identity, rarity, enhancement, affixes, equipment slots, reach, hitbox, cadence, damage, stagger, resource generation or ability eligibility. An unavailable appearance falls back to the default Mace artwork; never silently substitute gameplay family. Reuse the Mace animation timing and motion, ideally with independently reusable weapon sprites/rigs once supported. A cosmetic may use a different visible impact effect but cannot affect combat or obscure important telegraphs.
 
 Before release, compare default Mace and Warhammer under identical seeded simulation inputs, including damage, cooldowns, stagger, resource consumption, collisions and saves. Verify equip/unequip, appearance switching, import/export and missing-asset fallback. The skin is a planned feature; no cosmetic UI, new combat mechanic, asset, migration or production deployment is part of this design approval.
+
+
+## Approved mockup and base candidate review
+
+The user approved the corrected turntable `hollow_crypt_warrior_turntable_and_mace.png`: a single elongated, angular flanged head, not a rounded ball, stacked heads or duplicated striking masses. The six-flange visual specification and existing combat contract remain authoritative.
+
+The first transparent 4 × 2 ready-pose candidate has eight correct directions and eight complete, isolated figure silhouettes; packed to 512 × 256 lossless WebP (85,102 bytes, 0.5 MiB raw RGBA) with estimated boot anchors and 102-pixel body reference height. However, the generated head has a squat barrel-like appearance with less pronounced angular flanges than the approved mockup. It is a **review-only candidate**, not approved production art. Do not register or precache it. Two generated presentation boards are also excluded. The next generation must preserve the approved elongated angular head on an otherwise matching transparent sprite sheet. No runtime, equipment or balance changes occurred.
+
+Review files: [candidate atlas](assets/art-foundation/candidates/warrior-mace-base-candidate.webp) and [inspection metadata](assets/art-foundation/candidates/mace-base-review.json).

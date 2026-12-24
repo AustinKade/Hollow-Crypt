@@ -172,3 +172,8 @@ Added 16 authored poses (eight directions, one Guard and one hit pose per direct
 ## Approved Mace design and Warhammer cosmetic
 
 The canonical Mace is the compact one-handed six-flanged steel design with a dark reinforced haft. Warhammers are approved appearance variants of the Mace family, never a new combat family or separate balance profile. Keep the existing Mace gameplay profile during art integration and leave any additional armor-break tuning for later approval. See [DESIGN-WARRIOR-MACE.md](DESIGN-WARRIOR-MACE.md) for visual consistency, animation coverage and cosmetic parity gates. No Mace asset or skin has been integrated by this documentation change.
+
+
+## Mace base candidate review (not integrated)
+
+Eight isolated ready poses were generated and mechanically inspected, but the head remains more barrel-like than the user's approved angular mace. The candidate and provenance are retained under assets/art-foundation/candidates for review only; no renderer registration, service-worker precaching or gameplay changes. The existing art.3-dev.6 runtime and previously passed regression checks are unaffected by this candidate-only commit. See DESIGN-WARRIOR-MACE.md for the next art acceptance target.

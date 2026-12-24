@@ -1,0 +1,155 @@
+{
+  "status": "review-only; not enabled in game",
+  "reason": "Single solid head in all eight directions, but barrel-like ridges differ from approved elongated angular flanges. Do not treat as final art.",
+  "source_file": "a_clean_transparent_png_sprite_sheet_image_no_bac.png",
+  "source_sha256": "7b2d699352d6d5a651a252e633fcc1b77d6f9ca7916c579688b422f990a20e8b",
+  "approved_reference": "hollow_crypt_warrior_turntable_and_mace.png",
+  "approved_reference_sha256": "8e6842fc0e7ad3e84ed7d4002cc6b872b76ac688ae7550462eb8e31d9e4fea34",
+  "asset_sha256": "cdda3b157608ff52766741e104551856c760f7332a23b2fe58235eb5867a6d1b",
+  "git_sha": "581bb7e067f29877316848e5bc9f7622b4d90ab3",
+  "size_bytes": 85102,
+  "asset": {
+    "width": 512,
+    "height": 256,
+    "referenceHeight": 102,
+    "frames": [
+      {
+        "direction": "S",
+        "sx": 20,
+        "sy": 14,
+        "sw": 88,
+        "sh": 99,
+        "footX": 41.05,
+        "footY": 98.43,
+        "bodyHeight": 102,
+        "sourceCell": [
+          0,
+          0,
+          443,
+          443
+        ],
+        "strongAlphaPixels": 75119
+      },
+      {
+        "direction": "SW",
+        "sx": 146,
+        "sy": 14,
+        "sw": 91,
+        "sh": 101,
+        "footX": 58.4,
+        "footY": 100.47,
+        "bodyHeight": 102,
+        "sourceCell": [
+          443,
+          0,
+          887,
+          443
+        ],
+        "strongAlphaPixels": 70861
+      },
+      {
+        "direction": "W",
+        "sx": 281,
+        "sy": 14,
+        "sw": 78,
+        "sh": 101,
+        "footX": 34.68,
+        "footY": 100.72,
+        "bodyHeight": 102,
+        "sourceCell": [
+          887,
+          0,
+          1330,
+          443
+        ],
+        "strongAlphaPixels": 60789
+      },
+      {
+        "direction": "NW",
+        "sx": 410,
+        "sy": 14,
+        "sw": 77,
+        "sh": 100,
+        "footX": 24.73,
+        "footY": 100,
+        "bodyHeight": 102,
+        "sourceCell": [
+          1330,
+          0,
+          1774,
+          443
+        ],
+        "strongAlphaPixels": 67305
+      },
+      {
+        "direction": "N",
+        "sx": 20,
+        "sy": 141,
+        "sw": 89,
+        "sh": 102,
+        "footX": 27.54,
+        "footY": 101.49,
+        "bodyHeight": 102,
+        "sourceCell": [
+          0,
+          443,
+          443,
+          887
+        ],
+        "strongAlphaPixels": 77363
+      },
+      {
+        "direction": "NE",
+        "sx": 148,
+        "sy": 140,
+        "sw": 89,
+        "sh": 103,
+        "footX": 47.94,
+        "footY": 102.26,
+        "bodyHeight": 102,
+        "sourceCell": [
+          443,
+          443,
+          887,
+          887
+        ],
+        "strongAlphaPixels": 68156
+      },
+      {
+        "direction": "E",
+        "sx": 282,
+        "sy": 140,
+        "sw": 76,
+        "sh": 103,
+        "footX": 33.15,
+        "footY": 103,
+        "bodyHeight": 102,
+        "sourceCell": [
+          887,
+          443,
+          1330,
+          887
+        ],
+        "strongAlphaPixels": 59036
+      },
+      {
+        "direction": "SE",
+        "sx": 412,
+        "sy": 140,
+        "sw": 72,
+        "sh": 103,
+        "footX": 31.11,
+        "footY": 103,
+        "bodyHeight": 102,
+        "sourceCell": [
+          1330,
+          443,
+          1774,
+          887
+        ],
+        "strongAlphaPixels": 70319
+      }
+    ]
+  },
+  "limitations": "Estimated foot anchors, fixed downsampling scale; visual weapon approval and device QA not yet complete."
+}
