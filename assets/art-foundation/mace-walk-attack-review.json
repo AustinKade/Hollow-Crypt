@@ -1,0 +1,1965 @@
+{
+  "assets": {
+    "MaceWalk": {
+      "id": "warrior-mace-walk",
+      "src": "assets/art-foundation/warrior-mace-walk.webp",
+      "width": 512,
+      "height": 1024,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 29,
+          "sy": 11,
+          "sw": 69,
+          "sh": 105,
+          "footX": 35.902,
+          "footY": 105
+        },
+        {
+          "direction": "S",
+          "sx": 156,
+          "sy": 11,
+          "sw": 71,
+          "sh": 106,
+          "footX": 35.5,
+          "footY": 105.433
+        },
+        {
+          "direction": "S",
+          "sx": 285,
+          "sy": 11,
+          "sw": 69,
+          "sh": 105,
+          "footX": 34.78,
+          "footY": 104.432
+        },
+        {
+          "direction": "S",
+          "sx": 414,
+          "sy": 11,
+          "sw": 68,
+          "sh": 105,
+          "footX": 34.567,
+          "footY": 104.432
+        },
+        {
+          "direction": "SW",
+          "sx": 21,
+          "sy": 140,
+          "sw": 86,
+          "sh": 103,
+          "footX": 46.092,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 151,
+          "sy": 140,
+          "sw": 81,
+          "sh": 103,
+          "footX": 42.75,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 279,
+          "sy": 140,
+          "sw": 82,
+          "sh": 103,
+          "footX": 43.247,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 409,
+          "sy": 140,
+          "sw": 77,
+          "sh": 103,
+          "footX": 39.343,
+          "footY": 103
+        },
+        {
+          "direction": "W",
+          "sx": 23,
+          "sy": 268,
+          "sw": 81,
+          "sh": 103,
+          "footX": 42.483,
+          "footY": 102.434
+        },
+        {
+          "direction": "W",
+          "sx": 151,
+          "sy": 268,
+          "sw": 81,
+          "sh": 103,
+          "footX": 42.75,
+          "footY": 102.434
+        },
+        {
+          "direction": "W",
+          "sx": 280,
+          "sy": 268,
+          "sw": 79,
+          "sh": 103,
+          "footX": 41.489,
+          "footY": 102.434
+        },
+        {
+          "direction": "W",
+          "sx": 409,
+          "sy": 269,
+          "sw": 77,
+          "sh": 102,
+          "footX": 41.029,
+          "footY": 101.436
+        },
+        {
+          "direction": "N",
+          "sx": 28,
+          "sy": 523,
+          "sw": 71,
+          "sh": 105,
+          "footX": 33.246,
+          "footY": 104.432
+        },
+        {
+          "direction": "N",
+          "sx": 157,
+          "sy": 523,
+          "sw": 69,
+          "sh": 105,
+          "footX": 32.537,
+          "footY": 105
+        },
+        {
+          "direction": "N",
+          "sx": 285,
+          "sy": 524,
+          "sw": 69,
+          "sh": 103,
+          "footX": 31.976,
+          "footY": 102.437
+        },
+        {
+          "direction": "N",
+          "sx": 413,
+          "sy": 523,
+          "sw": 69,
+          "sh": 105,
+          "footX": 31.672,
+          "footY": 104.435
+        },
+        {
+          "direction": "NE",
+          "sx": 24,
+          "sy": 652,
+          "sw": 79,
+          "sh": 103,
+          "footX": 39.784,
+          "footY": 103
+        },
+        {
+          "direction": "NE",
+          "sx": 154,
+          "sy": 652,
+          "sw": 76,
+          "sh": 103,
+          "footX": 36.593,
+          "footY": 103
+        },
+        {
+          "direction": "NE",
+          "sx": 282,
+          "sy": 652,
+          "sw": 76,
+          "sh": 103,
+          "footX": 37.156,
+          "footY": 102.437
+        },
+        {
+          "direction": "NE",
+          "sx": 408,
+          "sy": 652,
+          "sw": 79,
+          "sh": 103,
+          "footX": 39.216,
+          "footY": 102.434
+        },
+        {
+          "direction": "E",
+          "sx": 29,
+          "sy": 781,
+          "sw": 69,
+          "sh": 102,
+          "footX": 31.672,
+          "footY": 101.433
+        },
+        {
+          "direction": "E",
+          "sx": 156,
+          "sy": 781,
+          "sw": 71,
+          "sh": 102,
+          "footX": 34.937,
+          "footY": 101.436
+        },
+        {
+          "direction": "E",
+          "sx": 286,
+          "sy": 781,
+          "sw": 68,
+          "sh": 102,
+          "footX": 31.167,
+          "footY": 102
+        },
+        {
+          "direction": "E",
+          "sx": 413,
+          "sy": 781,
+          "sw": 70,
+          "sh": 102,
+          "footX": 33.306,
+          "footY": 101.433
+        },
+        {
+          "direction": "SE",
+          "sx": 28,
+          "sy": 909,
+          "sw": 71,
+          "sh": 102,
+          "footX": 35.5,
+          "footY": 102
+        },
+        {
+          "direction": "SE",
+          "sx": 155,
+          "sy": 908,
+          "sw": 73,
+          "sh": 103,
+          "footX": 37.915,
+          "footY": 102.434
+        },
+        {
+          "direction": "SE",
+          "sx": 284,
+          "sy": 909,
+          "sw": 71,
+          "sh": 102,
+          "footX": 37.754,
+          "footY": 102
+        },
+        {
+          "direction": "SE",
+          "sx": 413,
+          "sy": 909,
+          "sw": 69,
+          "sh": 102,
+          "footX": 37.585,
+          "footY": 101.436
+        }
+      ]
+    },
+    "MaceAttack": {
+      "id": "warrior-mace-attack",
+      "src": "assets/art-foundation/warrior-mace-attack.webp",
+      "width": 512,
+      "height": 1024,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 26,
+          "sy": 14,
+          "sw": 75,
+          "sh": 99,
+          "footX": 42.254,
+          "footY": 98.476
+        },
+        {
+          "direction": "S",
+          "sx": 153,
+          "sy": 19,
+          "sw": 77,
+          "sh": 89,
+          "footX": 41.905,
+          "footY": 87.953
+        },
+        {
+          "direction": "S",
+          "sx": 284,
+          "sy": 13,
+          "sw": 72,
+          "sh": 101,
+          "footX": 39.706,
+          "footY": 100.474
+        },
+        {
+          "direction": "S",
+          "sx": 412,
+          "sy": 12,
+          "sw": 71,
+          "sh": 103,
+          "footX": 37.867,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 29,
+          "sy": 145,
+          "sw": 69,
+          "sh": 94,
+          "footX": 34.763,
+          "footY": 94
+        },
+        {
+          "direction": "SW",
+          "sx": 153,
+          "sy": 148,
+          "sw": 78,
+          "sh": 87,
+          "footX": 39.785,
+          "footY": 87
+        },
+        {
+          "direction": "SW",
+          "sx": 283,
+          "sy": 142,
+          "sw": 74,
+          "sh": 100,
+          "footX": 35.688,
+          "footY": 100
+        },
+        {
+          "direction": "SW",
+          "sx": 407,
+          "sy": 140,
+          "sw": 82,
+          "sh": 103,
+          "footX": 42.051,
+          "footY": 103
+        },
+        {
+          "direction": "W",
+          "sx": 21,
+          "sy": 272,
+          "sw": 86,
+          "sh": 95,
+          "footX": 49.817,
+          "footY": 95
+        },
+        {
+          "direction": "W",
+          "sx": 148,
+          "sy": 278,
+          "sw": 87,
+          "sh": 84,
+          "footX": 46.645,
+          "footY": 84
+        },
+        {
+          "direction": "W",
+          "sx": 274,
+          "sy": 271,
+          "sw": 92,
+          "sh": 98,
+          "footX": 49.417,
+          "footY": 98
+        },
+        {
+          "direction": "W",
+          "sx": 404,
+          "sy": 268,
+          "sw": 87,
+          "sh": 103,
+          "footX": 46.927,
+          "footY": 103
+        },
+        {
+          "direction": "NW",
+          "sx": 20,
+          "sy": 400,
+          "sw": 88,
+          "sh": 96,
+          "footX": 50.81,
+          "footY": 94.945
+        },
+        {
+          "direction": "NW",
+          "sx": 148,
+          "sy": 405,
+          "sw": 87,
+          "sh": 85,
+          "footX": 49.036,
+          "footY": 83.944
+        },
+        {
+          "direction": "NW",
+          "sx": 276,
+          "sy": 397,
+          "sw": 88,
+          "sh": 101,
+          "footX": 44.79,
+          "footY": 100.474
+        },
+        {
+          "direction": "NW",
+          "sx": 406,
+          "sy": 396,
+          "sw": 83,
+          "sh": 104,
+          "footX": 41.236,
+          "footY": 103.472
+        },
+        {
+          "direction": "N",
+          "sx": 24,
+          "sy": 528,
+          "sw": 80,
+          "sh": 95,
+          "footX": 37.895,
+          "footY": 95
+        },
+        {
+          "direction": "N",
+          "sx": 152,
+          "sy": 534,
+          "sw": 80,
+          "sh": 84,
+          "footX": 37.895,
+          "footY": 84
+        },
+        {
+          "direction": "N",
+          "sx": 277,
+          "sy": 527,
+          "sw": 85,
+          "sh": 97,
+          "footX": 41.708,
+          "footY": 97
+        },
+        {
+          "direction": "N",
+          "sx": 406,
+          "sy": 525,
+          "sw": 84,
+          "sh": 101,
+          "footX": 40.679,
+          "footY": 100.474
+        },
+        {
+          "direction": "NE",
+          "sx": 23,
+          "sy": 655,
+          "sw": 82,
+          "sh": 97,
+          "footX": 35.974,
+          "footY": 97
+        },
+        {
+          "direction": "NE",
+          "sx": 150,
+          "sy": 661,
+          "sw": 83,
+          "sh": 86,
+          "footX": 38.064,
+          "footY": 85.472
+        },
+        {
+          "direction": "NE",
+          "sx": 278,
+          "sy": 653,
+          "sw": 84,
+          "sh": 101,
+          "footX": 42,
+          "footY": 101
+        },
+        {
+          "direction": "NE",
+          "sx": 405,
+          "sy": 652,
+          "sw": 85,
+          "sh": 103,
+          "footX": 42.236,
+          "footY": 103
+        },
+        {
+          "direction": "E",
+          "sx": 23,
+          "sy": 782,
+          "sw": 82,
+          "sh": 99,
+          "footX": 34.387,
+          "footY": 98.473
+        },
+        {
+          "direction": "E",
+          "sx": 152,
+          "sy": 789,
+          "sw": 80,
+          "sh": 86,
+          "footX": 32.941,
+          "footY": 86
+        },
+        {
+          "direction": "E",
+          "sx": 278,
+          "sy": 782,
+          "sw": 84,
+          "sh": 100,
+          "footX": 38.85,
+          "footY": 99.474
+        },
+        {
+          "direction": "E",
+          "sx": 408,
+          "sy": 780,
+          "sw": 79,
+          "sh": 103,
+          "footX": 36.623,
+          "footY": 102.474
+        },
+        {
+          "direction": "SE",
+          "sx": 26,
+          "sy": 913,
+          "sw": 76,
+          "sh": 94,
+          "footX": 35.641,
+          "footY": 93.472
+        },
+        {
+          "direction": "SE",
+          "sx": 154,
+          "sy": 918,
+          "sw": 75,
+          "sh": 83,
+          "footX": 36.189,
+          "footY": 83
+        },
+        {
+          "direction": "SE",
+          "sx": 282,
+          "sy": 912,
+          "sw": 76,
+          "sh": 96,
+          "footX": 37.472,
+          "footY": 96
+        },
+        {
+          "direction": "SE",
+          "sx": 410,
+          "sy": 911,
+          "sw": 76,
+          "sh": 97,
+          "footX": 38,
+          "footY": 97
+        }
+      ]
+    }
+  },
+  "clips": {
+    "walk": {
+      "asset": "MaceWalk",
+      "frames": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [],
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ]
+      ],
+      "loop": true,
+      "referenceHeight": 102
+    },
+    "attack": {
+      "asset": "MaceAttack",
+      "frames": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          28,
+          29,
+          30,
+          31
+        ]
+      ],
+      "loop": false,
+      "referenceHeight": 102
+    }
+  },
+  "reviews": {
+    "walk": {
+      "source_file": "warrior_s_eight_way_walk_cycle.png",
+      "source_sha256": "c6ff0fc48a36065fbccd1cd154ad9cc5f47125f7139ae8c34848649b236cf268",
+      "source_scale": 0.565,
+      "sha256": "43ca593c5075d61e7175565ec9cde05f11fede08e7011092685578e4fe33369e",
+      "git_sha": "4879fb8b9297b77394be2c66a2d6c1e54aa26da0",
+      "size_bytes": 290492,
+      "excludedDirections": [
+        "NW"
+      ],
+      "measurements": [
+        {
+          "direction": "S",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            0,
+            221,
+            221
+          ],
+          "strongAlphaPixels": 14928,
+          "bounds": [
+            50,
+            22,
+            172,
+            206
+          ],
+          "sourceAnchor": [
+            113,
+            206
+          ]
+        },
+        {
+          "direction": "S",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            0,
+            443,
+            221
+          ],
+          "strongAlphaPixels": 14194,
+          "bounds": [
+            51,
+            21,
+            177,
+            206
+          ],
+          "sourceAnchor": [
+            114,
+            206
+          ]
+        },
+        {
+          "direction": "S",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            0,
+            665,
+            221
+          ],
+          "strongAlphaPixels": 14675,
+          "bounds": [
+            53,
+            21,
+            176,
+            204
+          ],
+          "sourceAnchor": [
+            115,
+            204
+          ]
+        },
+        {
+          "direction": "S",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            0,
+            887,
+            221
+          ],
+          "strongAlphaPixels": 13970,
+          "bounds": [
+            53,
+            21,
+            171,
+            204
+          ],
+          "sourceAnchor": [
+            113,
+            204
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            221,
+            221,
+            443
+          ],
+          "strongAlphaPixels": 15324,
+          "bounds": [
+            40,
+            25,
+            191,
+            207
+          ],
+          "sourceAnchor": [
+            120,
+            207
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            221,
+            443,
+            443
+          ],
+          "strongAlphaPixels": 13310,
+          "bounds": [
+            44,
+            25,
+            187,
+            207
+          ],
+          "sourceAnchor": [
+            120,
+            207
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            221,
+            665,
+            443
+          ],
+          "strongAlphaPixels": 14372,
+          "bounds": [
+            44,
+            25,
+            189,
+            207
+          ],
+          "sourceAnchor": [
+            120,
+            207
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            221,
+            887,
+            443
+          ],
+          "strongAlphaPixels": 13916,
+          "bounds": [
+            49,
+            26,
+            186,
+            207
+          ],
+          "sourceAnchor": [
+            119,
+            207
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            443,
+            221,
+            665
+          ],
+          "strongAlphaPixels": 13277,
+          "bounds": [
+            46,
+            26,
+            189,
+            206
+          ],
+          "sourceAnchor": [
+            121,
+            206
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            443,
+            443,
+            665
+          ],
+          "strongAlphaPixels": 13058,
+          "bounds": [
+            45,
+            26,
+            189,
+            206
+          ],
+          "sourceAnchor": [
+            121,
+            206
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            443,
+            665,
+            665
+          ],
+          "strongAlphaPixels": 12759,
+          "bounds": [
+            44,
+            26,
+            183,
+            206
+          ],
+          "sourceAnchor": [
+            117,
+            206
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            443,
+            887,
+            665
+          ],
+          "strongAlphaPixels": 12880,
+          "bounds": [
+            45,
+            26,
+            181,
+            206
+          ],
+          "sourceAnchor": [
+            117,
+            206
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            887,
+            221,
+            1108
+          ],
+          "strongAlphaPixels": 14357,
+          "bounds": [
+            52,
+            23,
+            177,
+            205
+          ],
+          "sourceAnchor": [
+            110,
+            205
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            887,
+            443,
+            1108
+          ],
+          "strongAlphaPixels": 13945,
+          "bounds": [
+            55,
+            22,
+            177,
+            206
+          ],
+          "sourceAnchor": [
+            112,
+            206
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            887,
+            665,
+            1108
+          ],
+          "strongAlphaPixels": 14467,
+          "bounds": [
+            55,
+            23,
+            177,
+            205
+          ],
+          "sourceAnchor": [
+            111,
+            205
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            887,
+            887,
+            1108
+          ],
+          "strongAlphaPixels": 13683,
+          "bounds": [
+            56,
+            23,
+            178,
+            206
+          ],
+          "sourceAnchor": [
+            112,
+            206
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            1108,
+            221,
+            1330
+          ],
+          "strongAlphaPixels": 12766,
+          "bounds": [
+            36,
+            24,
+            172,
+            206
+          ],
+          "sourceAnchor": [
+            104,
+            206
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            1108,
+            443,
+            1330
+          ],
+          "strongAlphaPixels": 12600,
+          "bounds": [
+            39,
+            24,
+            173,
+            206
+          ],
+          "sourceAnchor": [
+            104,
+            206
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            1108,
+            665,
+            1330
+          ],
+          "strongAlphaPixels": 12541,
+          "bounds": [
+            38,
+            24,
+            173,
+            205
+          ],
+          "sourceAnchor": [
+            104,
+            205
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            1108,
+            887,
+            1330
+          ],
+          "strongAlphaPixels": 11752,
+          "bounds": [
+            36,
+            25,
+            174,
+            205
+          ],
+          "sourceAnchor": [
+            105,
+            205
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            1330,
+            221,
+            1552
+          ],
+          "strongAlphaPixels": 11474,
+          "bounds": [
+            45,
+            25,
+            166,
+            204
+          ],
+          "sourceAnchor": [
+            101,
+            204
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            1330,
+            443,
+            1552
+          ],
+          "strongAlphaPixels": 11150,
+          "bounds": [
+            42,
+            25,
+            167,
+            204
+          ],
+          "sourceAnchor": [
+            103,
+            204
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            1330,
+            665,
+            1552
+          ],
+          "strongAlphaPixels": 11294,
+          "bounds": [
+            49,
+            25,
+            167,
+            205
+          ],
+          "sourceAnchor": [
+            103,
+            205
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            1330,
+            887,
+            1552
+          ],
+          "strongAlphaPixels": 11741,
+          "bounds": [
+            45,
+            25,
+            168,
+            203
+          ],
+          "sourceAnchor": [
+            104,
+            203
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            1552,
+            221,
+            1774
+          ],
+          "strongAlphaPixels": 12293,
+          "bounds": [
+            40,
+            23,
+            164,
+            204
+          ],
+          "sourceAnchor": [
+            102,
+            204
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            1552,
+            443,
+            1774
+          ],
+          "strongAlphaPixels": 12247,
+          "bounds": [
+            36,
+            23,
+            165,
+            203
+          ],
+          "sourceAnchor": [
+            103,
+            203
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            1552,
+            665,
+            1774
+          ],
+          "strongAlphaPixels": 12552,
+          "bounds": [
+            37,
+            23,
+            162,
+            204
+          ],
+          "sourceAnchor": [
+            104,
+            204
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            1552,
+            887,
+            1774
+          ],
+          "strongAlphaPixels": 12248,
+          "bounds": [
+            37,
+            23,
+            160,
+            203
+          ],
+          "sourceAnchor": [
+            104,
+            203
+          ]
+        }
+      ]
+    },
+    "attack": {
+      "source_file": "warrior_mace_attack_sprite_sheet.png",
+      "source_sha256": "66d4eed827aaa442c04bf91fafb434acd93bac516be5b0a8a8bc7c90256ac985",
+      "source_scale": 0.526,
+      "sha256": "d5a51dd9f9e91f7d446c190c365d95224ff368f9e8818cc8c7b631656448e23c",
+      "git_sha": "ea6d88e207c3a4ec997e393232f7fcaf15eb6cad",
+      "size_bytes": 336840,
+      "excludedDirections": [],
+      "measurements": [
+        {
+          "direction": "S",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            0,
+            221,
+            221
+          ],
+          "strongAlphaPixels": 17764,
+          "bounds": [
+            35,
+            30,
+            176,
+            217
+          ],
+          "sourceAnchor": [
+            114,
+            217
+          ]
+        },
+        {
+          "direction": "S",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            0,
+            443,
+            221
+          ],
+          "strongAlphaPixels": 16770,
+          "bounds": [
+            32,
+            51,
+            178,
+            218
+          ],
+          "sourceAnchor": [
+            112,
+            218
+          ]
+        },
+        {
+          "direction": "S",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            0,
+            665,
+            221
+          ],
+          "strongAlphaPixels": 17439,
+          "bounds": [
+            38,
+            26,
+            173,
+            216
+          ],
+          "sourceAnchor": [
+            112,
+            216
+          ]
+        },
+        {
+          "direction": "S",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            0,
+            887,
+            221
+          ],
+          "strongAlphaPixels": 17776,
+          "bounds": [
+            43,
+            22,
+            176,
+            217
+          ],
+          "sourceAnchor": [
+            114,
+            217
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            221,
+            221,
+            443
+          ],
+          "strongAlphaPixels": 15462,
+          "bounds": [
+            52,
+            39,
+            183,
+            216
+          ],
+          "sourceAnchor": [
+            118,
+            216
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            221,
+            443,
+            443
+          ],
+          "strongAlphaPixels": 15789,
+          "bounds": [
+            42,
+            52,
+            191,
+            217
+          ],
+          "sourceAnchor": [
+            118,
+            217
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            221,
+            665,
+            443
+          ],
+          "strongAlphaPixels": 17226,
+          "bounds": [
+            47,
+            27,
+            188,
+            216
+          ],
+          "sourceAnchor": [
+            115,
+            216
+          ]
+        },
+        {
+          "direction": "SW",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            221,
+            887,
+            443
+          ],
+          "strongAlphaPixels": 17461,
+          "bounds": [
+            38,
+            22,
+            193,
+            216
+          ],
+          "sourceAnchor": [
+            117,
+            216
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            443,
+            221,
+            665
+          ],
+          "strongAlphaPixels": 16360,
+          "bounds": [
+            30,
+            36,
+            194,
+            216
+          ],
+          "sourceAnchor": [
+            125,
+            216
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            443,
+            443,
+            665
+          ],
+          "strongAlphaPixels": 15670,
+          "bounds": [
+            31,
+            57,
+            196,
+            216
+          ],
+          "sourceAnchor": [
+            119,
+            216
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            443,
+            665,
+            665
+          ],
+          "strongAlphaPixels": 16583,
+          "bounds": [
+            23,
+            30,
+            198,
+            216
+          ],
+          "sourceAnchor": [
+            117,
+            216
+          ]
+        },
+        {
+          "direction": "W",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            443,
+            887,
+            665
+          ],
+          "strongAlphaPixels": 16784,
+          "bounds": [
+            30,
+            22,
+            194,
+            216
+          ],
+          "sourceAnchor": [
+            118,
+            216
+          ]
+        },
+        {
+          "direction": "NW",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            665,
+            221,
+            887
+          ],
+          "strongAlphaPixels": 16028,
+          "bounds": [
+            27,
+            37,
+            194,
+            216
+          ],
+          "sourceAnchor": [
+            123,
+            216
+          ]
+        },
+        {
+          "direction": "NW",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            665,
+            443,
+            887
+          ],
+          "strongAlphaPixels": 15275,
+          "bounds": [
+            32,
+            58,
+            195,
+            216
+          ],
+          "sourceAnchor": [
+            124,
+            216
+          ]
+        },
+        {
+          "direction": "NW",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            665,
+            665,
+            887
+          ],
+          "strongAlphaPixels": 16607,
+          "bounds": [
+            32,
+            25,
+            198,
+            216
+          ],
+          "sourceAnchor": [
+            116,
+            216
+          ]
+        },
+        {
+          "direction": "NW",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            665,
+            887,
+            887
+          ],
+          "strongAlphaPixels": 16231,
+          "bounds": [
+            37,
+            22,
+            194,
+            216
+          ],
+          "sourceAnchor": [
+            115,
+            216
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            887,
+            221,
+            1108
+          ],
+          "strongAlphaPixels": 15564,
+          "bounds": [
+            29,
+            32,
+            181,
+            212
+          ],
+          "sourceAnchor": [
+            101,
+            212
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            887,
+            443,
+            1108
+          ],
+          "strongAlphaPixels": 14255,
+          "bounds": [
+            31,
+            53,
+            181,
+            211
+          ],
+          "sourceAnchor": [
+            102,
+            211
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            887,
+            665,
+            1108
+          ],
+          "strongAlphaPixels": 16086,
+          "bounds": [
+            27,
+            28,
+            188,
+            212
+          ],
+          "sourceAnchor": [
+            106,
+            212
+          ]
+        },
+        {
+          "direction": "N",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            887,
+            887,
+            1108
+          ],
+          "strongAlphaPixels": 16617,
+          "bounds": [
+            33,
+            21,
+            189,
+            212
+          ],
+          "sourceAnchor": [
+            108,
+            212
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            1108,
+            221,
+            1330
+          ],
+          "strongAlphaPixels": 14784,
+          "bounds": [
+            25,
+            31,
+            180,
+            215
+          ],
+          "sourceAnchor": [
+            93,
+            215
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            1108,
+            443,
+            1330
+          ],
+          "strongAlphaPixels": 13931,
+          "bounds": [
+            24,
+            54,
+            180,
+            215
+          ],
+          "sourceAnchor": [
+            95,
+            215
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            1108,
+            665,
+            1330
+          ],
+          "strongAlphaPixels": 16100,
+          "bounds": [
+            18,
+            24,
+            178,
+            215
+          ],
+          "sourceAnchor": [
+            98,
+            215
+          ]
+        },
+        {
+          "direction": "NE",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            1108,
+            887,
+            1330
+          ],
+          "strongAlphaPixels": 16549,
+          "bounds": [
+            21,
+            20,
+            181,
+            215
+          ],
+          "sourceAnchor": [
+            101,
+            215
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            1330,
+            221,
+            1552
+          ],
+          "strongAlphaPixels": 14100,
+          "bounds": [
+            21,
+            28,
+            175,
+            214
+          ],
+          "sourceAnchor": [
+            85,
+            214
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            1330,
+            443,
+            1552
+          ],
+          "strongAlphaPixels": 13711,
+          "bounds": [
+            22,
+            52,
+            174,
+            214
+          ],
+          "sourceAnchor": [
+            85,
+            214
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            1330,
+            665,
+            1552
+          ],
+          "strongAlphaPixels": 14768,
+          "bounds": [
+            18,
+            26,
+            177,
+            214
+          ],
+          "sourceAnchor": [
+            92,
+            214
+          ]
+        },
+        {
+          "direction": "E",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            1330,
+            887,
+            1552
+          ],
+          "strongAlphaPixels": 15673,
+          "bounds": [
+            23,
+            20,
+            174,
+            214
+          ],
+          "sourceAnchor": [
+            93,
+            214
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 0,
+          "sourceCell": [
+            0,
+            1552,
+            221,
+            1774
+          ],
+          "strongAlphaPixels": 14691,
+          "bounds": [
+            19,
+            33,
+            164,
+            209
+          ],
+          "sourceAnchor": [
+            87,
+            209
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 1,
+          "sourceCell": [
+            221,
+            1552,
+            443,
+            1774
+          ],
+          "strongAlphaPixels": 14609,
+          "bounds": [
+            19,
+            58,
+            160,
+            213
+          ],
+          "sourceAnchor": [
+            88,
+            213
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 2,
+          "sourceCell": [
+            443,
+            1552,
+            665,
+            1774
+          ],
+          "strongAlphaPixels": 15188,
+          "bounds": [
+            16,
+            29,
+            158,
+            211
+          ],
+          "sourceAnchor": [
+            87,
+            211
+          ]
+        },
+        {
+          "direction": "SE",
+          "phase": 3,
+          "sourceCell": [
+            665,
+            1552,
+            887,
+            1774
+          ],
+          "strongAlphaPixels": 15535,
+          "bounds": [
+            20,
+            27,
+            164,
+            210
+          ],
+          "sourceAnchor": [
+            92,
+            210
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "NW walk row faces NE and is deliberately excluded; correct standing pose used for NW movement.",
+    "Baked faint ground shadows in walk source and minor silhouette changes remain.",
+    "Boot and torso anchors estimated; visual and iPhone QA pending.",
+    "Guard and hit artwork unavailable; use procedural fallback."
+  ],
+  "baseCandidate": {
+    "path": "assets/art-foundation/candidates/warrior-mace-base-candidate.webp",
+    "git_sha": "581bb7e067f29877316848e5bc9f7622b4d90ab3",
+    "sha256": "cdda3b157608ff52766741e104551856c760f7332a23b2fe58235eb5867a6d1b",
+    "approval": "User approved the improved directional appearance and requested continuation; active development candidate only."
+  }
+}

@@ -1499,6 +1499,562 @@
           "footY": 102.4
         }
       ]
+    },
+    "MaceWalk": {
+      "id": "warrior-mace-walk",
+      "src": "assets/art-foundation/warrior-mace-walk.webp",
+      "width": 512,
+      "height": 1024,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 29,
+          "sy": 11,
+          "sw": 69,
+          "sh": 105,
+          "footX": 35.902,
+          "footY": 105
+        },
+        {
+          "direction": "S",
+          "sx": 156,
+          "sy": 11,
+          "sw": 71,
+          "sh": 106,
+          "footX": 35.5,
+          "footY": 105.433
+        },
+        {
+          "direction": "S",
+          "sx": 285,
+          "sy": 11,
+          "sw": 69,
+          "sh": 105,
+          "footX": 34.78,
+          "footY": 104.432
+        },
+        {
+          "direction": "S",
+          "sx": 414,
+          "sy": 11,
+          "sw": 68,
+          "sh": 105,
+          "footX": 34.567,
+          "footY": 104.432
+        },
+        {
+          "direction": "SW",
+          "sx": 21,
+          "sy": 140,
+          "sw": 86,
+          "sh": 103,
+          "footX": 46.092,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 151,
+          "sy": 140,
+          "sw": 81,
+          "sh": 103,
+          "footX": 42.75,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 279,
+          "sy": 140,
+          "sw": 82,
+          "sh": 103,
+          "footX": 43.247,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 409,
+          "sy": 140,
+          "sw": 77,
+          "sh": 103,
+          "footX": 39.343,
+          "footY": 103
+        },
+        {
+          "direction": "W",
+          "sx": 23,
+          "sy": 268,
+          "sw": 81,
+          "sh": 103,
+          "footX": 42.483,
+          "footY": 102.434
+        },
+        {
+          "direction": "W",
+          "sx": 151,
+          "sy": 268,
+          "sw": 81,
+          "sh": 103,
+          "footX": 42.75,
+          "footY": 102.434
+        },
+        {
+          "direction": "W",
+          "sx": 280,
+          "sy": 268,
+          "sw": 79,
+          "sh": 103,
+          "footX": 41.489,
+          "footY": 102.434
+        },
+        {
+          "direction": "W",
+          "sx": 409,
+          "sy": 269,
+          "sw": 77,
+          "sh": 102,
+          "footX": 41.029,
+          "footY": 101.436
+        },
+        {
+          "direction": "N",
+          "sx": 28,
+          "sy": 523,
+          "sw": 71,
+          "sh": 105,
+          "footX": 33.246,
+          "footY": 104.432
+        },
+        {
+          "direction": "N",
+          "sx": 157,
+          "sy": 523,
+          "sw": 69,
+          "sh": 105,
+          "footX": 32.537,
+          "footY": 105
+        },
+        {
+          "direction": "N",
+          "sx": 285,
+          "sy": 524,
+          "sw": 69,
+          "sh": 103,
+          "footX": 31.976,
+          "footY": 102.437
+        },
+        {
+          "direction": "N",
+          "sx": 413,
+          "sy": 523,
+          "sw": 69,
+          "sh": 105,
+          "footX": 31.672,
+          "footY": 104.435
+        },
+        {
+          "direction": "NE",
+          "sx": 24,
+          "sy": 652,
+          "sw": 79,
+          "sh": 103,
+          "footX": 39.784,
+          "footY": 103
+        },
+        {
+          "direction": "NE",
+          "sx": 154,
+          "sy": 652,
+          "sw": 76,
+          "sh": 103,
+          "footX": 36.593,
+          "footY": 103
+        },
+        {
+          "direction": "NE",
+          "sx": 282,
+          "sy": 652,
+          "sw": 76,
+          "sh": 103,
+          "footX": 37.156,
+          "footY": 102.437
+        },
+        {
+          "direction": "NE",
+          "sx": 408,
+          "sy": 652,
+          "sw": 79,
+          "sh": 103,
+          "footX": 39.216,
+          "footY": 102.434
+        },
+        {
+          "direction": "E",
+          "sx": 29,
+          "sy": 781,
+          "sw": 69,
+          "sh": 102,
+          "footX": 31.672,
+          "footY": 101.433
+        },
+        {
+          "direction": "E",
+          "sx": 156,
+          "sy": 781,
+          "sw": 71,
+          "sh": 102,
+          "footX": 34.937,
+          "footY": 101.436
+        },
+        {
+          "direction": "E",
+          "sx": 286,
+          "sy": 781,
+          "sw": 68,
+          "sh": 102,
+          "footX": 31.167,
+          "footY": 102
+        },
+        {
+          "direction": "E",
+          "sx": 413,
+          "sy": 781,
+          "sw": 70,
+          "sh": 102,
+          "footX": 33.306,
+          "footY": 101.433
+        },
+        {
+          "direction": "SE",
+          "sx": 28,
+          "sy": 909,
+          "sw": 71,
+          "sh": 102,
+          "footX": 35.5,
+          "footY": 102
+        },
+        {
+          "direction": "SE",
+          "sx": 155,
+          "sy": 908,
+          "sw": 73,
+          "sh": 103,
+          "footX": 37.915,
+          "footY": 102.434
+        },
+        {
+          "direction": "SE",
+          "sx": 284,
+          "sy": 909,
+          "sw": 71,
+          "sh": 102,
+          "footX": 37.754,
+          "footY": 102
+        },
+        {
+          "direction": "SE",
+          "sx": 413,
+          "sy": 909,
+          "sw": 69,
+          "sh": 102,
+          "footX": 37.585,
+          "footY": 101.436
+        }
+      ]
+    },
+    "MaceAttack": {
+      "id": "warrior-mace-attack",
+      "src": "assets/art-foundation/warrior-mace-attack.webp",
+      "width": 512,
+      "height": 1024,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 26,
+          "sy": 14,
+          "sw": 75,
+          "sh": 99,
+          "footX": 42.254,
+          "footY": 98.476
+        },
+        {
+          "direction": "S",
+          "sx": 153,
+          "sy": 19,
+          "sw": 77,
+          "sh": 89,
+          "footX": 41.905,
+          "footY": 87.953
+        },
+        {
+          "direction": "S",
+          "sx": 284,
+          "sy": 13,
+          "sw": 72,
+          "sh": 101,
+          "footX": 39.706,
+          "footY": 100.474
+        },
+        {
+          "direction": "S",
+          "sx": 412,
+          "sy": 12,
+          "sw": 71,
+          "sh": 103,
+          "footX": 37.867,
+          "footY": 103
+        },
+        {
+          "direction": "SW",
+          "sx": 29,
+          "sy": 145,
+          "sw": 69,
+          "sh": 94,
+          "footX": 34.763,
+          "footY": 94
+        },
+        {
+          "direction": "SW",
+          "sx": 153,
+          "sy": 148,
+          "sw": 78,
+          "sh": 87,
+          "footX": 39.785,
+          "footY": 87
+        },
+        {
+          "direction": "SW",
+          "sx": 283,
+          "sy": 142,
+          "sw": 74,
+          "sh": 100,
+          "footX": 35.688,
+          "footY": 100
+        },
+        {
+          "direction": "SW",
+          "sx": 407,
+          "sy": 140,
+          "sw": 82,
+          "sh": 103,
+          "footX": 42.051,
+          "footY": 103
+        },
+        {
+          "direction": "W",
+          "sx": 21,
+          "sy": 272,
+          "sw": 86,
+          "sh": 95,
+          "footX": 49.817,
+          "footY": 95
+        },
+        {
+          "direction": "W",
+          "sx": 148,
+          "sy": 278,
+          "sw": 87,
+          "sh": 84,
+          "footX": 46.645,
+          "footY": 84
+        },
+        {
+          "direction": "W",
+          "sx": 274,
+          "sy": 271,
+          "sw": 92,
+          "sh": 98,
+          "footX": 49.417,
+          "footY": 98
+        },
+        {
+          "direction": "W",
+          "sx": 404,
+          "sy": 268,
+          "sw": 87,
+          "sh": 103,
+          "footX": 46.927,
+          "footY": 103
+        },
+        {
+          "direction": "NW",
+          "sx": 20,
+          "sy": 400,
+          "sw": 88,
+          "sh": 96,
+          "footX": 50.81,
+          "footY": 94.945
+        },
+        {
+          "direction": "NW",
+          "sx": 148,
+          "sy": 405,
+          "sw": 87,
+          "sh": 85,
+          "footX": 49.036,
+          "footY": 83.944
+        },
+        {
+          "direction": "NW",
+          "sx": 276,
+          "sy": 397,
+          "sw": 88,
+          "sh": 101,
+          "footX": 44.79,
+          "footY": 100.474
+        },
+        {
+          "direction": "NW",
+          "sx": 406,
+          "sy": 396,
+          "sw": 83,
+          "sh": 104,
+          "footX": 41.236,
+          "footY": 103.472
+        },
+        {
+          "direction": "N",
+          "sx": 24,
+          "sy": 528,
+          "sw": 80,
+          "sh": 95,
+          "footX": 37.895,
+          "footY": 95
+        },
+        {
+          "direction": "N",
+          "sx": 152,
+          "sy": 534,
+          "sw": 80,
+          "sh": 84,
+          "footX": 37.895,
+          "footY": 84
+        },
+        {
+          "direction": "N",
+          "sx": 277,
+          "sy": 527,
+          "sw": 85,
+          "sh": 97,
+          "footX": 41.708,
+          "footY": 97
+        },
+        {
+          "direction": "N",
+          "sx": 406,
+          "sy": 525,
+          "sw": 84,
+          "sh": 101,
+          "footX": 40.679,
+          "footY": 100.474
+        },
+        {
+          "direction": "NE",
+          "sx": 23,
+          "sy": 655,
+          "sw": 82,
+          "sh": 97,
+          "footX": 35.974,
+          "footY": 97
+        },
+        {
+          "direction": "NE",
+          "sx": 150,
+          "sy": 661,
+          "sw": 83,
+          "sh": 86,
+          "footX": 38.064,
+          "footY": 85.472
+        },
+        {
+          "direction": "NE",
+          "sx": 278,
+          "sy": 653,
+          "sw": 84,
+          "sh": 101,
+          "footX": 42,
+          "footY": 101
+        },
+        {
+          "direction": "NE",
+          "sx": 405,
+          "sy": 652,
+          "sw": 85,
+          "sh": 103,
+          "footX": 42.236,
+          "footY": 103
+        },
+        {
+          "direction": "E",
+          "sx": 23,
+          "sy": 782,
+          "sw": 82,
+          "sh": 99,
+          "footX": 34.387,
+          "footY": 98.473
+        },
+        {
+          "direction": "E",
+          "sx": 152,
+          "sy": 789,
+          "sw": 80,
+          "sh": 86,
+          "footX": 32.941,
+          "footY": 86
+        },
+        {
+          "direction": "E",
+          "sx": 278,
+          "sy": 782,
+          "sw": 84,
+          "sh": 100,
+          "footX": 38.85,
+          "footY": 99.474
+        },
+        {
+          "direction": "E",
+          "sx": 408,
+          "sy": 780,
+          "sw": 79,
+          "sh": 103,
+          "footX": 36.623,
+          "footY": 102.474
+        },
+        {
+          "direction": "SE",
+          "sx": 26,
+          "sy": 913,
+          "sw": 76,
+          "sh": 94,
+          "footX": 35.641,
+          "footY": 93.472
+        },
+        {
+          "direction": "SE",
+          "sx": 154,
+          "sy": 918,
+          "sw": 75,
+          "sh": 83,
+          "footX": 36.189,
+          "footY": 83
+        },
+        {
+          "direction": "SE",
+          "sx": 282,
+          "sy": 912,
+          "sw": 76,
+          "sh": 96,
+          "footX": 37.472,
+          "footY": 96
+        },
+        {
+          "direction": "SE",
+          "sx": 410,
+          "sy": 911,
+          "sw": 76,
+          "sh": 97,
+          "footX": 38,
+          "footY": 97
+        }
+      ]
     }
   },
   "clips": {
@@ -1844,6 +2400,113 @@
           ],
           [
             15
+          ]
+        ],
+        "loop": false,
+        "referenceHeight": 102
+      }
+    },
+    "Mace": {
+      "walk": {
+        "asset": "MaceWalk",
+        "frames": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [],
+          [
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ],
+          [
+            24,
+            25,
+            26,
+            27
+          ]
+        ],
+        "loop": true,
+        "referenceHeight": 102
+      },
+      "attack": {
+        "asset": "MaceAttack",
+        "frames": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ],
+          [
+            24,
+            25,
+            26,
+            27
+          ],
+          [
+            28,
+            29,
+            30,
+            31
           ]
         ],
         "loop": false,

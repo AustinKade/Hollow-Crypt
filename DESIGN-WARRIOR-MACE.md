@@ -35,3 +35,8 @@ The user approved the corrected turntable `hollow_crypt_warrior_turntable_and_ma
 The first transparent 4 × 2 ready-pose candidate has eight correct directions and eight complete, isolated figure silhouettes; packed to 512 × 256 lossless WebP (85,102 bytes, 0.5 MiB raw RGBA) with estimated boot anchors and 102-pixel body reference height. However, the generated head has a squat barrel-like appearance with less pronounced angular flanges than the approved mockup. It is a **review-only candidate**, not approved production art. Do not register or precache it. Two generated presentation boards are also excluded. The next generation must preserve the approved elongated angular head on an otherwise matching transparent sprite sheet. No runtime, equipment or balance changes occurred.
 
 Review files: [candidate atlas](assets/art-foundation/candidates/warrior-mace-base-candidate.webp) and [inspection metadata](assets/art-foundation/candidates/mace-base-review.json).
+
+
+## Initial active Mace candidate (art.3-dev.7)
+
+User approved the improved base, walk and attack artwork. Ready poses, 28 valid walking frames and 32 attack frames are registered in the isolated art development build. The four incorrect NW walking frames are deliberately excluded; matching NW base pose is the temporary fallback. Dedicated Guard and hit poses remain outstanding because the generated boards were unsuitable. Use the existing Mace procedural fallback for these states. This is a candidate, not completion of final art/device QA. No stat or cosmetic-system changes.

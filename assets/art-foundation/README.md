@@ -190,3 +190,11 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - Source `a_clean_high_resolution_sprite_sheet_game_asset.png`: 1295 × 1214 RGBA; SHA-256 `48fa79579ee9e0cb4b0230351d739c5bf56a4e0e104b528d3f1bebbe0589aa17`.
 - Eight direction pairs in S, SW, W, NW, N, NE, E, SE order. Guard at even indices; hit at odd indices. Each source cell has one dominant component and no strong-alpha boundary contact. Common 0.4 scale, Lanczos, estimated boot pivot; referenceHeight 102. Review metadata: `axe-reactions-review.json`.
 - Single authored poses. Minor broadaxe engraving/grip variations remain; visual transitions and iPhone performance are not yet approved.
+
+
+### Mace active development candidate (art.3-dev.7)
+
+- Base: same 512 × 256 WebP bytes as candidates/warrior-mace-base-candidate.webp (85,102 bytes). The review-only copy is retained for provenance.
+- Walk: 512 × 1024, 290492 bytes; SHA-256 43ca593c5075d61e7175565ec9cde05f11fede08e7011092685578e4fe33369e. Seven directional rows; NW omitted.
+- Attack: 512 × 1024, 336840 bytes; SHA-256 d5a51dd9f9e91f7d446c190c365d95224ff368f9e8818cc8c7b631656448e23c. Eight rows, four contact/recovery poses per row.
+- Full source hashes, crop measurements, estimated pivots and limitations in mace-walk-attack-review.json. Repack used dominant connected silhouettes, retained soft alpha fringe and per-sheet constant resampling. Shared 102 reference height. Guard/hit use pose fallback; device QA remains open.

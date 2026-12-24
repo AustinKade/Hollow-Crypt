@@ -170,7 +170,7 @@ async function runFoundationTests(){
     const external=html.indexOf('<script src="./art-renderer.js"'),inline=html.indexOf('<script>');
     ok(external>=0&&external<inline,'Renderer loads before the production inline script');
     ok(swScript.includes('./art-renderer.js'),'Offline cache includes the module');
-    for(const weapon of ['Sword','Axe']){
+    for(const weapon of ['Sword','Axe','Mace']){
       const asset=m.assets[weapon];
       const bytes=fs.readFileSync(path.join(root,asset.src));
       eq(webpDimensions(bytes),{width:asset.width,height:asset.height},weapon+' dimensions match the actual asset');
@@ -215,9 +215,9 @@ async function runFoundationTests(){
     for(const bad of [undefined,null,NaN,Infinity,-Infinity,'0'])eq(art.directionForFacing(bad),0,'Invalid angle fallback');
   });
 
-  await test('Both weapons keep the physical foot pivot in every direction',async()=>{
+  await test('All three weapons keep the physical foot pivot in every direction',async()=>{
     const h=makeHost();h.art.load();await h.finishAll();
-    for(const weapon of ['Sword','Axe'])for(let direction=0;direction<8;direction++){
+    for(const weapon of ['Sword','Axe','Mace'])for(let direction=0;direction<8;direction++){
       const frame=h.art.manifest.assets[weapon].frames[direction],options=Object.freeze(actor({weapon,facing:Math.PI/2+direction*Math.PI/4}));
       h.ctx.setTransform(1.5,0,0,1.5,-47,23);h.ctx.globalAlpha=.7;h.ctx.imageSmoothingEnabled=true;
       const before=h.ctx.snapshot(),input=JSON.stringify(options);h.ctx.clearCalls();
@@ -237,7 +237,7 @@ async function runFoundationTests(){
 
   await test('Unsupported actors and invalid input fall back without drawing',async()=>{
     const h=makeHost();h.art.load();await h.finishAll();h.ctx.clearCalls();
-    for(const options of [actor({cls:'Rogue'}),actor({cls:'Mage'}),actor({weapon:'Mace'}),actor({weapon:'Dagger'}),
+    for(const options of [actor({cls:'Rogue'}),actor({cls:'Mage'}),actor({weapon:'Warhammer'}),actor({weapon:'Dagger'}),
       actor({weapon:undefined}),actor({weapon:'__proto__'}),actor({weapon:'constructor'}),actor({cls:['Warrior']}),
       actor({x:NaN}),actor({y:Infinity}),null])eq(h.art.drawHero(h.ctx,options),false,'Unsupported actor');
     eq(h.ctx.calls.length,0,'Fallback leaves Canvas untouched');
@@ -246,14 +246,14 @@ async function runFoundationTests(){
   });
 
   await test('Load errors, invalid dimensions, absent Image and timeouts resolve safely',async()=>{
-    const partial=makeHost({withAnimationManifest:false});const p=partial.art.load();partial.finish(1,{error:true});partial.finish(0);await p;
+    const partial=makeHost({withAnimationManifest:false});const p=partial.art.load();partial.finish(1,{error:true});partial.finish(2,{error:true});partial.finish(0);await p;
     const state=partial.art.status();eq({state:state.state,ready:state.ready,loaded:state.loaded,total:state.total,errors:state.errors},
-      {state:'ready',ready:true,loaded:1,total:2,errors:['warrior-axe']},'One failed atlas leaves usable art available');
+      {state:'ready',ready:true,loaded:1,total:3,errors:['warrior-axe','warrior-mace']},'One failed atlas leaves usable art available');
     eq(state.assets.Axe,'error','Failed weapon is reported independently');eq(state.degraded,true,'Partial availability is disclosed');
     eq(partial.art.drawHero(partial.ctx,actor()),true,'Loaded Sword survives failed Axe');
     eq(partial.art.drawHero(partial.ctx,actor({weapon:'Axe'})),false,'Failed Axe still requests classic fallback');
-    const wrong=makeHost({withAnimationManifest:false});const w=wrong.art.load();wrong.finish(1,{width:1});wrong.finish(0,{error:true});await w;
-    eq(wrong.art.status().errors,['warrior-sword','warrior-axe'],'Dimension errors are deterministic regardless of completion order');
+    const wrong=makeHost({withAnimationManifest:false});const w=wrong.art.load();wrong.finish(1,{width:1});wrong.finish(2,{error:true});wrong.finish(0,{error:true});await w;
+    eq(wrong.art.status().errors,['warrior-sword','warrior-axe','warrior-mace'],'Dimension errors are deterministic regardless of completion order');
     const absent=makeHost({withImage:false,withAnimationManifest:false});eq((await absent.art.load()).state,'error','Missing image API resolves to failure');
     const throwing=makeHost({withAnimationManifest:false});eq((await throwing.art.load({imageFactory(){throw Error('No image');}})).state,'error','Throwing factory resolves to failure');
     const timeout=makeHost({withAnimationManifest:false});const t=timeout.art.load({timeoutMs:20});const late=timeout.images.map(i=>i.onload);timeout.fireTimers();
@@ -291,7 +291,7 @@ async function runFoundationTests(){
   await test('Production equipment selects supported assets and classic fallbacks',async()=>{
     const h=makeHost({withGame:true});await h.finishAll();h.run('start(false)');
     for(const [cls,base,weapon,supported] of [['Warrior',null,'Sword',true],['Warrior',0,'Sword',true],
-      ['Warrior',1,'Axe',true],['Warrior',2,'Mace',false],['Rogue',0,'Dagger',false],
+      ['Warrior',1,'Axe',true],['Warrior',2,'Mace',true],['Rogue',0,'Dagger',false],
       ['Rogue',1,'Short sword',false],['Mage',0,'Staff',false],['Mage',1,'Wand',false],['Mage',null,null,false]]){
       equip(h,cls,base);await h.finishAll();eq(h.run('equippedArtWeapon()'),weapon,'Actual equipment mapping '+cls+' '+base);
       h.ctx.clearCalls();h.run('draw()');const images=artImages(h.ctx);eq(images.length,supported?1:0,'Production render selection '+cls+' '+base);

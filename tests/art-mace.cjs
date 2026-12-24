@@ -1,0 +1,37 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {root,swScript,makeHost,actor,artImages,transformPoint,equip,simulation,plain,webpDimensions}=require('./art-foundation.cjs');
+let checks=0;const eq=(a,b,label)=>{assert.deepEqual(plain(a),plain(b),label);checks++};const ok=(v,label)=>{assert.ok(v,label);checks++};const near=(a,b)=>ok(Math.abs(a-b)<1e-7,'Ground pivot unchanged');
+(async()=>{
+ const h=makeHost(),m=h.art.manifest;
+ const review=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/mace-walk-attack-review.json'),'utf8'));
+ const expected={Mace:review.baseCandidate.sha256,MaceWalk:review.reviews.walk.sha256,MaceAttack:review.reviews.attack.sha256};
+ for(const [key,hash] of Object.entries(expected)){
+  const asset=m.assets[key],bytes=fs.readFileSync(path.join(root,asset.src));eq(webpDimensions(bytes),{width:asset.width,height:asset.height},'Physical dimensions');eq(crypto.createHash('sha256').update(bytes).digest('hex'),hash,'Physical asset integrity');ok(swScript.includes('./'+asset.src),'Offline path');
+ }
+ const loading=h.art.selectWeapon('Mace');h.images.forEach((image,i)=>h.finish(i));await loading;
+ eq(h.art.status().requested,3,'Only Mace group');eq(h.art.status().animations.attack,'ready','Attack loaded');eq(h.art.status().animations.guard,'unavailable','Guard fallback disclosed');eq(h.art.status().animations.hit,'unavailable','Hit fallback disclosed');
+ eq(h.art.status().degraded,true,'Incomplete Mace is disclosed');
+ const totals={};for(const state of ['walk','attack']){
+  const clip=m.clips.Mace[state],asset=m.assets[clip.asset],used=new Set();
+  for(let d=0;d<8;d++){
+   const row=clip.frames[d],facing=Math.PI/2+d*Math.PI/4;
+   if(state==='walk'&&d===3){eq(row.length,0,'NW row deliberately excluded');h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({weapon:'Mace',animation:{state,phase:0,facing}})),'NW matching fallback draws');ok(artImages(h.ctx).at(-1).args[0].src.endsWith(m.assets.Mace.src),'Never use wrong direction');continue}
+   eq(row.length,4,'Four distinct directional poses');
+   for(let j=0;j<4;j++){
+    const idx=row[j],f=asset.frames[idx];used.add(idx);eq(f.direction,m.directions[d],'Matching facing');
+    h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({weapon:'Mace',animation:{state,phase:(j+.1)/4,facing}})),'Authored Mace draws');
+    const c=artImages(h.ctx).at(-1),z=m.logicalHeight/clip.referenceHeight;ok(c.args[0].src.endsWith(asset.src),'Correct atlas');eq(c.args.slice(1,5),[f.sx,f.sy,f.sw,f.sh],'Correct crop');const p=transformPoint(c.matrix,c.args[5]+f.footX*z,c.args[6]+f.footY*z);near(p.x,123);near(p.y,234);
+   }
+  }
+  totals[state]=used.size;
+ }
+ eq(totals,{walk:28,attack:32},'All accepted frames used');
+ for(const state of ['guard','hit']){h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({weapon:'Mace',animation:{state,phase:.2,facing:0}})),'Reaction pose fallback');ok(artImages(h.ctx).at(-1).args[0].src.endsWith(m.assets.Mace.src),'Fallback uses Mace');}
+ const fail=makeHost(),p=fail.art.selectWeapon('Mace');fail.images.forEach((image,i)=>fail.finish(i,{error:image.src.endsWith('warrior-mace-attack.webp')}));await p;
+ eq(fail.art.status().animations.attack,'error','Failure disclosed');ok(fail.art.drawHero(fail.ctx,actor({weapon:'Mace',animation:{state:'attack',phase:.2,facing:0}})),'Attack failure falls back');ok(artImages(fail.ctx).at(-1).args[0].src.endsWith(m.assets.Mace.src),'Fallback family unchanged');
+ const anim=makeHost({withGame:true,observeArt:true}),classic=makeHost({withGame:true,observeArt:true});
+ for(const g of [anim,classic]){equip(g,'Warrior',2);if(g===classic)g.run('artEnabled=false');await g.finishAll();g.run("start(false);en=[{n:'Rat',x:200,y:245,r:10,hp:10000,max:10000,baseHP:10000,color:'#999',dmg:10,speed:0,stun:100,hit:100,windup:0,active:true,kind:'lunge'}];at=0;loop(1016);");}
+ eq(simulation(anim),simulation(classic),'Mace art and classic combat identical');eq(anim.randomCalls,classic.randomCalls,'Same RNG');eq(anim.writes,classic.writes,'Same saves');ok(anim.run('en[0].hp<10000'),'Real contact damage');eq(anim.run('artMotion.attack.duration'),.34,'Existing Mace timing');eq(anim.artOptions.at(-1).animation.state,'attack','Real attack selects new clip');ok(artImages(anim.ctx).some(c=>c.args[0].src.endsWith(m.assets.MaceAttack.src)),'Combat uses new attack atlas');
+ console.log({suite:'art-mace',checks,frames:totals});
+})().catch(e=>{console.error(e);process.exitCode=1});

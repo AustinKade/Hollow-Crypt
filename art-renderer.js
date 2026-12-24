@@ -131,15 +131,105 @@
         ],
         "columns": 4,
         "rows": 2
+      },
+      Mace: {
+        "id": "warrior-mace",
+        "src": "assets/art-foundation/warrior-mace.webp",
+        "width": 512,
+        "height": 256,
+        "columns": 4,
+        "rows": 2,
+        "frames": [
+          {
+            "direction": "S",
+            "sx": 20,
+            "sy": 14,
+            "sw": 88,
+            "sh": 99,
+            "footX": 41.05,
+            "footY": 98.43,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "SW",
+            "sx": 146,
+            "sy": 14,
+            "sw": 91,
+            "sh": 101,
+            "footX": 58.4,
+            "footY": 100.47,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "W",
+            "sx": 281,
+            "sy": 14,
+            "sw": 78,
+            "sh": 101,
+            "footX": 34.68,
+            "footY": 100.72,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "NW",
+            "sx": 410,
+            "sy": 14,
+            "sw": 77,
+            "sh": 100,
+            "footX": 24.73,
+            "footY": 100,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "N",
+            "sx": 20,
+            "sy": 141,
+            "sw": 89,
+            "sh": 102,
+            "footX": 27.54,
+            "footY": 101.49,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "NE",
+            "sx": 148,
+            "sy": 140,
+            "sw": 89,
+            "sh": 103,
+            "footX": 47.94,
+            "footY": 102.26,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "E",
+            "sx": 282,
+            "sy": 140,
+            "sw": 76,
+            "sh": 103,
+            "footX": 33.15,
+            "footY": 103,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "SE",
+            "sx": 412,
+            "sy": 140,
+            "sw": 72,
+            "sh": 103,
+            "footX": 31.11,
+            "footY": 103,
+            "bodyHeight": 102
+          }
+        ]
       }
     }
   };
 
   var clipNames = ['walk', 'attack', 'guard', 'hit'];
-  var weapons = ['Sword', 'Axe'];
+  var weapons = ['Sword', 'Axe', 'Mace'];
   var clipSuffix = {walk:'Walk', attack:'Attack', guard:'Reactions', hit:'Reactions'};
   var assetNames = weapons.slice();
-  manifest.clips = {Sword: {}, Axe: {}};
+  manifest.clips = {Sword: {}, Axe: {}, Mace: {}};
 
   function object(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -193,6 +283,9 @@
         var count = Array.isArray(value.frames[0]) ? value.frames[0].length : 0;
         if (count < (animated ? 2 : 1) || count > (animated ? 8 : 4)) return;
         if (!value.frames.every(function (sequence, direction) {
+          // The approved Mace walk source has one incorrect facing. An explicitly
+          // empty NW row selects the matching base pose rather than mirrored art.
+          if (weapon === 'Mace' && name === 'walk' && direction === 3 && Array.isArray(sequence) && sequence.length === 0) return true;
           return Array.isArray(sequence) && sequence.length === count
             && new Set(sequence).size === count && sequence.every(function (index) {
               return Number.isInteger(index) && index >= 0 && index < asset.frames.length
@@ -225,7 +318,7 @@
   }
 
   function weaponAssets(weapon) {
-    if (weapon !== 'Sword' && weapon !== 'Axe') return [];
+    if (weapons.indexOf(weapon) < 0) return [];
     var group = [weapon];
     var clips = manifest.clips[weapon] || {};
     Object.keys(clips).forEach(function (name) {
@@ -253,13 +346,12 @@
       clipNames.forEach(function (name) {
         var clip = manifest.clips[weapon][name];
         statesForWeapon[name] = clip ? records[clip.asset].state : 'unavailable';
-        // Both weapon families now have all four authored clip states.
-        // Missing descriptors remain safe but are reported as degraded.
-        if (!clip && requested.indexOf(weapon) >= 0) unavailable = true;
+        // Missing or partial authored clips retain a safe fallback.
+        if ((!clip || clip.frames.some(function (row) { return row.length === 0; })) && requested.indexOf(weapon) >= 0) unavailable = true;
       });
       animationsByWeapon[weapon] = statesForWeapon;
     });
-    animations = animationsByWeapon[groupKey === 'Axe' ? 'Axe' : 'Sword'];
+    animations = animationsByWeapon[weapons.indexOf(groupKey) >= 0 ? groupKey : 'Sword'];
     return {
       state: loaded > 0 ? 'ready' : pending > 0 ? 'loading' : requested.length ? 'error' : 'idle',
       ready: loaded > 0,
@@ -389,7 +481,7 @@
     var direction = directionForFacing(facing);
     if (animation && clipNames.indexOf(animation.state) >= 0) {
       var clip = manifest.clips[actor.weapon][animation.state];
-      if (clip && records[clip.asset].state === 'ready') {
+      if (clip && records[clip.asset].state === 'ready' && clip.frames[direction].length) {
         var sequence = clip.frames[direction];
         var phase = Number.isFinite(animation.phase) ? animation.phase : 0;
         phase = clip.loop ? ((phase % 1) + 1) % 1 : Math.max(0, Math.min(1, phase));
@@ -413,14 +505,14 @@
       authored: false,
       // The Axe's pose-only presentation is intentionally procedural.
       // Sword's missing authored clips remain quiet rather than fake frames.
-      procedural: actor.weapon === 'Axe' || !animation,
+      procedural: actor.weapon === 'Axe' || actor.weapon === 'Mace' || !animation,
       facing: facing
     };
   }
 
   function drawHero(ctx, actor) {
     if (!actor || actor.cls !== 'Warrior'
-      || (actor.weapon !== 'Sword' && actor.weapon !== 'Axe')
+      || weapons.indexOf(actor.weapon) < 0
       || !Number.isFinite(actor.x) || !Number.isFinite(actor.y)
       || !ctx || typeof ctx.save !== 'function' || typeof ctx.restore !== 'function'
       || typeof ctx.translate !== 'function' || typeof ctx.drawImage !== 'function'
@@ -436,9 +528,9 @@
     var bob = selected.procedural && actor.moving ? -Math.abs(Math.sin(time * 9)) * 0.8 : 0;
     var lean = selected.procedural
       ? Math.cos(facing) * (Math.sin(attack * Math.PI) * 0.075 - (actor.guard ? 0.025 : 0)) : 0;
-    // Phase-controlled, grounded Axe fallback. This is an animated transform
+    // Phase-controlled, grounded heavy-weapon fallback. This is an animated transform
     // of the existing pose, not a newly authored limb/weapon frame.
-    if (selected.procedural && actor.weapon === 'Axe' && object(actor.animation)) {
+    if (selected.procedural && (actor.weapon === 'Axe' || actor.weapon === 'Mace') && object(actor.animation)) {
       var state = actor.animation.state;
       var rawPhase = Number.isFinite(actor.animation.phase) ? actor.animation.phase : 0;
       var phase = state === 'walk' ? ((rawPhase % 1) + 1) % 1 : Math.max(0, Math.min(1, rawPhase));
