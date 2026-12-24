@@ -198,3 +198,10 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - Walk: 512 × 1024, 290492 bytes; SHA-256 43ca593c5075d61e7175565ec9cde05f11fede08e7011092685578e4fe33369e. Seven directional rows; NW omitted.
 - Attack: 512 × 1024, 336840 bytes; SHA-256 d5a51dd9f9e91f7d446c190c365d95224ff368f9e8818cc8c7b631656448e23c. Eight rows, four contact/recovery poses per row.
 - Full source hashes, crop measurements, estimated pivots and limitations in mace-walk-attack-review.json. Repack used dominant connected silhouettes, retained soft alpha fringe and per-sheet constant resampling. Shared 102 reference height. Guard/hit use pose fallback; device QA remains open.
+
+
+### Mace NW walk revision (art.3-dev.8)
+
+- Current `warrior-mace-walk.webp`: 512 × 1024, 327786 bytes, SHA-256 `05174ff286e6847542af7c0e450b4062358a8bd9196f4726cf3c80763ae2d669`. Supersedes the earlier seven-direction candidate.
+- Source: `a_clean_transparent_background_checkerboard_tran.png` (2172 × 724, RGBA), SHA-256 `6516d71bd011d0d0e53b546d0cc51f8873583e6cf3d56784d014a5bf68d52441`. Four complete isolated NW-facing poses, packed into row 3. Estimated lower-silhouette ground pivots and constant 102 reference height; source scale ~0.183.
+- Lossless WebP exact encoding preserved all decoded RGBA outside row 3. Prior frame indices/crops retained; new NW sequence is [28,29,30,31]. See `mace-nw-walk-review.json`. Earlier review JSON remains historical. Mace Guard/hit stay procedural; attack art unchanged. Final phone and gait review remain open.

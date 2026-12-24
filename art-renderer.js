@@ -283,9 +283,6 @@
         var count = Array.isArray(value.frames[0]) ? value.frames[0].length : 0;
         if (count < (animated ? 2 : 1) || count > (animated ? 8 : 4)) return;
         if (!value.frames.every(function (sequence, direction) {
-          // The approved Mace walk source has one incorrect facing. An explicitly
-          // empty NW row selects the matching base pose rather than mirrored art.
-          if (weapon === 'Mace' && name === 'walk' && direction === 3 && Array.isArray(sequence) && sequence.length === 0) return true;
           return Array.isArray(sequence) && sequence.length === count
             && new Set(sequence).size === count && sequence.every(function (index) {
               return Number.isInteger(index) && index >= 0 && index < asset.frames.length

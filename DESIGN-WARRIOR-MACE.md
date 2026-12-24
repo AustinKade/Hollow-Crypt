@@ -40,3 +40,8 @@ Review files: [candidate atlas](assets/art-foundation/candidates/warrior-mace-ba
 ## Initial active Mace candidate (art.3-dev.7)
 
 User approved the improved base, walk and attack artwork. Ready poses, 28 valid walking frames and 32 attack frames are registered in the isolated art development build. The four incorrect NW walking frames are deliberately excluded; matching NW base pose is the temporary fallback. Dedicated Guard and hit poses remain outstanding because the generated boards were unsuitable. Use the existing Mace procedural fallback for these states. This is a candidate, not completion of final art/device QA. No stat or cosmetic-system changes.
+
+
+## Art.3-dev.8 northwest correction
+
+Four NW walking poses added to the active candidate, retaining all seven previously accepted directions and the existing attack atlas. All eight facing directions now have authored walk and attack cycles. Mace Guard and hit remain procedural; two unsuitable generated reaction boards were rejected. The reported duplicate-weapon frame has not been localized or altered. Preserve current gameplay, cosmetic-only warhammer plan, and final visual/device acceptance gates.

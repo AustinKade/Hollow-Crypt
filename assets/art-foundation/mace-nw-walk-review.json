@@ -1,0 +1,457 @@
+{
+  "status": "development candidate",
+  "prior_sha256": "43ca593c5075d61e7175565ec9cde05f11fede08e7011092685578e4fe33369e",
+  "sha256": "05174ff286e6847542af7c0e450b4062358a8bd9196f4726cf3c80763ae2d669",
+  "git_sha": "a4bc7ba31e3648742490c997e9e697d7c3fca525",
+  "size_bytes": 327786,
+  "source_file": "a_clean_transparent_background_checkerboard_tran.png",
+  "source_sha256": "6516d71bd011d0d0e53b546d0cc51f8873583e6cf3d56784d014a5bf68d52441",
+  "source_scale": 0.18295964125560538,
+  "measurements": [
+    {
+      "direction": "NW",
+      "phase": 0,
+      "sourceCell": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "sourceBounds": [
+        69,
+        75,
+        457,
+        633
+      ],
+      "strongAlphaPixels": 125032,
+      "sourceAnchor": [
+        182,
+        632
+      ],
+      "bodyHeight": 555
+    },
+    {
+      "direction": "NW",
+      "phase": 1,
+      "sourceCell": [
+        543,
+        0,
+        1086,
+        724
+      ],
+      "sourceBounds": [
+        601,
+        72,
+        978,
+        619
+      ],
+      "strongAlphaPixels": 113460,
+      "sourceAnchor": [
+        766,
+        618
+      ],
+      "bodyHeight": 544
+    },
+    {
+      "direction": "NW",
+      "phase": 2,
+      "sourceCell": [
+        1086,
+        0,
+        1629,
+        724
+      ],
+      "sourceBounds": [
+        1151,
+        74,
+        1530,
+        644
+      ],
+      "strongAlphaPixels": 130528,
+      "sourceAnchor": [
+        1263,
+        643
+      ],
+      "bodyHeight": 567
+    },
+    {
+      "direction": "NW",
+      "phase": 3,
+      "sourceCell": [
+        1629,
+        0,
+        2172,
+        724
+      ],
+      "sourceBounds": [
+        1709,
+        72,
+        2070,
+        635
+      ],
+      "strongAlphaPixels": 120919,
+      "sourceAnchor": [
+        1867,
+        634
+      ],
+      "bodyHeight": 560
+    }
+  ],
+  "asset": {
+    "id": "warrior-mace-walk",
+    "src": "assets/art-foundation/warrior-mace-walk.webp",
+    "width": 512,
+    "height": 1024,
+    "frames": [
+      {
+        "direction": "S",
+        "sx": 29,
+        "sy": 11,
+        "sw": 69,
+        "sh": 105,
+        "footX": 35.902,
+        "footY": 105
+      },
+      {
+        "direction": "S",
+        "sx": 156,
+        "sy": 11,
+        "sw": 71,
+        "sh": 106,
+        "footX": 35.5,
+        "footY": 105.433
+      },
+      {
+        "direction": "S",
+        "sx": 285,
+        "sy": 11,
+        "sw": 69,
+        "sh": 105,
+        "footX": 34.78,
+        "footY": 104.432
+      },
+      {
+        "direction": "S",
+        "sx": 414,
+        "sy": 11,
+        "sw": 68,
+        "sh": 105,
+        "footX": 34.567,
+        "footY": 104.432
+      },
+      {
+        "direction": "SW",
+        "sx": 21,
+        "sy": 140,
+        "sw": 86,
+        "sh": 103,
+        "footX": 46.092,
+        "footY": 103
+      },
+      {
+        "direction": "SW",
+        "sx": 151,
+        "sy": 140,
+        "sw": 81,
+        "sh": 103,
+        "footX": 42.75,
+        "footY": 103
+      },
+      {
+        "direction": "SW",
+        "sx": 279,
+        "sy": 140,
+        "sw": 82,
+        "sh": 103,
+        "footX": 43.247,
+        "footY": 103
+      },
+      {
+        "direction": "SW",
+        "sx": 409,
+        "sy": 140,
+        "sw": 77,
+        "sh": 103,
+        "footX": 39.343,
+        "footY": 103
+      },
+      {
+        "direction": "W",
+        "sx": 23,
+        "sy": 268,
+        "sw": 81,
+        "sh": 103,
+        "footX": 42.483,
+        "footY": 102.434
+      },
+      {
+        "direction": "W",
+        "sx": 151,
+        "sy": 268,
+        "sw": 81,
+        "sh": 103,
+        "footX": 42.75,
+        "footY": 102.434
+      },
+      {
+        "direction": "W",
+        "sx": 280,
+        "sy": 268,
+        "sw": 79,
+        "sh": 103,
+        "footX": 41.489,
+        "footY": 102.434
+      },
+      {
+        "direction": "W",
+        "sx": 409,
+        "sy": 269,
+        "sw": 77,
+        "sh": 102,
+        "footX": 41.029,
+        "footY": 101.436
+      },
+      {
+        "direction": "N",
+        "sx": 28,
+        "sy": 523,
+        "sw": 71,
+        "sh": 105,
+        "footX": 33.246,
+        "footY": 104.432
+      },
+      {
+        "direction": "N",
+        "sx": 157,
+        "sy": 523,
+        "sw": 69,
+        "sh": 105,
+        "footX": 32.537,
+        "footY": 105
+      },
+      {
+        "direction": "N",
+        "sx": 285,
+        "sy": 524,
+        "sw": 69,
+        "sh": 103,
+        "footX": 31.976,
+        "footY": 102.437
+      },
+      {
+        "direction": "N",
+        "sx": 413,
+        "sy": 523,
+        "sw": 69,
+        "sh": 105,
+        "footX": 31.672,
+        "footY": 104.435
+      },
+      {
+        "direction": "NE",
+        "sx": 24,
+        "sy": 652,
+        "sw": 79,
+        "sh": 103,
+        "footX": 39.784,
+        "footY": 103
+      },
+      {
+        "direction": "NE",
+        "sx": 154,
+        "sy": 652,
+        "sw": 76,
+        "sh": 103,
+        "footX": 36.593,
+        "footY": 103
+      },
+      {
+        "direction": "NE",
+        "sx": 282,
+        "sy": 652,
+        "sw": 76,
+        "sh": 103,
+        "footX": 37.156,
+        "footY": 102.437
+      },
+      {
+        "direction": "NE",
+        "sx": 408,
+        "sy": 652,
+        "sw": 79,
+        "sh": 103,
+        "footX": 39.216,
+        "footY": 102.434
+      },
+      {
+        "direction": "E",
+        "sx": 29,
+        "sy": 781,
+        "sw": 69,
+        "sh": 102,
+        "footX": 31.672,
+        "footY": 101.433
+      },
+      {
+        "direction": "E",
+        "sx": 156,
+        "sy": 781,
+        "sw": 71,
+        "sh": 102,
+        "footX": 34.937,
+        "footY": 101.436
+      },
+      {
+        "direction": "E",
+        "sx": 286,
+        "sy": 781,
+        "sw": 68,
+        "sh": 102,
+        "footX": 31.167,
+        "footY": 102
+      },
+      {
+        "direction": "E",
+        "sx": 413,
+        "sy": 781,
+        "sw": 70,
+        "sh": 102,
+        "footX": 33.306,
+        "footY": 101.433
+      },
+      {
+        "direction": "SE",
+        "sx": 28,
+        "sy": 909,
+        "sw": 71,
+        "sh": 102,
+        "footX": 35.5,
+        "footY": 102
+      },
+      {
+        "direction": "SE",
+        "sx": 155,
+        "sy": 908,
+        "sw": 73,
+        "sh": 103,
+        "footX": 37.915,
+        "footY": 102.434
+      },
+      {
+        "direction": "SE",
+        "sx": 284,
+        "sy": 909,
+        "sw": 71,
+        "sh": 102,
+        "footX": 37.754,
+        "footY": 102
+      },
+      {
+        "direction": "SE",
+        "sx": 413,
+        "sy": 909,
+        "sw": 69,
+        "sh": 102,
+        "footX": 37.585,
+        "footY": 101.436
+      },
+      {
+        "direction": "NW",
+        "sx": 43,
+        "sy": 399,
+        "sw": 71,
+        "sh": 102,
+        "footX": 20.678,
+        "footY": 101.817
+      },
+      {
+        "direction": "NW",
+        "sx": 162,
+        "sy": 401,
+        "sw": 69,
+        "sh": 100,
+        "footX": 30.199,
+        "footY": 99.817
+      },
+      {
+        "direction": "NW",
+        "sx": 300,
+        "sy": 397,
+        "sw": 69,
+        "sh": 104,
+        "footX": 20.391,
+        "footY": 103.818
+      },
+      {
+        "direction": "NW",
+        "sx": 419,
+        "sy": 398,
+        "sw": 66,
+        "sh": 103,
+        "footX": 28.886,
+        "footY": 102.817
+      }
+    ]
+  },
+  "clip": {
+    "asset": "MaceWalk",
+    "frames": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ]
+    ],
+    "loop": true,
+    "referenceHeight": 102
+  },
+  "preservation": "All decoded RGBA pixels outside the previously transparent NW row are identical to the old atlas. Previously accepted crops/indices unchanged.",
+  "limitations": [
+    "Boot pivot estimated from lower silhouette.",
+    "Four new NW poses use correct left/back angle; first and third have similar strides; gait timing and weapon ornament continuity require visual/device acceptance.",
+    "No reaction or attack changes."
+  ]
+}
