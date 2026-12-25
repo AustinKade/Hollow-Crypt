@@ -1,0 +1,491 @@
+{
+  "source_file": "a_clean_transparent_background_sprite_sheet_image.png",
+  "source_sha256": "b5596f5e26845c6f966c3423f26b54e5573dd23ad822aabf1b5f05ad3fbbc3cd",
+  "source_dimensions": [
+    1263,
+    1246
+  ],
+  "size_bytes": 202800,
+  "sha256": "44fd644afeec9d215506f0ee1d9624d2c5514a172a38e65d72d9e791d84d1f11",
+  "git_sha": "a9931014ef255bf8fea76ed09b70ca9b7eda1a82",
+  "asset": {
+    "id": "warrior-mace-reactions",
+    "src": "assets/art-foundation/warrior-mace-reactions.webp",
+    "width": 512,
+    "height": 512,
+    "frames": [
+      {
+        "direction": "S",
+        "sx": 22,
+        "sy": 14,
+        "sw": 83,
+        "sh": 106,
+        "footX": 41.32,
+        "footY": 104.203
+      },
+      {
+        "direction": "S",
+        "sx": 149,
+        "sy": 13,
+        "sw": 86,
+        "sh": 107,
+        "footX": 43,
+        "footY": 105.199
+      },
+      {
+        "direction": "SW",
+        "sx": 273,
+        "sy": 15,
+        "sw": 93,
+        "sh": 105,
+        "footX": 43.616,
+        "footY": 103.202
+      },
+      {
+        "direction": "SW",
+        "sx": 400,
+        "sy": 13,
+        "sw": 96,
+        "sh": 107,
+        "footX": 38.292,
+        "footY": 105.205
+      },
+      {
+        "direction": "W",
+        "sx": 16,
+        "sy": 144,
+        "sw": 96,
+        "sh": 104,
+        "footX": 44.418,
+        "footY": 102.201
+      },
+      {
+        "direction": "W",
+        "sx": 149,
+        "sy": 145,
+        "sw": 85,
+        "sh": 103,
+        "footX": 29.298,
+        "footY": 101.193
+      },
+      {
+        "direction": "NW",
+        "sx": 276,
+        "sy": 144,
+        "sw": 87,
+        "sh": 104,
+        "footX": 17.689,
+        "footY": 102.194
+      },
+      {
+        "direction": "NW",
+        "sx": 407,
+        "sy": 146,
+        "sw": 82,
+        "sh": 102,
+        "footX": 37.768,
+        "footY": 100.204
+      },
+      {
+        "direction": "N",
+        "sx": 24,
+        "sy": 274,
+        "sw": 79,
+        "sh": 102,
+        "footX": 39.68,
+        "footY": 100.198
+      },
+      {
+        "direction": "N",
+        "sx": 154,
+        "sy": 280,
+        "sw": 76,
+        "sh": 96,
+        "footX": 41.242,
+        "footY": 94.202
+      },
+      {
+        "direction": "NE",
+        "sx": 278,
+        "sy": 275,
+        "sw": 84,
+        "sh": 101,
+        "footX": 47.408,
+        "footY": 99.196
+      },
+      {
+        "direction": "NE",
+        "sx": 407,
+        "sy": 281,
+        "sw": 81,
+        "sh": 95,
+        "footX": 46.951,
+        "footY": 93.201
+      },
+      {
+        "direction": "E",
+        "sx": 20,
+        "sy": 390,
+        "sw": 87,
+        "sh": 114,
+        "footX": 32.535,
+        "footY": 112.202
+      },
+      {
+        "direction": "E",
+        "sx": 148,
+        "sy": 395,
+        "sw": 87,
+        "sh": 109,
+        "footX": 37.056,
+        "footY": 107.207
+      },
+      {
+        "direction": "SE",
+        "sx": 277,
+        "sy": 395,
+        "sw": 86,
+        "sh": 109,
+        "footX": 47.479,
+        "footY": 107.201
+      },
+      {
+        "direction": "SE",
+        "sx": 403,
+        "sy": 392,
+        "sw": 89,
+        "sh": 112,
+        "footX": 39.636,
+        "footY": 110.205
+      }
+    ]
+  },
+  "clips": {
+    "guard": {
+      "asset": "MaceReactions",
+      "frames": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          10
+        ],
+        [
+          12
+        ],
+        [
+          14
+        ]
+      ],
+      "loop": false,
+      "referenceHeight": 102
+    },
+    "hit": {
+      "asset": "MaceReactions",
+      "frames": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          13
+        ],
+        [
+          15
+        ]
+      ],
+      "loop": false,
+      "referenceHeight": 102
+    }
+  },
+  "source_scale": 0.36,
+  "review": [
+    {
+      "index": 0,
+      "direction": "S",
+      "state": "guard",
+      "source_bounds": [
+        47,
+        14,
+        278,
+        309
+      ],
+      "strong_pixels": 40346,
+      "source_pivot": [
+        115,
+        290
+      ]
+    },
+    {
+      "index": 1,
+      "direction": "S",
+      "state": "hit",
+      "source_bounds": [
+        342,
+        13,
+        581,
+        310
+      ],
+      "strong_pixels": 40537,
+      "source_pivot": [
+        119.5,
+        292
+      ]
+    },
+    {
+      "index": 2,
+      "direction": "SW",
+      "state": "guard",
+      "source_bounds": [
+        647,
+        19,
+        905,
+        311
+      ],
+      "strong_pixels": 41068,
+      "source_pivot": [
+        121,
+        287
+      ]
+    },
+    {
+      "index": 3,
+      "direction": "SW",
+      "state": "hit",
+      "source_bounds": [
+        968,
+        12,
+        1235,
+        310
+      ],
+      "strong_pixels": 40007,
+      "source_pivot": [
+        106.5,
+        293
+      ]
+    },
+    {
+      "index": 4,
+      "direction": "W",
+      "state": "guard",
+      "source_bounds": [
+        42,
+        325,
+        310,
+        614
+      ],
+      "strong_pixels": 40058,
+      "source_pivot": [
+        124,
+        284
+      ]
+    },
+    {
+      "index": 5,
+      "direction": "W",
+      "state": "hit",
+      "source_bounds": [
+        356,
+        329,
+        591,
+        614
+      ],
+      "strong_pixels": 34066,
+      "source_pivot": [
+        81,
+        280
+      ]
+    },
+    {
+      "index": 6,
+      "direction": "NW",
+      "state": "guard",
+      "source_bounds": [
+        685,
+        325,
+        926,
+        613
+      ],
+      "strong_pixels": 37254,
+      "source_pivot": [
+        49,
+        283
+      ]
+    },
+    {
+      "index": 7,
+      "direction": "NW",
+      "state": "hit",
+      "source_bounds": [
+        998,
+        326,
+        1227,
+        610
+      ],
+      "strong_pixels": 34760,
+      "source_pivot": [
+        105.475,
+        279
+      ]
+    },
+    {
+      "index": 8,
+      "direction": "N",
+      "state": "guard",
+      "source_bounds": [
+        47,
+        620,
+        266,
+        903
+      ],
+      "strong_pixels": 35115,
+      "source_pivot": [
+        110,
+        278
+      ]
+    },
+    {
+      "index": 9,
+      "direction": "N",
+      "state": "hit",
+      "source_bounds": [
+        363,
+        629,
+        574,
+        896
+      ],
+      "strong_pixels": 33554,
+      "source_pivot": [
+        114.5,
+        262
+      ]
+    },
+    {
+      "index": 10,
+      "direction": "NE",
+      "state": "guard",
+      "source_bounds": [
+        650,
+        623,
+        883,
+        903
+      ],
+      "strong_pixels": 34762,
+      "source_pivot": [
+        131.5,
+        275
+      ]
+    },
+    {
+      "index": 11,
+      "direction": "NE",
+      "state": "hit",
+      "source_bounds": [
+        992,
+        631,
+        1218,
+        895
+      ],
+      "strong_pixels": 33985,
+      "source_pivot": [
+        131,
+        259
+      ]
+    },
+    {
+      "index": 12,
+      "direction": "E",
+      "state": "guard",
+      "source_bounds": [
+        20,
+        915,
+        262,
+        1232
+      ],
+      "strong_pixels": 41521,
+      "source_pivot": [
+        90.5,
+        312
+      ]
+    },
+    {
+      "index": 13,
+      "direction": "E",
+      "state": "hit",
+      "source_bounds": [
+        330,
+        921,
+        573,
+        1225
+      ],
+      "strong_pixels": 40419,
+      "source_pivot": [
+        103.5,
+        299
+      ]
+    },
+    {
+      "index": 14,
+      "direction": "SE",
+      "state": "guard",
+      "source_bounds": [
+        648,
+        919,
+        888,
+        1222
+      ],
+      "strong_pixels": 41336,
+      "source_pivot": [
+        132.5,
+        298
+      ]
+    },
+    {
+      "index": 15,
+      "direction": "SE",
+      "state": "hit",
+      "source_bounds": [
+        986,
+        916,
+        1233,
+        1228
+      ],
+      "strong_pixels": 40968,
+      "source_pivot": [
+        110,
+        307
+      ]
+    }
+  ],
+  "limitations": [
+    "Single authored pose per state and direction, not a multi-frame cycle.",
+    "Visual review: one visible mace per pose; slight head shape and grip differences remain. Northwest hit rotates torso toward side.",
+    "Ground pivots estimated from lower strong silhouette; phone QA and frame-to-frame continuity remain open."
+  ]
+}

@@ -2091,6 +2091,158 @@
           "footY": 97
         }
       ]
+    },
+    "MaceReactions": {
+      "id": "warrior-mace-reactions",
+      "src": "assets/art-foundation/warrior-mace-reactions.webp",
+      "width": 512,
+      "height": 512,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 22,
+          "sy": 14,
+          "sw": 83,
+          "sh": 106,
+          "footX": 41.32,
+          "footY": 104.203
+        },
+        {
+          "direction": "S",
+          "sx": 149,
+          "sy": 13,
+          "sw": 86,
+          "sh": 107,
+          "footX": 43,
+          "footY": 105.199
+        },
+        {
+          "direction": "SW",
+          "sx": 273,
+          "sy": 15,
+          "sw": 93,
+          "sh": 105,
+          "footX": 43.616,
+          "footY": 103.202
+        },
+        {
+          "direction": "SW",
+          "sx": 400,
+          "sy": 13,
+          "sw": 96,
+          "sh": 107,
+          "footX": 38.292,
+          "footY": 105.205
+        },
+        {
+          "direction": "W",
+          "sx": 16,
+          "sy": 144,
+          "sw": 96,
+          "sh": 104,
+          "footX": 44.418,
+          "footY": 102.201
+        },
+        {
+          "direction": "W",
+          "sx": 149,
+          "sy": 145,
+          "sw": 85,
+          "sh": 103,
+          "footX": 29.298,
+          "footY": 101.193
+        },
+        {
+          "direction": "NW",
+          "sx": 276,
+          "sy": 144,
+          "sw": 87,
+          "sh": 104,
+          "footX": 17.689,
+          "footY": 102.194
+        },
+        {
+          "direction": "NW",
+          "sx": 407,
+          "sy": 146,
+          "sw": 82,
+          "sh": 102,
+          "footX": 37.768,
+          "footY": 100.204
+        },
+        {
+          "direction": "N",
+          "sx": 24,
+          "sy": 274,
+          "sw": 79,
+          "sh": 102,
+          "footX": 39.68,
+          "footY": 100.198
+        },
+        {
+          "direction": "N",
+          "sx": 154,
+          "sy": 280,
+          "sw": 76,
+          "sh": 96,
+          "footX": 41.242,
+          "footY": 94.202
+        },
+        {
+          "direction": "NE",
+          "sx": 278,
+          "sy": 275,
+          "sw": 84,
+          "sh": 101,
+          "footX": 47.408,
+          "footY": 99.196
+        },
+        {
+          "direction": "NE",
+          "sx": 407,
+          "sy": 281,
+          "sw": 81,
+          "sh": 95,
+          "footX": 46.951,
+          "footY": 93.201
+        },
+        {
+          "direction": "E",
+          "sx": 20,
+          "sy": 390,
+          "sw": 87,
+          "sh": 114,
+          "footX": 32.535,
+          "footY": 112.202
+        },
+        {
+          "direction": "E",
+          "sx": 148,
+          "sy": 395,
+          "sw": 87,
+          "sh": 109,
+          "footX": 37.056,
+          "footY": 107.207
+        },
+        {
+          "direction": "SE",
+          "sx": 277,
+          "sy": 395,
+          "sw": 86,
+          "sh": 109,
+          "footX": 47.479,
+          "footY": 107.201
+        },
+        {
+          "direction": "SE",
+          "sx": 403,
+          "sy": 392,
+          "sw": 89,
+          "sh": 112,
+          "footX": 39.636,
+          "footY": 110.205
+        }
+      ]
     }
   },
   "clips": {
@@ -2548,6 +2700,68 @@
             29,
             30,
             31
+          ]
+        ],
+        "loop": false,
+        "referenceHeight": 102
+      },
+      "guard": {
+        "asset": "MaceReactions",
+        "frames": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            10
+          ],
+          [
+            12
+          ],
+          [
+            14
+          ]
+        ],
+        "loop": false,
+        "referenceHeight": 102
+      },
+      "hit": {
+        "asset": "MaceReactions",
+        "frames": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ],
+          [
+            13
+          ],
+          [
+            15
           ]
         ],
         "loop": false,

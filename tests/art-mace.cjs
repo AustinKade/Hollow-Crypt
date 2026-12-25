@@ -6,7 +6,7 @@ let checks=0;const eq=(a,b,label)=>{assert.deepEqual(plain(a),plain(b),label);ch
  const h=makeHost(),m=h.art.manifest;
  const review=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/mace-walk-attack-review.json'),'utf8'));
  const nw=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/mace-nw-walk-review.json'),'utf8'));
- const expected={Mace:review.baseCandidate.sha256,MaceWalk:nw.sha256,MaceAttack:review.reviews.attack.sha256};
+ const expected={Mace:review.baseCandidate.sha256,MaceWalk:nw.sha256,MaceAttack:review.reviews.attack.sha256,MaceReactions:'44fd644afeec9d215506f0ee1d9624d2c5514a172a38e65d72d9e791d84d1f11'};
  eq(nw.prior_sha256,review.reviews.walk.sha256,'Prior walk provenance');
  eq(m.assets.MaceWalk.frames.slice(0,28),review.assets.MaceWalk.frames,'All original accepted frame geometry preserved');
  eq(m.clips.Mace.walk.frames[3],[28,29,30,31],'New NW frames registered without reindexing original frames');
@@ -14,8 +14,8 @@ let checks=0;const eq=(a,b,label)=>{assert.deepEqual(plain(a),plain(b),label);ch
   const asset=m.assets[key],bytes=fs.readFileSync(path.join(root,asset.src));eq(webpDimensions(bytes),{width:asset.width,height:asset.height},'Physical dimensions');eq(crypto.createHash('sha256').update(bytes).digest('hex'),hash,'Physical asset integrity');ok(swScript.includes('./'+asset.src),'Offline path');
  }
  const loading=h.art.selectWeapon('Mace');h.images.forEach((image,i)=>h.finish(i));await loading;
- eq(h.art.status().requested,3,'Only Mace group');eq(h.art.status().animations.attack,'ready','Attack loaded');eq(h.art.status().animations.guard,'unavailable','Guard fallback disclosed');eq(h.art.status().animations.hit,'unavailable','Hit fallback disclosed');
- eq(h.art.status().degraded,true,'Incomplete Mace is disclosed');
+ eq(h.art.status().requested,4,'Only Mace group');eq(h.art.status().animations.attack,'ready','Attack loaded');eq(h.art.status().animations.guard,'ready','Authored Guard ready');eq(h.art.status().animations.hit,'ready','Authored hit ready');
+ eq(h.art.status().degraded,false,'Complete basic Mace clips available');
  const totals={};for(const state of ['walk','attack']){
   const clip=m.clips.Mace[state],asset=m.assets[clip.asset],used=new Set();
   for(let d=0;d<8;d++){
@@ -30,7 +30,7 @@ let checks=0;const eq=(a,b,label)=>{assert.deepEqual(plain(a),plain(b),label);ch
   totals[state]=used.size;
  }
  eq(totals,{walk:32,attack:32},'Every distinct frame in all eight directions used');
- for(const state of ['guard','hit']){h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({weapon:'Mace',animation:{state,phase:.2,facing:0}})),'Reaction pose fallback');ok(artImages(h.ctx).at(-1).args[0].src.endsWith(m.assets.Mace.src),'Fallback uses Mace');}
+ for(const state of ['guard','hit']){h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({weapon:'Mace',animation:{state,phase:.2,facing:0}})),'Authored reaction draws');ok(artImages(h.ctx).at(-1).args[0].src.endsWith(m.assets.MaceReactions.src),'Reaction uses Mace atlas');}
  const malformed=JSON.parse(JSON.stringify(require('../art-animation-manifest.js')));
  malformed.clips.Mace.walk.frames[3]=[];
  const invalid=makeHost({manifestOverride:malformed});

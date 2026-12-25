@@ -31,7 +31,7 @@ jobs:
           const fs = require('node:fs');
           const assert = require('node:assert/strict');
           const html = fs.readFileSync('index.html', 'utf8');
-          assert.ok(['0.6.3.1','0.6.4','0.6.4.1','0.6.5','0.6.6-dev.1','0.6.6-art.1','0.6.6-art.2','0.6.6-art.3-dev.1','0.6.6-art.3-dev.2','0.6.6-art.3-dev.3','0.6.6-art.3-dev.4','0.6.6-art.3-dev.5','0.6.6-art.3-dev.6','0.6.6-art.3-dev.7','0.6.6-art.3-dev.8','0.6.6'].includes(JSON.parse(fs.readFileSync('version.json')).version));
+          assert.ok(['0.6.3.1','0.6.4','0.6.4.1','0.6.5','0.6.6-dev.1','0.6.6-art.1','0.6.6-art.2','0.6.6-art.3-dev.1','0.6.6-art.3-dev.2','0.6.6-art.3-dev.3','0.6.6-art.3-dev.4','0.6.6-art.3-dev.5','0.6.6-art.3-dev.6','0.6.6-art.3-dev.7','0.6.6-art.3-dev.8','0.6.6-art.3-dev.9','0.6.6'].includes(JSON.parse(fs.readFileSync('version.json')).version));
           assert.match(html, /const SAVE_KEY = 'hollowCryptStandalone';/);
           assert.match(html, /const SAVE_BACKUP_KEY = SAVE_KEY \+ 'Backup066';/);
           assert.doesNotMatch(html, /hollowCryptPreview063|qaPerf|qaFrameLast|qaDrawSum|QA PREVIEW/i);

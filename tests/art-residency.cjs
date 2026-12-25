@@ -8,7 +8,7 @@ const finish=async(h,p)=>{h.images.forEach((image,i)=>{if(image.onload)h.finish(
 (async()=>{
   const h=makeHost(),m=h.art.manifest;
   const swordKeys=['Sword','SwordWalk','SwordAttack','SwordReactions'];
-  const swordBytes=total(m,swordKeys),axeBytes=total(m,['Axe','AxeWalk','AxeAttack','AxeReactions']),maceBytes=total(m,['Mace','MaceWalk','MaceAttack']);
+  const swordBytes=total(m,swordKeys),axeBytes=total(m,['Axe','AxeWalk','AxeAttack','AxeReactions']),maceBytes=total(m,['Mace','MaceWalk','MaceAttack','MaceReactions']);
   const loading=h.art.selectWeapon('Sword');
   eq(h.art.selectWeapon('Sword'),loading,'Repeated selection shares pending promise');
   eq(h.images.length,4,'Only active sword assets requested');
@@ -77,7 +77,7 @@ const finish=async(h,p)=>{h.images.forEach((image,i)=>{if(image.onload)h.finish(
   equip(game,'Mage',0);await game.finishAll();
   eq(game.art.status().requested,0,'Mage requests no art yet');
   equip(game,'Warrior',2);await game.finishAll();
-  eq(game.art.status().requested,3,'Mace requests only its own three assets');
+  eq(game.art.status().requested,4,'Mace requests only its own four assets');
   eq(game.art.status().residentBytes,maceBytes,'Mace selected group has bounded residency');
   eq(game.art.status().assets.Axe,'idle','Inactive Axe released');
   eq(game.art.status().assets.Sword,'idle','Inactive Sword released');

@@ -45,3 +45,8 @@ User approved the improved base, walk and attack artwork. Ready poses, 28 valid 
 ## Art.3-dev.8 northwest correction
 
 Four NW walking poses added to the active candidate, retaining all seven previously accepted directions and the existing attack atlas. All eight facing directions now have authored walk and attack cycles. Mace Guard and hit remain procedural; two unsuitable generated reaction boards were rejected. The reported duplicate-weapon frame has not been localized or altered. Preserve current gameplay, cosmetic-only warhammer plan, and final visual/device acceptance gates.
+
+
+## Art.3-dev.9 reaction art
+
+Added eight Guard and eight hit poses to the active Mace candidate; all basic directional clips now registered. Existing approved walking and attack atlases were not changed. The earlier duplicate-weapon report remains open pending exact frame identification. The new reaction art has a single visible mace per pose, slight grip/detail variation and a torso twist in the NW recoil. No combat, save, Warhammer cosmetic or device acceptance changes.
