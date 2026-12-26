@@ -5,5 +5,5 @@ const pre="let writes=0,stored=null,els=new Map(),drawCalls=0;const ctxMock=new 
 const assert=require('node:assert/strict');
 const result=new Function(pre+script+'\n'+`let checks=0;function ok(v,label){if(!v)throw Error(label);checks++}
 for(const cls of Object.keys(C)){d.cls=cls;delete d.equipment[cls].Weapon;let fallback=stats();ok(fallback.range===C[cls].range,'fallback range');for(let i=0;i<GEAR[cls][0].length;i++){let name=GEAR[cls][0][i],item={id:'weapon-'+cls.toLowerCase()+i,slot:'Weapon',cls,rarity:2,level:4,base:i,attrs:{dmg:8}};d.equipment[cls].Weapon=item;let expected=WEAPON_PROFILES[name],raw=gearStats(baseStats()),s=stats();ok(weaponProfile()===expected,'mapping '+name);ok(Math.abs(s.dmg-raw.dmg*expected.damage)<1e-8,'damage '+name);ok(Math.abs(s.rate-raw.rate/expected.speed)<1e-8,'rate '+name);ok(Math.abs(s.range-C[cls].range*expected.range)<1e-8,'range '+name);ok(item.attrs.dmg===8&&item.rarity===2,'preserved item');}delete d.equipment[cls].Weapon}
-ok(Object.keys(WEAPON_PROFILES).length===7,'seven profiles');return {checks}`)();
+ok(Object.keys(WEAPON_PROFILES).length===8,'seven legacy profiles plus the explicit Bow');return {checks}`)();
 assert.equal(result.checks,39);console.log(result);
