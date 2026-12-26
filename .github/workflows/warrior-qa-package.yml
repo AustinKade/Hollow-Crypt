@@ -1,0 +1,41 @@
+name: Isolated Warrior QA package
+on:
+  push:
+    branches: ['qa/warrior-playtest']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged gameplay regression suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t tests < <(find tests -type f -name '*.cjs' | sort)
+          test "${#tests[@]}" -gt 0
+          for test in "${tests[@]}"; do
+            echo "Running $test"
+            node "$test"
+          done
+      - name: Build standalone Warrior QA
+        run: node scripts/build-warrior-qa.cjs
+      - name: Install browser test dependency
+        run: npm install --prefix /tmp/hc-qa-browser --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+      - name: Real browser smoke test
+        env:
+          PLAYWRIGHT_CORE_PATH: /tmp/hc-qa-browser/node_modules/playwright-core
+        run: node scripts/warrior-qa-browser.cjs
+      - name: Upload verified playable QA package
+        uses: actions/upload-artifact@v4
+        with:
+          name: hollow-crypt-warrior-qa-1
+          path: dist/warrior-qa/
+          if-no-files-found: error
+          retention-days: 30
