@@ -233,3 +233,10 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - Current `rogue-dagger-attack.webp`: 512 × 1024 lossless, 246356 bytes; SHA-256 `367b4bd3c9e245d6236e2f3665f2c5d6572e796d7779b368e3541c0ccd7d27e7`.
 - Four independent east-facing source components from `a_clean_png_sprite_strip_style_image_on_a_transpa.png` (2172 × 724 RGBA). Near-component fringe and common 0.195 resampling, lower-silhouette estimated ground pivots. Appended indices 20–23 in row 6. Exact decoded pixels outside that row unchanged; referenceHeight 102.
 - Full source hashes, crop metadata and previous asset provenance in `rogue-dagger-attack-east-review.json`. NE/SE remain fallback; original walk and reaction states are unfinished. Final visual and device QA required.
+
+
+### Rogue Dagger diagonal attack revision (rogue-dev.5)
+
+- Current `rogue-dagger-attack.webp`: 512 × 1024 lossless WebP, 321904 bytes; SHA-256 `0bbbbf2e3e23d02684187c8ae19daf59626a77338c19f219d8333b977c358bd2`.
+- Eight independent source components from `a_clean_spritesheet_style_image_on_a_transparent_b.png` (1774 × 887 RGBA). Common 0.25 resampling and estimated lower-silhouette boot pivots, referenceHeight 102. NE appended at indices 24–27 and SE at 28–31, packed into rows 5 and 7 respectively. Prior 24 crops and all decoded pixels outside those rows verified unchanged.
+- Source column sequence 2,1,3,4 (one-based) places fully extended thrust at immediate contact. Review and exact provenance: `rogue-dagger-attack-diagonals-review.json`. All eight attack directions now registered. Final visual/device QA, walking and reaction artwork remain outstanding.

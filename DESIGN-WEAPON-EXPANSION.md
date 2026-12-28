@@ -75,3 +75,8 @@ Five authored Dagger attack directions registered as a partial development candi
 ## Rogue-dev.4 east attack artwork
 
 East-facing attack art appended to the existing Dagger candidate. Six directions now authored (24 poses); NE and SE remain on matching base fallback. The prior 20 poses, their right-hand occlusion, and attack timing are preserved. No mirrored replacements or mechanics changes. Walking, diagonal attacks, Evade, hit artwork, and visual/device acceptance remain open.
+
+
+## Rogue-dev.5 diagonal attacks
+
+All eight Dagger attack directions now have four authored poses, with the NE/SE strips appended without changing the prior 24. Right-hand weapon continuity and NW body occlusion retained. Existing immediate hit timing and 0.20 s visual duration unchanged. Strict eight-direction validation restored. Walking, Evade and hit artwork and device acceptance remain open.

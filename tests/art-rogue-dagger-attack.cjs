@@ -7,19 +7,19 @@ function ok(v,m){assert.ok(v,m);checks++}
 (async()=>{
  const h=makeHost(),m=h.art.manifest,a=m.assets.DaggerAttack,clip=m.clips.Dagger.attack,b=fs.readFileSync(path.join(root,a.src));
  eq(webpDimensions(b),{width:512,height:1024},'Actual atlas dimensions');
- eq(crypto.createHash('sha256').update(b).digest('hex'),'367b4bd3c9e245d6236e2f3665f2c5d6572e796d7779b368e3541c0ccd7d27e7','Exact reviewed bytes');
+ eq(crypto.createHash('sha256').update(b).digest('hex'),'0bbbbf2e3e23d02684187c8ae19daf59626a77338c19f219d8333b977c358bd2','Exact reviewed bytes');
  ok(swScript.includes('./'+a.src),'Offline cache path');
- eq(clip.frames.map(x=>x.length),[4,4,4,4,4,0,4,0],'Explicit six-direction coverage');
+ eq(clip.frames.map(x=>x.length),[4,4,4,4,4,4,4,4],'All eight directions covered');
  eq(clip.referenceHeight,102,'Matches base body scale');eq(clip.loop,false,'Non-looping');
  const load=h.art.selectWeapon('Dagger');h.images.forEach((im,i)=>h.finish(i));await load;
  eq(h.art.status().requested,2,'Only Dagger group requested');
- eq(h.art.status().animations.attack,'partial','Incomplete attack honestly disclosed');
+ eq(h.art.status().animations.attack,'ready','Complete authored attack available');
+ eq(h.art.status().degraded,true,'Unfinished movement and reactions still disclosed');
  const used=new Set();
  for(let d=0;d<8;d++)for(let j=0;j<4;j++){
    h.ctx.clearCalls();const facing=Math.PI/2+d*Math.PI/4,phase=(j+.1)/4;
    ok(h.art.drawHero(h.ctx,actor({cls:'Rogue',weapon:'Dagger',animation:{state:'attack',phase,facing}})),'Attack or matching fallback draws');
    const calls=artImages(h.ctx);eq(calls.length,1,'One hero draw');
-   if(d===5||d===7){ok(calls[0].args[0].src.endsWith(m.assets.Dagger.src),'No wrong-direction substitution');const f=m.assets.Dagger.frames[d];eq(calls[0].args.slice(1,5),[f.sx,f.sy,f.sw,f.sh],'Correct fallback direction');continue;}
    const index=clip.frames[d][j],f=a.frames[index];used.add(index);
    eq(f.direction,m.directions[d],'Authored direction');
    ok(calls[0].args[0].src.endsWith(a.src),'Attack atlas');
@@ -27,14 +27,19 @@ function ok(v,m){assert.ok(v,m);checks++}
    const z=m.logicalHeight/clip.referenceHeight,p=transformPoint(calls[0].matrix,calls[0].args[5]+f.footX*z,calls[0].args[6]+f.footY*z);
    ok(Math.abs(p.x-123)<1e-7&&Math.abs(p.y-234)<1e-7,'Stable foot pivot');
  }
- eq(used.size,24,'Every actual frame exercised');
- const prior=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/rogue-dagger-attack-review.json'),'utf8'));
- const revision=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/rogue-dagger-attack-east-review.json'),'utf8'));
+ eq(used.size,32,'Every actual frame exercised');
+ const prior=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/rogue-dagger-attack-east-review.json'),'utf8'));
+ const revision=JSON.parse(fs.readFileSync(path.join(root,'assets/art-foundation/rogue-dagger-attack-diagonals-review.json'),'utf8'));
  eq(revision.prior_sha256,prior.sha256,'Prior atlas provenance');
- eq(a.frames.slice(0,20),prior.asset.frames,'All original accepted geometry retained');
- eq(clip.frames[6],[20,21,22,23],'East appended without changing original frame indices');
+ eq(a.frames.slice(0,24),prior.asset.frames,'All original accepted geometry retained');
+ eq(clip.frames[6],[20,21,22,23],'East indices unchanged');
+ eq(clip.frames[5],[24,25,26,27],'Northeast appended');
+ eq(clip.frames[7],[28,29,30,31],'Southeast appended');
+ eq(revision.preservation,{decoded_pixels_outside_rows_5_7_equal:true,prior_frames_unchanged:24},'Recorded pixel preservation audit');
  for(const mutate of [
-   m=>delete m.clips.Dagger.attack.partialDirections,
+   m=>m.clips.Dagger.attack.partialDirections=['NE','SE'],
+   m=>{m.clips.Dagger.attack.partialDirections=['NE','SE'];m.clips.Dagger.attack.frames[5]=[];m.clips.Dagger.attack.frames[7]=[];},
+   m=>m.clips.Dagger.attack.frames[7]=[],
    m=>m.clips.Dagger.attack.frames[2]=[],
    m=>m.clips.Dagger.attack.frames[6]=[],
    m=>m.clips.Dagger.attack.partialDirections=['NE','E','SE'],
@@ -66,5 +71,16 @@ function ok(v,m){assert.ok(v,m);checks++}
  const east=a.frames[20],draw=artImages(g.ctx).filter(c=>c.args[0].src.endsWith(a.src));
  eq(draw.length,1,'One east attack draw in actual game');
  eq(draw[0].args.slice(1,5),[east.sx,east.sy,east.sw,east.sh],'Actual game selects east contact frame');
- console.log({suite:'art-rogue-dagger-attack',checks,authoredFrames:used.size,directions:6});
+ for(const direction of [5,7]){
+   const angle=Math.PI/2+direction*Math.PI/4;
+   for(let j=0;j<4;j++){
+     g.ctx.clearCalls();g.run('clock=20;recordArtAttack('+angle+');clock+=.20*'+((j+.1)/4)+';draw()');
+     eq(g.artOptions.at(-1).animation.state,'attack','Real diagonal attack state');
+     const f=a.frames[clip.frames[direction][j]],draws=artImages(g.ctx);
+     eq(draws.length,1,'One actual hero draw');
+     ok(draws[0].args[0].src.endsWith(a.src),'Actual diagonal atlas selected');
+     eq(draws[0].args.slice(1,5),[f.sx,f.sy,f.sw,f.sh],'Actual diagonal phase selected');
+   }
+ }
+ console.log({suite:'art-rogue-dagger-attack',checks,authoredFrames:used.size,directions:8});
 })().catch(e=>{console.error(e);process.exitCode=1});

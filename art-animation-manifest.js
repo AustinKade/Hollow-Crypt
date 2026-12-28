@@ -2465,6 +2465,78 @@
           "sh": 93,
           "footX": 37.29,
           "footY": 93
+        },
+        {
+          "direction": "NE",
+          "sx": 9,
+          "sy": 662,
+          "sw": 110,
+          "sh": 102,
+          "footX": 37.5,
+          "footY": 102
+        },
+        {
+          "direction": "NE",
+          "sx": 153,
+          "sy": 661,
+          "sw": 78,
+          "sh": 103,
+          "footX": 29,
+          "footY": 103
+        },
+        {
+          "direction": "NE",
+          "sx": 282,
+          "sy": 663,
+          "sw": 76,
+          "sh": 101,
+          "footX": 32,
+          "footY": 101
+        },
+        {
+          "direction": "NE",
+          "sx": 415,
+          "sy": 662,
+          "sw": 66,
+          "sh": 102,
+          "footX": 36,
+          "footY": 102
+        },
+        {
+          "direction": "SE",
+          "sx": 5,
+          "sy": 927,
+          "sw": 117,
+          "sh": 93,
+          "footX": 44.5,
+          "footY": 93
+        },
+        {
+          "direction": "SE",
+          "sx": 152,
+          "sy": 922,
+          "sw": 79,
+          "sh": 98,
+          "footX": 29,
+          "footY": 98
+        },
+        {
+          "direction": "SE",
+          "sx": 284,
+          "sy": 924,
+          "sw": 72,
+          "sh": 96,
+          "footX": 34,
+          "footY": 96
+        },
+        {
+          "direction": "SE",
+          "sx": 412,
+          "sy": 924,
+          "sw": 71,
+          "sh": 96,
+          "footX": 34.5,
+          "footY": 96
         }
       ]
     }
@@ -3026,21 +3098,27 @@
             18,
             19
           ],
-          [],
+          [
+            24,
+            25,
+            26,
+            27
+          ],
           [
             20,
             21,
             22,
             23
           ],
-          []
+          [
+            28,
+            29,
+            30,
+            31
+          ]
         ],
         "loop": false,
-        "referenceHeight": 102,
-        "partialDirections": [
-          "NE",
-          "SE"
-        ]
+        "referenceHeight": 102
       }
     }
   }
