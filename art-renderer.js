@@ -221,15 +221,106 @@
             "bodyHeight": 102
           }
         ]
+      },
+      Dagger: {
+        "id": "rogue-dagger",
+        "src": "assets/art-foundation/rogue-dagger.webp",
+        "width": 512,
+        "height": 256,
+        "columns": 4,
+        "rows": 2,
+        "frames": [
+          {
+            "direction": "S",
+            "sx": 29,
+            "sy": 12,
+            "sw": 70,
+            "sh": 106,
+            "footX": 35,
+            "footY": 105,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "SW",
+            "sx": 158,
+            "sy": 12,
+            "sw": 67,
+            "sh": 106,
+            "footX": 35.5,
+            "footY": 105,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "W",
+            "sx": 284,
+            "sy": 14,
+            "sw": 72,
+            "sh": 104,
+            "footX": 40.5,
+            "footY": 103,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "NW",
+            "sx": 417,
+            "sy": 17,
+            "sw": 61,
+            "sh": 101,
+            "footX": 30.5,
+            "footY": 100,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "N",
+            "sx": 25,
+            "sy": 145,
+            "sw": 77,
+            "sh": 101,
+            "footX": 36.5,
+            "footY": 100,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "NE",
+            "sx": 158,
+            "sy": 142,
+            "sw": 67,
+            "sh": 104,
+            "footX": 32,
+            "footY": 103,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "E",
+            "sx": 290,
+            "sy": 140,
+            "sw": 59,
+            "sh": 106,
+            "footX": 27.5,
+            "footY": 105,
+            "bodyHeight": 102
+          },
+          {
+            "direction": "SE",
+            "sx": 416,
+            "sy": 140,
+            "sw": 64,
+            "sh": 106,
+            "footX": 31,
+            "footY": 105,
+            "bodyHeight": 102
+          }
+        ]
       }
     }
   };
 
   var clipNames = ['walk', 'attack', 'guard', 'hit'];
-  var weapons = ['Sword', 'Axe', 'Mace'];
+  var weapons = ['Sword', 'Axe', 'Mace', 'Dagger'];
+  var weaponClasses = Object.freeze({Sword:'Warrior',Axe:'Warrior',Mace:'Warrior',Dagger:'Rogue'});
   var clipSuffix = {walk:'Walk', attack:'Attack', guard:'Reactions', hit:'Reactions'};
   var assetNames = weapons.slice();
-  manifest.clips = {Sword: {}, Axe: {}, Mace: {}};
+  manifest.clips = {Sword: {}, Axe: {}, Mace: {}, Dagger: {}};
 
   function object(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -256,7 +347,7 @@
         var name = weapon + suffix;
         if (!Object.hasOwn(animationData.assets, name)) return;
         var value = animationData.assets[name];
-        var slug = 'warrior-' + weapon.toLowerCase() + '-' + suffix.toLowerCase();
+        var slug = weaponClasses[weapon].toLowerCase() + '-' + weapon.toLowerCase() + '-' + suffix.toLowerCase();
         var prefix = 'assets/art-foundation/' + slug;
         if (!object(value) || value.id !== slug
           || (value.src !== prefix + '.png' && value.src !== prefix + '.webp')
@@ -502,14 +593,14 @@
       authored: false,
       // The Axe's pose-only presentation is intentionally procedural.
       // Sword's missing authored clips remain quiet rather than fake frames.
-      procedural: actor.weapon === 'Axe' || actor.weapon === 'Mace' || !animation,
+      procedural: actor.weapon === 'Axe' || actor.weapon === 'Mace' || actor.weapon === 'Dagger' || !animation,
       facing: facing
     };
   }
 
   function drawHero(ctx, actor) {
-    if (!actor || actor.cls !== 'Warrior'
-      || weapons.indexOf(actor.weapon) < 0
+    if (!actor || weapons.indexOf(actor.weapon) < 0
+      || actor.cls !== weaponClasses[actor.weapon]
       || !Number.isFinite(actor.x) || !Number.isFinite(actor.y)
       || !ctx || typeof ctx.save !== 'function' || typeof ctx.restore !== 'function'
       || typeof ctx.translate !== 'function' || typeof ctx.drawImage !== 'function'
@@ -546,6 +637,14 @@
         lean = side * 0.17 * weight;
       } else if (state === 'guard') lean = -side * 0.045;
       else if (state === 'hit') lean = -side * 0.10 * (1 - phase);
+    }
+    // Temporary Dagger motion uses a single ready pose; no fabricated frame cycle.
+    if (selected.procedural && actor.weapon === 'Dagger' && object(actor.animation)) {
+      var state = actor.animation.state;
+      var phase = Number.isFinite(actor.animation.phase) ? actor.animation.phase : 0;
+      phase = state === 'walk' ? ((phase % 1) + 1) % 1 : Math.max(0, Math.min(1, phase));
+      bob = state === 'walk' ? -0.55 * Math.abs(Math.sin(phase * Math.PI * 2)) : 0;
+      lean = Math.cos(facing) * (state === 'attack' ? 0.09 * (1-phase) : state === 'hit' ? -0.075 * (1-phase) : state === 'walk' ? 0.02*Math.sin(phase*Math.PI*2) : 0);
     }
     var fade = actor.invulnerable && Math.floor(time * 12) % 2 !== 0 ? 0.45 : 1;
     var saved = false, painted = false;

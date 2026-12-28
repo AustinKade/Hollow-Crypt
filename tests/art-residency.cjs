@@ -72,7 +72,11 @@ const finish=async(h,p)=>{h.images.forEach((image,i)=>{if(image.onload)h.finish(
   equip(game,'Warrior',1);await game.finishAll();
   eq(game.art.status().residentBytes,axeBytes,'Equipment selects only Axe');
   equip(game,'Rogue',0);await game.finishAll();
-  eq(game.art.status().residentBytes,0,'Rogue leaves unsupported art unloaded');
+  eq(game.art.status().requested,1,'Rogue requests only Dagger base art');
+  eq(game.art.status().residentBytes,bytes(m.assets.Dagger),'Dagger base has bounded residency');
+  eq(game.art.status().assets.Axe,'idle','Warrior art released when switching class');
+  equip(game,'Rogue',1);await game.finishAll();
+  eq(game.art.status().residentBytes,0,'Unsupported short sword unloads Dagger art');
   eq(game.run('artStatusText()'),'This class or weapon uses Classic visuals.','Clear unsupported state');
   equip(game,'Mage',0);await game.finishAll();
   eq(game.art.status().requested,0,'Mage requests no art yet');

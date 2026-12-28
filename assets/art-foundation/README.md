@@ -212,3 +212,10 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - `warrior-mace-reactions.webp`: 512 × 512, 202800 bytes; SHA-256 `44fd644afeec9d215506f0ee1d9624d2c5514a172a38e65d72d9e791d84d1f11`.
 - Source `a_clean_transparent_background_sprite_sheet_image.png`: 1263 × 1246 RGBA. Exact source hash, crops and estimated boot anchors in `mace-reactions-review.json`.
 - Sixteen dominant connected silhouettes in S, SW, W, NW, N, NE, E, SE pairs. Guard even indices, recoil odd. Packed common 0.36 scale; 102 reference height. Each state has one authored pose per direction, no new multiframe cycle. Visual/device acceptance and previously reported attack artifact remain open.
+
+
+### Rogue Dagger base candidate (rogue-dev.2)
+
+- `rogue-dagger.webp`: 512 × 256, 66436 bytes; SHA-256 `240cffd40039b1ba1df5b6e0f16d9d14b48c52d27129b3c2861475da4002db70`.
+- Source `a_clean_character_sheet_asset_sheet_on_a_transpare.png`: 1536 × 1024 RGBA, source SHA-256 `7f52ca2a47ec4f78b183afd647d154b5e33c1f7e2c718475da0a63b5d703d6c8`.
+- Eight independent connected silhouettes; engine direction order, common 0.22 resampling and estimated lower-silhouette ground pivots. NW blade occluded. Ready poses only, with procedural motion fallback. See `rogue-dagger-ready-review.json` for crop and source provenance. Device review still required.

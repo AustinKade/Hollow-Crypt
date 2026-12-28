@@ -1,0 +1,192 @@
+{
+  "source_file": "a_clean_character_sheet_asset_sheet_on_a_transpare.png",
+  "source_sha256": "7f52ca2a47ec4f78b183afd647d154b5e33c1f7e2c718475da0a63b5d703d6c8",
+  "sha256": "240cffd40039b1ba1df5b6e0f16d9d14b48c52d27129b3c2861475da4002db70",
+  "git_sha": "e05d3fe23e5d07fa79602d034f031f7a0734d567",
+  "size_bytes": 66436,
+  "asset": {
+    "id": "rogue-dagger",
+    "src": "assets/art-foundation/rogue-dagger.webp",
+    "width": 512,
+    "height": 256,
+    "columns": 4,
+    "rows": 2,
+    "frames": [
+      {
+        "direction": "S",
+        "sx": 29,
+        "sy": 12,
+        "sw": 70,
+        "sh": 106,
+        "footX": 35,
+        "footY": 105,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "SW",
+        "sx": 158,
+        "sy": 12,
+        "sw": 67,
+        "sh": 106,
+        "footX": 35.5,
+        "footY": 105,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "W",
+        "sx": 284,
+        "sy": 14,
+        "sw": 72,
+        "sh": 104,
+        "footX": 40.5,
+        "footY": 103,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "NW",
+        "sx": 417,
+        "sy": 17,
+        "sw": 61,
+        "sh": 101,
+        "footX": 30.5,
+        "footY": 100,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "N",
+        "sx": 25,
+        "sy": 145,
+        "sw": 77,
+        "sh": 101,
+        "footX": 36.5,
+        "footY": 100,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "NE",
+        "sx": 158,
+        "sy": 142,
+        "sw": 67,
+        "sh": 104,
+        "footX": 32,
+        "footY": 103,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "E",
+        "sx": 290,
+        "sy": 140,
+        "sw": 59,
+        "sh": 106,
+        "footX": 27.5,
+        "footY": 105,
+        "bodyHeight": 102
+      },
+      {
+        "direction": "SE",
+        "sx": 416,
+        "sy": 140,
+        "sw": 64,
+        "sh": 106,
+        "footX": 31,
+        "footY": 105,
+        "bodyHeight": 102
+      }
+    ]
+  },
+  "review": [
+    {
+      "direction": "S",
+      "source_index": 0,
+      "bounds": [
+        46,
+        12,
+        307,
+        472
+      ],
+      "strong_alpha_pixels": 70925
+    },
+    {
+      "direction": "SW",
+      "source_index": 7,
+      "bounds": [
+        1208,
+        526,
+        294,
+        470
+      ],
+      "strong_alpha_pixels": 63248
+    },
+    {
+      "direction": "W",
+      "source_index": 6,
+      "bounds": [
+        822,
+        528,
+        317,
+        464
+      ],
+      "strong_alpha_pixels": 58904
+    },
+    {
+      "direction": "NW",
+      "source_index": 5,
+      "bounds": [
+        465,
+        529,
+        267,
+        447
+      ],
+      "strong_alpha_pixels": 59356
+    },
+    {
+      "direction": "N",
+      "source_index": 4,
+      "bounds": [
+        50,
+        528,
+        338,
+        447
+      ],
+      "strong_alpha_pixels": 62548
+    },
+    {
+      "direction": "NE",
+      "source_index": 3,
+      "bounds": [
+        1221,
+        14,
+        295,
+        461
+      ],
+      "strong_alpha_pixels": 62328
+    },
+    {
+      "direction": "E",
+      "source_index": 2,
+      "bounds": [
+        844,
+        14,
+        258,
+        472
+      ],
+      "strong_alpha_pixels": 57659
+    },
+    {
+      "direction": "SE",
+      "source_index": 1,
+      "bounds": [
+        454,
+        14,
+        281,
+        470
+      ],
+      "strong_alpha_pixels": 65828
+    }
+  ],
+  "limitations": [
+    "NW dagger is hidden behind the body/cloak; hand/weapon continuity still needs motion review.",
+    "Ground anchors are estimated from lower silhouettes; not verified on a phone.",
+    "Only ready poses, no articulated movement or attack animation."
+  ]
+}
