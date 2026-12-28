@@ -219,3 +219,10 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - `rogue-dagger.webp`: 512 × 256, 66436 bytes; SHA-256 `240cffd40039b1ba1df5b6e0f16d9d14b48c52d27129b3c2861475da4002db70`.
 - Source `a_clean_character_sheet_asset_sheet_on_a_transpare.png`: 1536 × 1024 RGBA, source SHA-256 `7f52ca2a47ec4f78b183afd647d154b5e33c1f7e2c718475da0a63b5d703d6c8`.
 - Eight independent connected silhouettes; engine direction order, common 0.22 resampling and estimated lower-silhouette ground pivots. NW blade occluded. Ready poses only, with procedural motion fallback. See `rogue-dagger-ready-review.json` for crop and source provenance. Device review still required.
+
+
+### Rogue Dagger partial attack atlas (rogue-dev.3)
+
+- `rogue-dagger-attack.webp`: 512 × 1024, 204064 bytes, SHA-256 `d5d16fea3306a25aecbc9ca0c946246a4cd5d6475acb2def0cd4221901b79d2b`.
+- Twenty isolated source components, from a 2172 × 724 south strip and a 1312 × 1199 four-row SW/W/NW/N sheet. Five-pixel near-component fringe, common reference height 102, per-source constant resampling, estimated boot pivots. The remaining rows are transparent. Exact provenance and crop data in `rogue-dagger-attack-review.json`.
+- Four contact/follow-through/recovery/ready frames per authored direction. NW dagger occlusion retained; three missing directions use procedural base-pose fallback. Minor orientation, grip and transition variations remain to review. No separate authored walk or reaction assets yet. Device QA is separate.

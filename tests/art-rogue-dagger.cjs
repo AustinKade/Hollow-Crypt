@@ -9,8 +9,8 @@ function ok(v,m){assert.ok(v,m);checks++}
  eq(webpDimensions(b),{width:512,height:256},'Real atlas dimensions');
  eq(crypto.createHash('sha256').update(b).digest('hex'),'240cffd40039b1ba1df5b6e0f16d9d14b48c52d27129b3c2861475da4002db70','Exact reviewed asset');
  ok(swScript.includes('./'+a.src),'Offline path');
- const load=h.art.selectWeapon('Dagger');eq(h.images.length,1,'No other weapon requested');h.finish(0);await load;
- eq(h.art.status().residentBytes,512*256*4,'Selected base only');eq(h.art.status().degraded,true,'Incomplete artwork explicitly disclosed');
+ const load=h.art.selectWeapon('Dagger');eq(h.images.length,2,'No other weapon requested');h.images.forEach((image,i)=>h.finish(i));await load;
+ eq(h.art.status().residentBytes,(512*256+512*1024)*4,'Selected base and attack only');eq(h.art.status().degraded,true,'Incomplete artwork explicitly disclosed');
  for(let d=0;d<8;d++){
    const f=a.frames[d],facing=Math.PI/2+d*Math.PI/4;
    eq(f.direction,m.directions[d],'Correct direction');
@@ -32,7 +32,7 @@ function ok(v,m){assert.ok(v,m);checks++}
  eq(g.run('equippedArtWeapon()'),'Dagger','Legacy base 2 still Dagger');eq(g.art.status().selected,'Dagger','Actual equipment selects art');
  ok(artImages(g.ctx).some(c=>c.args[0].src.endsWith(a.src)),'Actual movement draws Dagger');
  eq(simulation(g),simulation(classic),'Motion preserves simulation');eq(g.randomCalls,classic.randomCalls,'Same RNG');eq(g.writes,classic.writes,'Same saves');
- const bad=makeHost(),pending=bad.art.selectWeapon('Dagger');bad.finish(0,{error:true});await pending;
+ const bad=makeHost(),pending=bad.art.selectWeapon('Dagger');bad.images.forEach((image,i)=>bad.finish(i,{error:image.src.endsWith(a.src)}));await pending;
  eq(bad.art.drawHero(bad.ctx,actor({cls:'Rogue',weapon:'Dagger'})),false,'Failed base returns Classic fallback');
  console.log({suite:'art-rogue-dagger',checks,readyPoses:8});
 })().catch(e=>{console.error(e);process.exitCode=1});

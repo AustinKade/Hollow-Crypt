@@ -65,3 +65,8 @@ New Bow saves are not compatible with older base<=2 readers; no production migra
 ## Rogue-dev.2 directional artwork
 
 Registered eight Dagger ready poses with the approved leather armor and burgundy cloak, natural visible dagger grips, and class-correct selective loading. No new mechanics or balance changes. Authored walk, attack, Evade and hit clips, Short sword and Bow artwork remain pending.
+
+
+## Rogue-dev.3 attack artwork
+
+Five authored Dagger attack directions registered as a partial development candidate. A right-hand grip is the visual standard; when facing NW the torso/cloak should hide most of the weapon rather than depict it on the wrong side. Only S/SW/W/NW/N are currently authored, with matching base-pose fallback for NE/E/SE. No mirrored replacements, duplicate weapons or fabricated frame counts. Walking, remaining attack directions, Evade and hit artwork remain outstanding. Keep existing weapon behavior and the 0.20 s Dagger attack presentation duration.

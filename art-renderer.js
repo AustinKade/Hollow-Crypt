@@ -373,7 +373,12 @@
         var animated = name === 'walk' || name === 'attack';
         var count = Array.isArray(value.frames[0]) ? value.frames[0].length : 0;
         if (count < (animated ? 2 : 1) || count > (animated ? 8 : 4)) return;
+        // Temporary, explicit coverage exception for this one Dagger attack candidate.
+        // All other clips (including Warrior) still require every direction.
+        var partial = weapon === 'Dagger' && name === 'attack' && count === 4
+          && Array.isArray(value.partialDirections) && value.partialDirections.join(',') === 'NE,E,SE';
         if (!value.frames.every(function (sequence, direction) {
+          if (partial && direction >= 5) return Array.isArray(sequence) && sequence.length === 0;
           return Array.isArray(sequence) && sequence.length === count
             && new Set(sequence).size === count && sequence.every(function (index) {
               return Number.isInteger(index) && index >= 0 && index < asset.frames.length
@@ -434,6 +439,7 @@
       clipNames.forEach(function (name) {
         var clip = manifest.clips[weapon][name];
         statesForWeapon[name] = clip ? records[clip.asset].state : 'unavailable';
+        if (clip && statesForWeapon[name] === 'ready' && clip.frames.some(function (row) { return row.length === 0; })) statesForWeapon[name] = 'partial';
         // Missing or partial authored clips retain a safe fallback.
         if ((!clip || clip.frames.some(function (row) { return row.length === 0; })) && requested.indexOf(weapon) >= 0) unavailable = true;
       });

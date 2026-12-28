@@ -2243,6 +2243,194 @@
           "footY": 110.205
         }
       ]
+    },
+    "DaggerAttack": {
+      "id": "rogue-dagger-attack",
+      "src": "assets/art-foundation/rogue-dagger-attack.webp",
+      "width": 512,
+      "height": 1024,
+      "frames": [
+        {
+          "direction": "S",
+          "sx": 26,
+          "sy": 20,
+          "sw": 76,
+          "sh": 104,
+          "footX": 44.41,
+          "footY": 102.95
+        },
+        {
+          "direction": "S",
+          "sx": 147,
+          "sy": 20,
+          "sw": 90,
+          "sh": 104,
+          "footX": 59.88,
+          "footY": 102.94
+        },
+        {
+          "direction": "S",
+          "sx": 284,
+          "sy": 20,
+          "sw": 71,
+          "sh": 104,
+          "footX": 15.86,
+          "footY": 102.94
+        },
+        {
+          "direction": "S",
+          "sx": 414,
+          "sy": 19,
+          "sw": 67,
+          "sh": 105,
+          "footX": 10.38,
+          "footY": 103.94
+        },
+        {
+          "direction": "SW",
+          "sx": 21,
+          "sy": 148,
+          "sw": 85,
+          "sh": 104,
+          "footX": 29.73,
+          "footY": 101.72
+        },
+        {
+          "direction": "SW",
+          "sx": 138,
+          "sy": 147,
+          "sw": 108,
+          "sh": 105,
+          "footX": 50.02,
+          "footY": 102.72
+        },
+        {
+          "direction": "SW",
+          "sx": 280,
+          "sy": 147,
+          "sw": 79,
+          "sh": 105,
+          "footX": 19.66,
+          "footY": 102.72
+        },
+        {
+          "direction": "SW",
+          "sx": 409,
+          "sy": 147,
+          "sw": 77,
+          "sh": 105,
+          "footX": 16.39,
+          "footY": 102.72
+        },
+        {
+          "direction": "W",
+          "sx": 17,
+          "sy": 280,
+          "sw": 93,
+          "sh": 100,
+          "footX": 26.57,
+          "footY": 97.72
+        },
+        {
+          "direction": "W",
+          "sx": 134,
+          "sy": 279,
+          "sw": 115,
+          "sh": 101,
+          "footX": 44.55,
+          "footY": 98.72
+        },
+        {
+          "direction": "W",
+          "sx": 280,
+          "sy": 278,
+          "sw": 79,
+          "sh": 102,
+          "footX": 18.99,
+          "footY": 99.72
+        },
+        {
+          "direction": "W",
+          "sx": 409,
+          "sy": 278,
+          "sw": 77,
+          "sh": 102,
+          "footX": 23.9,
+          "footY": 99.72
+        },
+        {
+          "direction": "NW",
+          "sx": 21,
+          "sy": 403,
+          "sw": 85,
+          "sh": 105,
+          "footX": 22.11,
+          "footY": 102.72
+        },
+        {
+          "direction": "NW",
+          "sx": 146,
+          "sy": 403,
+          "sw": 92,
+          "sh": 105,
+          "footX": 30.67,
+          "footY": 102.72
+        },
+        {
+          "direction": "NW",
+          "sx": 280,
+          "sy": 403,
+          "sw": 79,
+          "sh": 105,
+          "footX": 29.25,
+          "footY": 102.73
+        },
+        {
+          "direction": "NW",
+          "sx": 408,
+          "sy": 405,
+          "sw": 80,
+          "sh": 103,
+          "footX": 24,
+          "footY": 100.72
+        },
+        {
+          "direction": "N",
+          "sx": 29,
+          "sy": 529,
+          "sw": 70,
+          "sh": 107,
+          "footX": 18.54,
+          "footY": 104.72
+        },
+        {
+          "direction": "N",
+          "sx": 154,
+          "sy": 528,
+          "sw": 76,
+          "sh": 108,
+          "footX": 22.31,
+          "footY": 105.71
+        },
+        {
+          "direction": "N",
+          "sx": 286,
+          "sy": 532,
+          "sw": 68,
+          "sh": 104,
+          "footX": 39.29,
+          "footY": 101.72
+        },
+        {
+          "direction": "N",
+          "sx": 417,
+          "sy": 530,
+          "sw": 61,
+          "sh": 106,
+          "footX": 39.65,
+          "footY": 103.73
+        }
+      ]
     }
   },
   "clips": {
@@ -2766,6 +2954,53 @@
         ],
         "loop": false,
         "referenceHeight": 102
+      }
+    },
+    "Dagger": {
+      "attack": {
+        "asset": "DaggerAttack",
+        "frames": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [],
+          [],
+          []
+        ],
+        "loop": false,
+        "referenceHeight": 102,
+        "partialDirections": [
+          "NE",
+          "E",
+          "SE"
+        ]
       }
     }
   }
