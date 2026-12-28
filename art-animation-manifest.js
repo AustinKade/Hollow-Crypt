@@ -2429,6 +2429,42 @@
           "sh": 106,
           "footX": 39.65,
           "footY": 103.73
+        },
+        {
+          "direction": "E",
+          "sx": 3,
+          "sy": 799,
+          "sw": 122,
+          "sh": 93,
+          "footX": 41.35,
+          "footY": 92.8
+        },
+        {
+          "direction": "E",
+          "sx": 150,
+          "sy": 801,
+          "sw": 84,
+          "sh": 91,
+          "footX": 33.11,
+          "footY": 91
+        },
+        {
+          "direction": "E",
+          "sx": 282,
+          "sy": 800,
+          "sw": 75,
+          "sh": 92,
+          "footX": 36.62,
+          "footY": 91.81
+        },
+        {
+          "direction": "E",
+          "sx": 411,
+          "sy": 799,
+          "sw": 74,
+          "sh": 93,
+          "footX": 37.29,
+          "footY": 93
         }
       ]
     }
@@ -2991,14 +3027,18 @@
             19
           ],
           [],
-          [],
+          [
+            20,
+            21,
+            22,
+            23
+          ],
           []
         ],
         "loop": false,
         "referenceHeight": 102,
         "partialDirections": [
           "NE",
-          "E",
           "SE"
         ]
       }

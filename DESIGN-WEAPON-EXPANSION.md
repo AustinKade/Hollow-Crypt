@@ -70,3 +70,8 @@ Registered eight Dagger ready poses with the approved leather armor and burgundy
 ## Rogue-dev.3 attack artwork
 
 Five authored Dagger attack directions registered as a partial development candidate. A right-hand grip is the visual standard; when facing NW the torso/cloak should hide most of the weapon rather than depict it on the wrong side. Only S/SW/W/NW/N are currently authored, with matching base-pose fallback for NE/E/SE. No mirrored replacements, duplicate weapons or fabricated frame counts. Walking, remaining attack directions, Evade and hit artwork remain outstanding. Keep existing weapon behavior and the 0.20 s Dagger attack presentation duration.
+
+
+## Rogue-dev.4 east attack artwork
+
+East-facing attack art appended to the existing Dagger candidate. Six directions now authored (24 poses); NE and SE remain on matching base fallback. The prior 20 poses, their right-hand occlusion, and attack timing are preserved. No mirrored replacements or mechanics changes. Walking, diagonal attacks, Evade, hit artwork, and visual/device acceptance remain open.

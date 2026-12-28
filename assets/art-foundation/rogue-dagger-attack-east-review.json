@@ -1,0 +1,728 @@
+{
+  "status": "six-direction authored attack candidate",
+  "sources": [
+    {
+      "source_file": "a_clean_game_asset_sprite_strip_on_a_transparent_b.png",
+      "sha256": "61083242485d05a0ccfc09ef470667994aa52399601346e9ebed2e6d37c29a7c",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "scale": 0.176,
+      "dominant_components": 4,
+      "strong_alpha_pixels_outside": 1
+    },
+    {
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "sha256": "0ea73cc8dd150cc89bcd45fd681b5c726d9b0c1a5cd16e8eb818079392175406",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "scale": 0.38,
+      "dominant_components": 16,
+      "strong_alpha_pixels_outside": 0
+    },
+    {
+      "source_file": "a_clean_png_sprite_strip_style_image_on_a_transpa.png",
+      "sha256": "7510114be9c313ed755c97850d4342c7af5eb543dbe416f4f13bf961285ca817",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "scale": 0.195,
+      "dominant_components": 4,
+      "strong_alpha_pixels_outside": 0
+    }
+  ],
+  "asset": {
+    "id": "rogue-dagger-attack",
+    "src": "assets/art-foundation/rogue-dagger-attack.webp",
+    "width": 512,
+    "height": 1024,
+    "frames": [
+      {
+        "direction": "S",
+        "sx": 26,
+        "sy": 20,
+        "sw": 76,
+        "sh": 104,
+        "footX": 44.41,
+        "footY": 102.95
+      },
+      {
+        "direction": "S",
+        "sx": 147,
+        "sy": 20,
+        "sw": 90,
+        "sh": 104,
+        "footX": 59.88,
+        "footY": 102.94
+      },
+      {
+        "direction": "S",
+        "sx": 284,
+        "sy": 20,
+        "sw": 71,
+        "sh": 104,
+        "footX": 15.86,
+        "footY": 102.94
+      },
+      {
+        "direction": "S",
+        "sx": 414,
+        "sy": 19,
+        "sw": 67,
+        "sh": 105,
+        "footX": 10.38,
+        "footY": 103.94
+      },
+      {
+        "direction": "SW",
+        "sx": 21,
+        "sy": 148,
+        "sw": 85,
+        "sh": 104,
+        "footX": 29.73,
+        "footY": 101.72
+      },
+      {
+        "direction": "SW",
+        "sx": 138,
+        "sy": 147,
+        "sw": 108,
+        "sh": 105,
+        "footX": 50.02,
+        "footY": 102.72
+      },
+      {
+        "direction": "SW",
+        "sx": 280,
+        "sy": 147,
+        "sw": 79,
+        "sh": 105,
+        "footX": 19.66,
+        "footY": 102.72
+      },
+      {
+        "direction": "SW",
+        "sx": 409,
+        "sy": 147,
+        "sw": 77,
+        "sh": 105,
+        "footX": 16.39,
+        "footY": 102.72
+      },
+      {
+        "direction": "W",
+        "sx": 17,
+        "sy": 280,
+        "sw": 93,
+        "sh": 100,
+        "footX": 26.57,
+        "footY": 97.72
+      },
+      {
+        "direction": "W",
+        "sx": 134,
+        "sy": 279,
+        "sw": 115,
+        "sh": 101,
+        "footX": 44.55,
+        "footY": 98.72
+      },
+      {
+        "direction": "W",
+        "sx": 280,
+        "sy": 278,
+        "sw": 79,
+        "sh": 102,
+        "footX": 18.99,
+        "footY": 99.72
+      },
+      {
+        "direction": "W",
+        "sx": 409,
+        "sy": 278,
+        "sw": 77,
+        "sh": 102,
+        "footX": 23.9,
+        "footY": 99.72
+      },
+      {
+        "direction": "NW",
+        "sx": 21,
+        "sy": 403,
+        "sw": 85,
+        "sh": 105,
+        "footX": 22.11,
+        "footY": 102.72
+      },
+      {
+        "direction": "NW",
+        "sx": 146,
+        "sy": 403,
+        "sw": 92,
+        "sh": 105,
+        "footX": 30.67,
+        "footY": 102.72
+      },
+      {
+        "direction": "NW",
+        "sx": 280,
+        "sy": 403,
+        "sw": 79,
+        "sh": 105,
+        "footX": 29.25,
+        "footY": 102.73
+      },
+      {
+        "direction": "NW",
+        "sx": 408,
+        "sy": 405,
+        "sw": 80,
+        "sh": 103,
+        "footX": 24,
+        "footY": 100.72
+      },
+      {
+        "direction": "N",
+        "sx": 29,
+        "sy": 529,
+        "sw": 70,
+        "sh": 107,
+        "footX": 18.54,
+        "footY": 104.72
+      },
+      {
+        "direction": "N",
+        "sx": 154,
+        "sy": 528,
+        "sw": 76,
+        "sh": 108,
+        "footX": 22.31,
+        "footY": 105.71
+      },
+      {
+        "direction": "N",
+        "sx": 286,
+        "sy": 532,
+        "sw": 68,
+        "sh": 104,
+        "footX": 39.29,
+        "footY": 101.72
+      },
+      {
+        "direction": "N",
+        "sx": 417,
+        "sy": 530,
+        "sw": 61,
+        "sh": 106,
+        "footX": 39.65,
+        "footY": 103.73
+      },
+      {
+        "direction": "E",
+        "sx": 3,
+        "sy": 799,
+        "sw": 122,
+        "sh": 93,
+        "footX": 41.35,
+        "footY": 92.8
+      },
+      {
+        "direction": "E",
+        "sx": 150,
+        "sy": 801,
+        "sw": 84,
+        "sh": 91,
+        "footX": 33.11,
+        "footY": 91
+      },
+      {
+        "direction": "E",
+        "sx": 282,
+        "sy": 800,
+        "sw": 75,
+        "sh": 92,
+        "footX": 36.62,
+        "footY": 91.81
+      },
+      {
+        "direction": "E",
+        "sx": 411,
+        "sy": 799,
+        "sw": 74,
+        "sh": 93,
+        "footX": 37.29,
+        "footY": 93
+      }
+    ]
+  },
+  "clip": {
+    "asset": "DaggerAttack",
+    "frames": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      []
+    ],
+    "loop": false,
+    "referenceHeight": 102,
+    "partialDirections": [
+      "NE",
+      "SE"
+    ]
+  },
+  "size_bytes": 246356,
+  "sha256": "367b4bd3c9e245d6236e2f3665f2c5d6572e796d7779b368e3541c0ccd7d27e7",
+  "git_sha": "9c876591d9e00002b77260dbaebdc4b03f58b3c2",
+  "review": [
+    {
+      "direction": "S",
+      "phase": 0,
+      "source_file": "a_clean_game_asset_sprite_strip_on_a_transparent_b.png",
+      "source_crop": [
+        80,
+        89,
+        513,
+        682
+      ],
+      "component_pixels": 115447,
+      "foot_source": [
+        253,
+        587
+      ]
+    },
+    {
+      "direction": "S",
+      "phase": 1,
+      "source_file": "a_clean_game_asset_sprite_strip_on_a_transparent_b.png",
+      "source_crop": [
+        558,
+        88,
+        1069,
+        678
+      ],
+      "component_pixels": 119594,
+      "foot_source": [
+        340,
+        584
+      ]
+    },
+    {
+      "direction": "S",
+      "phase": 2,
+      "source_file": "a_clean_game_asset_sprite_strip_on_a_transparent_b.png",
+      "source_crop": [
+        1190,
+        85,
+        1593,
+        675
+      ],
+      "component_pixels": 120304,
+      "foot_source": [
+        90,
+        584
+      ]
+    },
+    {
+      "direction": "S",
+      "phase": 3,
+      "source_file": "a_clean_game_asset_sprite_strip_on_a_transparent_b.png",
+      "source_crop": [
+        1726,
+        82,
+        2107,
+        679
+      ],
+      "component_pixels": 122687,
+      "foot_source": [
+        59,
+        591
+      ]
+    },
+    {
+      "direction": "SW",
+      "phase": 0,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        53,
+        20,
+        276,
+        294
+      ],
+      "component_pixels": 28213,
+      "foot_source": [
+        78,
+        268
+      ]
+    },
+    {
+      "direction": "SW",
+      "phase": 1,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        332,
+        18,
+        617,
+        294
+      ],
+      "component_pixels": 28070,
+      "foot_source": [
+        132,
+        270
+      ]
+    },
+    {
+      "direction": "SW",
+      "phase": 2,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        727,
+        18,
+        936,
+        294
+      ],
+      "component_pixels": 27808,
+      "foot_source": [
+        52,
+        270
+      ]
+    },
+    {
+      "direction": "SW",
+      "phase": 3,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        1045,
+        18,
+        1247,
+        294
+      ],
+      "component_pixels": 28584,
+      "foot_source": [
+        43,
+        270
+      ]
+    },
+    {
+      "direction": "W",
+      "phase": 0,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        45,
+        312,
+        290,
+        575
+      ],
+      "component_pixels": 28095,
+      "foot_source": [
+        70,
+        257
+      ]
+    },
+    {
+      "direction": "W",
+      "phase": 1,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        325,
+        311,
+        627,
+        577
+      ],
+      "component_pixels": 29954,
+      "foot_source": [
+        117,
+        260
+      ]
+    },
+    {
+      "direction": "W",
+      "phase": 2,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        723,
+        312,
+        931,
+        580
+      ],
+      "component_pixels": 27686,
+      "foot_source": [
+        50,
+        262
+      ]
+    },
+    {
+      "direction": "W",
+      "phase": 3,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        1048,
+        311,
+        1251,
+        580
+      ],
+      "component_pixels": 26797,
+      "foot_source": [
+        63,
+        263
+      ]
+    },
+    {
+      "direction": "NW",
+      "phase": 0,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        71,
+        597,
+        294,
+        873
+      ],
+      "component_pixels": 27845,
+      "foot_source": [
+        58,
+        270
+      ]
+    },
+    {
+      "direction": "NW",
+      "phase": 1,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        385,
+        596,
+        628,
+        872
+      ],
+      "component_pixels": 28366,
+      "foot_source": [
+        81,
+        270
+      ]
+    },
+    {
+      "direction": "NW",
+      "phase": 2,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        729,
+        596,
+        937,
+        873
+      ],
+      "component_pixels": 25418,
+      "foot_source": [
+        77,
+        271
+      ]
+    },
+    {
+      "direction": "NW",
+      "phase": 3,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        1061,
+        598,
+        1271,
+        869
+      ],
+      "component_pixels": 26209,
+      "foot_source": [
+        63,
+        265
+      ]
+    },
+    {
+      "direction": "N",
+      "phase": 0,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        85,
+        884,
+        270,
+        1166
+      ],
+      "component_pixels": 24268,
+      "foot_source": [
+        49,
+        276
+      ]
+    },
+    {
+      "direction": "N",
+      "phase": 1,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        402,
+        883,
+        603,
+        1166
+      ],
+      "component_pixels": 25042,
+      "foot_source": [
+        59,
+        277
+      ]
+    },
+    {
+      "direction": "N",
+      "phase": 2,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        736,
+        883,
+        916,
+        1157
+      ],
+      "component_pixels": 24252,
+      "foot_source": [
+        104,
+        268
+      ]
+    },
+    {
+      "direction": "N",
+      "phase": 3,
+      "source_file": "a_transparent_background_sprite_sheet_of_a_single.png",
+      "source_crop": [
+        1065,
+        883,
+        1225,
+        1163
+      ],
+      "component_pixels": 24326,
+      "foot_source": [
+        104,
+        274
+      ]
+    },
+    {
+      "direction": "E",
+      "phase": 0,
+      "source_file": "a_clean_png_sprite_strip_style_image_on_a_transpa.png",
+      "source_crop": [
+        20,
+        141,
+        644,
+        616
+      ],
+      "strong_alpha_pixels": 110354,
+      "packed": {
+        "direction": "E",
+        "sx": 3,
+        "sy": 799,
+        "sw": 122,
+        "sh": 93,
+        "footX": 41.35,
+        "footY": 92.8
+      }
+    },
+    {
+      "direction": "E",
+      "phase": 1,
+      "source_file": "a_clean_png_sprite_strip_style_image_on_a_transpa.png",
+      "source_crop": [
+        627,
+        145,
+        1057,
+        613
+      ],
+      "strong_alpha_pixels": 101681,
+      "packed": {
+        "direction": "E",
+        "sx": 150,
+        "sy": 801,
+        "sw": 84,
+        "sh": 91,
+        "footX": 33.11,
+        "footY": 91
+      }
+    },
+    {
+      "direction": "E",
+      "phase": 2,
+      "source_file": "a_clean_png_sprite_strip_style_image_on_a_transpa.png",
+      "source_crop": [
+        1159,
+        143,
+        1543,
+        616
+      ],
+      "strong_alpha_pixels": 99255,
+      "packed": {
+        "direction": "E",
+        "sx": 282,
+        "sy": 800,
+        "sw": 75,
+        "sh": 92,
+        "footX": 36.62,
+        "footY": 91.81
+      }
+    },
+    {
+      "direction": "E",
+      "phase": 3,
+      "source_file": "a_clean_png_sprite_strip_style_image_on_a_transpa.png",
+      "source_crop": [
+        1701,
+        141,
+        2081,
+        618
+      ],
+      "strong_alpha_pixels": 98533,
+      "packed": {
+        "direction": "E",
+        "sx": 411,
+        "sy": 799,
+        "sw": 74,
+        "sh": 93,
+        "footX": 37.29,
+        "footY": 93
+      }
+    }
+  ],
+  "limitations": [
+    "Existing 20 poses unchanged. East contact has extended lunge; boot pivots estimated. NE and SE intentionally use fallback. Visual/device QA outstanding."
+  ],
+  "prior_sha256": "d5d16fea3306a25aecbc9ca0c946246a4cd5d6475acb2def0cd4221901b79d2b",
+  "remaining_directions": [
+    "NE",
+    "SE"
+  ]
+}

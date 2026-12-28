@@ -376,9 +376,9 @@
         // Temporary, explicit coverage exception for this one Dagger attack candidate.
         // All other clips (including Warrior) still require every direction.
         var partial = weapon === 'Dagger' && name === 'attack' && count === 4
-          && Array.isArray(value.partialDirections) && value.partialDirections.join(',') === 'NE,E,SE';
+          && Array.isArray(value.partialDirections) && value.partialDirections.join(',') === 'NE,SE';
         if (!value.frames.every(function (sequence, direction) {
-          if (partial && direction >= 5) return Array.isArray(sequence) && sequence.length === 0;
+          if (partial && (direction === 5 || direction === 7)) return Array.isArray(sequence) && sequence.length === 0;
           return Array.isArray(sequence) && sequence.length === count
             && new Set(sequence).size === count && sequence.every(function (index) {
               return Number.isInteger(index) && index >= 0 && index < asset.frames.length

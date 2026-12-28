@@ -21,7 +21,7 @@ function ok(v,m){assert.ok(v,m);checks++}
    h.ctx.clearCalls();eq(h.art.drawHero(h.ctx,actor({cls:'Warrior',weapon:'Dagger',facing})),false,'Wrong class rejected');eq(artImages(h.ctx).length,0,'No cross-class draw');
  }
  for(const state of ['walk','attack','hit','evade']){
-   h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({cls:'Rogue',weapon:'Dagger',animation:{state,phase:.4,facing:0}})),'Temporary fallback '+state);
+   h.ctx.clearCalls();ok(h.art.drawHero(h.ctx,actor({cls:'Rogue',weapon:'Dagger',animation:{state,phase:.4,facing:state==='attack'?-Math.PI/4:0}})),'Temporary fallback '+state);
    eq(artImages(h.ctx).length,1,'Single ready pose');ok(artImages(h.ctx)[0].args[0].src.endsWith(a.src),'Same asset');
  }
  const g=makeHost({withGame:true,observeArt:true}),classic=makeHost({withGame:true,observeArt:true});

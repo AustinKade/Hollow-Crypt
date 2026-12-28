@@ -226,3 +226,10 @@ Per-cell alpha inspection, connected figure mask with four-pixel allowance, alph
 - `rogue-dagger-attack.webp`: 512 × 1024, 204064 bytes, SHA-256 `d5d16fea3306a25aecbc9ca0c946246a4cd5d6475acb2def0cd4221901b79d2b`.
 - Twenty isolated source components, from a 2172 × 724 south strip and a 1312 × 1199 four-row SW/W/NW/N sheet. Five-pixel near-component fringe, common reference height 102, per-source constant resampling, estimated boot pivots. The remaining rows are transparent. Exact provenance and crop data in `rogue-dagger-attack-review.json`.
 - Four contact/follow-through/recovery/ready frames per authored direction. NW dagger occlusion retained; three missing directions use procedural base-pose fallback. Minor orientation, grip and transition variations remain to review. No separate authored walk or reaction assets yet. Device QA is separate.
+
+
+### Rogue Dagger east attack revision (rogue-dev.4)
+
+- Current `rogue-dagger-attack.webp`: 512 × 1024 lossless, 246356 bytes; SHA-256 `367b4bd3c9e245d6236e2f3665f2c5d6572e796d7779b368e3541c0ccd7d27e7`.
+- Four independent east-facing source components from `a_clean_png_sprite_strip_style_image_on_a_transpa.png` (2172 × 724 RGBA). Near-component fringe and common 0.195 resampling, lower-silhouette estimated ground pivots. Appended indices 20–23 in row 6. Exact decoded pixels outside that row unchanged; referenceHeight 102.
+- Full source hashes, crop metadata and previous asset provenance in `rogue-dagger-attack-east-review.json`. NE/SE remain fallback; original walk and reaction states are unfinished. Final visual and device QA required.
