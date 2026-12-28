@@ -80,3 +80,8 @@ East-facing attack art appended to the existing Dagger candidate. Six directions
 ## Rogue-dev.5 diagonal attacks
 
 All eight Dagger attack directions now have four authored poses, with the NE/SE strips appended without changing the prior 24. Right-hand weapon continuity and NW body occlusion retained. Existing immediate hit timing and 0.20 s visual duration unchanged. Strict eight-direction validation restored. Walking, Evade and hit artwork and device acceptance remain open.
+
+
+## Rogue directional visual acceptance gate
+
+The user identified duplicate-looking orientations in concept reference boards. The exact ready and attack atlases were visually audited. Replace prior generated direction boards with the actual-asset compass and frame audit documented in [DESIGN-ROGUE-DIRECTION-ACCEPTANCE.md](DESIGN-ROGUE-DIRECTION-ACCEPTANCE.md). SW attack indices 4–7, N attack 16–18 and SE attack 28 are priority visual correction targets. Engine index/crop checks are not semantic orientation checks. Art review remains open; no game code or runtime assets changed by this audit.
