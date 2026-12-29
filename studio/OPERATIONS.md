@@ -1,36 +1,57 @@
-# Studio operating model
+# Hollow Crypt studio
 
-This branch contains project-scoped Codex custom-agent definitions, not running agents or new GitHub identities. The coordinator is the primary Codex thread. These instructions do not create a separate sandbox or bypass the parent session's permissions. Agent configurations inherit the user's selected model and permission policy; the four-thread cap is a starting point to control cost and merge conflicts.
+The Studio Director owns priorities, creative decisions and release authorization. The main thread is the Producer. It routes requests, reserves shared files, resolves conflicts and returns reports to the Director. Each department head owns two specialists and signs off on the evidence in the department report. QA evaluates other teams independently. Release coordinates promotion only after explicit authorization.
 
-| Agent name | Department | Mission |
+## Department directory
+
+| Department and head | Specialist | Specialist |
 |---|---|---|
-| art_animation | Art & Animation | Character, weapon, environment art direction and animation asset production. |
-| gameplay_design | Gameplay & Systems Design | Combat feel, weapon balance, progression and player systems. |
-| engineering | Gameplay & Engine Engineering | Implement game code, rendering, animation adapters and save compatibility. |
-| narrative | Narrative & Worldbuilding | Lore, quests, characters, dialogue and campaign canon. |
-| level_design | Level & Environment Design | Dungeon encounters, overworld routes, scenery and readable spatial layout. |
-| ux_audio | UI, UX & Audio | Mobile usability, interface, accessibility, sound and feedback. |
-| quality_assurance | Quality Assurance | Independent regression, visual defect reproduction and device acceptance. |
-| build_release | Build, Release & Operations | CI, reproducible packages, save isolation, preview delivery and release gates. |
+| Art Director (`art_animation`) | Character artist (`character_art`) | Animator (`sprite_animation`) |
+| Game Design Director (`gameplay_design`) | Combat designer (`combat_design`) | Progression designer (`progression_design`) |
+| Technical Director (`engineering`) | Engine programmer (`engine_systems`) | Save engineer (`save_engineering`) |
+| Narrative Director (`narrative`) | Lore editor (`lore_continuity`) | Quest writer (`quest_writing`) |
+| World Design Director (`level_design`) | World designer (`world_layout`) | Encounter designer (`encounter_design`) |
+| UX & Audio Director (`ux_audio`) | Mobile UX designer (`mobile_ux`) | Audio designer (`audio_feedback`) |
+| QA Director (`quality_assurance`) | Regression tester (`regression_qa`) | Device tester (`device_qa`) |
+| Release Director (`build_release`) | Build engineer (`build_verification`) | Release coordinator (`release_readiness`) |
 
-## Start the studio
+## Dispatch
 
-Use an up-to-date Codex desktop or CLI client with the repository checked out on a trusted working copy of studio/operations. If using other development branches, bring in only the approved studio configuration files rather than merging gameplay changes automatically. Keep approval prompts enabled. The official subagent guide is https://developers.openai.com/codex/subagents .
+Use these project roles from a trusted checkout of this branch. In clients without automatic project role discovery, read the relevant role files and give their instructions to named agents explicitly. Verify the target gameplay branch independently. Do not merge a game branch just to load the roles.
 
-Start one main project thread with:
+1. The Producer reads the current assignment, checks the target revision and names the deliverable, allowed files, exclusions, dependencies and success criteria. A status check or plan is read-only.
+2. Assign the head by its exact ID. The head delegates bounded work when useful. A specialist reports through the head. If nested dispatch is unavailable, the Producer can route the brief and return the specialist result to that head. If agents are unavailable, identify the report as a Producer review.
+3. Respect the session limit and the project limit of four concurrent subagents, whichever is lower. Leave space for a specialist or run in batches. Never block a parent waiting for capacity it holds. Run independent checks in parallel. Reserve the renderer, index, manifest, schema and shared assets for one writer at a time.
+4. At start, material blockers, changes of scope and handoff, record the verified work state, evidence and next checkpoint in the private tracker if authorized. Do not publish the private tracker or Director messages here. A role file is reusable. It runs only when invoked.
+5. Relay a Director instruction to an active agent by name. If the run ended, open a scoped follow-up with the last handoff. A hold stops dependent work until lifted. Report any work that already landed and confirm what actually stopped.
 
-> Act as Hollow Crypt's Producer. Read AGENTS.md and studio/OPERATIONS.md. Spawn independent department agents for a read-only kickoff: art_animation checks the flagged direction audit and defines replacement assets; gameplay_design assesses Bow balance and test cases; quality_assurance reviews independent acceptance and the open Warrior device gate; build_release verifies current branch and isolated preview options. Use at most four concurrent specialists. Collect evidence, keep implementation and production deployment out of scope, and present the Studio Director with a status report and decisions before changing anything.
+### Example requests
 
-Follow a specialist's activity using the desktop app's agent threads or the CLI's /subagents command. To steer, ask the main Codex thread to send the instruction to the named active agent. For example: "Ask art_animation to hold the next sheet until the eight-direction audit is approved." If the agent is not running, start a bounded task rather than inventing a progress update. Reopen work in new runs using saved task briefs and evidence. The user can stop or redirect active runs using supported client controls. Persistent tasks and live execution are distinct.
+- “Ask World Design and Narrative where the first two journal clues can go. Return one combined recommendation.”
+- “Have QA show the last failed check, the build it ran on and what needs a real phone.”
+- “Hold progression changes. Ask Save Engineering to review a level loss using disposable saves.”
+- “Give me a GO or NO-GO for a private preview. Keep production on hold.”
 
-## Handoff and acceptance
+## Department report
 
-Queued → Active (actual execution) → Review → Accepted (required human and automated gates). Blocked means a named dependency prevents advancement. A result is not accepted just because its agent finished.
+Give the Director the project area and stage first, then the observed state, result, evidence link or revision, remaining risk, next deliverable and estimated work time. Name the person or department who can unblock it and the next check. Request a decision only when one is needed. State whether the report came from a live run, a dated handoff or a source review.
 
-Each handoff includes scope, base commit, worktree or branch, changed files, test commands/results, artifact or PR link, open defects, and requested decision. The producer resolves cross-department dependencies and file ownership. Record exact owner approvals and evidence on the private studio tracker; no invented percentages or unverified completion.
+**Queued** means planned. **Active** requires a confirmed running task. **Blocked** names an unmet dependency. **Review** means the deliverable is ready for inspection. **Accepted** requires the relevant evidence and decision. A finished investigation does not mark implementation complete.
 
-## Current milestone boundary
+## Daily Director’s brief
 
-Rogue directional correction before remaining Dagger artwork; preserve the approved right-hand grip. Latest confirmed executable baseline is rogue-dev.5 with 44 passing regression suites; the subsequent directional audit is documentation-only. Warrior device acceptance, earlier duplicate-mace report, remaining Rogue walking/reaction art, Short sword/Bow art, and final Bow balance are not complete. The Director chooses when to proceed with dependent integration. Production remains unchanged.
+Read the private studio dashboard, department handoffs, open Director notes and latest branch, PR and test evidence when available. Cover the full game. Carry forward unresolved decisions, show what changed and distinguish fresh checks from historical reports. Use Eastern time and label estimates. A planned window does not schedule an agent.
 
-The studio system does not replace human visual review, iPhone testing, or deployment approval.
+| Push stage | Evidence for GO | If missing |
+|---|---|---|
+| Design or investigation | Clear question and source materials within scope | Identify missing input and limit the claim |
+| Implementation or integration | Agreed scope, reviewed inputs, compatible interfaces, named writer and test plan | Return to the owning head with the prerequisite |
+| QA candidate | Reproducible isolated build, identifiable revision and safe test data | Hold the package and investigate |
+| Hosted preview | Relevant checks, verified private access, isolated saves, rollback path and Director approval | Hold publication |
+| Production | Exact release candidate, passing applicable tests, device and save checks, resolved release blockers, recovery path and explicit Director authorization | Keep the approved version live |
+
+For every major push, give a separate **GO** or **NO-GO** for the named stage, the accountable head, evidence, dependency, proposed time window and next review. A GO is a readiness recommendation. Scope, authorization and the actual run remain separate. A NO-GO for a later stage still permits independent, authorized preparation.
+
+## Maintenance
+
+Run `python3 studio/check_roles.py` with Python 3.11 or newer after a roster change. Keep current assignments, dates, decisions and identifiable workroom links in the private studio workspace. Consult the [subagent guide](https://developers.openai.com/codex/subagents/) for client controls.
