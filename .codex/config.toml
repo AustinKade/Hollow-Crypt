@@ -1,0 +1,5 @@
+# Hollow Crypt project-scoped subagent settings.
+# Agents inherit the parent session's permissions and model.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 4
